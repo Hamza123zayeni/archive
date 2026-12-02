@@ -24,3 +24,17 @@ export type QuizQuestion = {
   answerIndex: number;
   explanation: string;
 };
+
+export type HelpSection = {
+  id: string;
+  title: string;
+  text: string;
+  keys?: string[]; // touches à afficher (ex. "Z", "←")
+};
+
+export type HelpContent = {
+  title: string;
+  intro: string;
+  sections: HelpSection[];
+  noThreeD: { text: string; label: string; href: string };
+};

@@ -1,4 +1,5 @@
-import type { Exhibition, QuizQuestion, Room } from "../types";
+import type { Exhibition, HelpContent, QuizQuestion, Room } from "../types";
+import { help } from "./help";
 import { exhibitions } from "./exhibitions";
 import { quiz } from "./quiz";
 import { rooms } from "./rooms";
@@ -31,4 +32,8 @@ export function getExhibitionsByRoom(roomId: string): Exhibition[] {
 
 export function getQuizByRoom(roomId: string): QuizQuestion[] {
   return quiz.filter((question) => question.roomId === roomId);
+}
+
+export function getHelp(): HelpContent {
+  return help;
 }
