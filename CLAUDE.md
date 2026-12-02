@@ -19,13 +19,14 @@ app/              Routes (App Router), à la racine (pas de src/app)
   layout.tsx      Polices + layout racine
   globals.css     Tailwind + design tokens
   page.tsx        Accueil
-  musee/page.tsx  Page du musée
+  musee/page.tsx  Page du musée (3D)
+  liste/page.tsx  Version sans 3D
 src/
   three/          Composants 3D (scènes, objets, caméras)
-  features/       Fonctionnalités (un dossier par feature)
-  data/           Données statiques (œuvres, salles…)
-  stores/         Stores zustand
-  types/          Types TypeScript partagés
+  features/       Composants d'interface (fiche, passeport, quiz, aide)
+  data/           Données : salles, expositions, quiz + fonctions get*
+  stores/         Stores zustand (passeport)
+  types/          Types partagés (Exhibition, Room, QuizQuestion)
 public/           Fichiers statiques (modèles, textures, images)
 ```
 
@@ -63,10 +64,10 @@ Utiliser ces tokens plutôt que des couleurs en dur (`#...`, `zinc-*`, etc.).
 
    | Qui | Possède | Périmètre |
    |-----|---------|-----------|
-   | Cheikh | `app/page.tsx`, `src/features/` | Interface : accueil, fiches, passeport, quiz |
+   | Cheikh | `app/page.tsx`, `app/liste/`, `src/types/`, `src/data/`, `src/stores/`, `src/features/` | Interface, données, logique : accueil, version sans 3D, fiches, passeport, quiz, aide |
    | Oumar | `app/musee/`, `src/three/` | 3D : hall, salles, portails |
-   | Partagé | `src/data/`, `src/types/` | Modification après accord |
+   | Communs | `app/layout.tsx`, `app/globals.css`, `package.json`, `tsconfig.json`, configs ESLint et Next, `CLAUDE.md` | Modification après accord de l'équipe |
 
-   Les autres fichiers communs (`app/layout.tsx`, `app/globals.css`, `package.json`, `CLAUDE.md`, `tsconfig.json`, config ESLint ou Next) ne sont modifiés qu'après accord de l'équipe. Si une tâche semble l'exiger, le signaler au lieu de le faire.
+   Oumar importe les fichiers de Cheikh (types, données, stores, composants) dans `/musee` sans les modifier. S'il lui faut un changement, il le demande à Cheikh. De même, si une tâche semble exiger de modifier un fichier d'un autre ou un fichier commun, le signaler au lieu de le faire.
 4. Ne jamais commiter de secrets : les clés vont dans `.env.local`.
 5. Avant de rendre la main : `npm run lint` et `npm run build` doivent passer.
