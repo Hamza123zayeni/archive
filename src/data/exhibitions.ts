@@ -12,6 +12,14 @@ export const exhibitions: Exhibition[] = [
     impact:
       "Chaque pays doit désormais publier et renforcer tous les cinq ans ses engagements de réduction d'émissions : le climat devient un sujet de suivi permanent pour presque toute la planète.",
     source: "https://unfccc.int/process-and-meetings/the-paris-agreement",
+    image: "/images/expositions/accord-de-paris.webp",
+    imageAlt: "La tour Eiffel illuminée en vert pendant la COP21, à Paris",
+    imageCredit: {
+      author: "Yann Caradec",
+      license: "CC BY-SA 2.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:-COP21_-_Human_Energy_%C3%A0_la_Tour_Eiffel_%C3%A0_Paris_-_-climatechange_(23205089919).jpg",
+    },
   },
   {
     id: "kunming-montreal",
@@ -23,6 +31,14 @@ export const exhibitions: Exhibition[] = [
     impact:
       "Pour la première fois, la protection de la nature reçoit un objectif chiffré et mondial, comme l'Accord de Paris l'a fait pour le climat.",
     source: "https://www.cbd.int/gbf",
+    image: "/images/expositions/kunming-montreal.webp",
+    imageAlt: "Séance d’adoption du cadre de Kunming-Montréal à la COP15",
+    imageCredit: {
+      author: "Julian Haber, UN Biodiversity",
+      license: "CC BY 2.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:22dec19-COP15-Adoption-of-the-Kunming-Montreal-Framework-8881.jpg",
+    },
   },
   {
     id: "couche-ozone",
@@ -35,6 +51,14 @@ export const exhibitions: Exhibition[] = [
       "La preuve qu'un accord mondial peut réparer un problème planétaire. En bonus, l'élimination de ces gaz aide aussi à limiter le réchauffement climatique.",
     source:
       "https://wmo.int/news/media-centre/ozone-layer-recovery-track-helping-avoid-global-warming-05degc",
+    image: "/images/expositions/couche-ozone.webp",
+    imageAlt: "Carte satellite du trou de la couche d’ozone au-dessus de l’Antarctique en 2024",
+    imageCredit: {
+      author: "NASA",
+      license: "Domaine public",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Ozone_Hole_2024_Update.webp",
+    },
   },
   {
     id: "traite-haute-mer",
@@ -46,6 +70,14 @@ export const exhibitions: Exhibition[] = [
     impact:
       "La haute mer, longtemps sans règles communes, peut désormais accueillir des aires marines protégées décidées collectivement.",
     source: "https://news.un.org/en/story/2026/01/1166762",
+    image: "/images/expositions/traite-haute-mer.webp",
+    imageAlt: "Un requin-baleine nage en pleine mer, la bouche ouverte",
+    imageCredit: {
+      author: "Matthew T. Rader",
+      license: "CC BY-SA 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Whale_Shark_(Rhincodon_typus)_with_open_mouth_in_La_Paz,_Mexico.jpg",
+    },
   },
 
   // ── Santé ──────────────────────────────────────────────────────
@@ -59,6 +91,14 @@ export const exhibitions: Exhibition[] = [
     impact:
       "Modifier un gène devient rapide et peu coûteux. Les premiers traitements issus de CRISPR, contre des maladies du sang, sont approuvés en 2023.",
     source: "https://www.nobelprize.org/prizes/chemistry/2020/summary/",
+    image: "/images/expositions/crispr-cas9.webp",
+    imageAlt: "Modèle 3D de la protéine Cas9 accrochée à un brin d’ADN",
+    imageCredit: {
+      author: "Thomas Splettstoesser (scistyle.com)",
+      license: "CC BY-SA 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Cas9_5AXW.png",
+    },
   },
   {
     id: "polio-afrique",
@@ -71,6 +111,14 @@ export const exhibitions: Exhibition[] = [
       "Le fruit de décennies de vaccination, jusque dans les villages les plus isolés. Plus de 90 % de la population mondiale vit désormais dans des régions libérées de la polio sauvage.",
     source:
       "https://www.who.int/news/item/25-08-2020-global-polio-eradication-initiative-applauds-who-african-region-for-wild-polio-free-certification",
+    image: "/images/expositions/polio-afrique.webp",
+    imageAlt: "Un enfant reçoit des gouttes de vaccin contre la polio au Nigeria",
+    imageCredit: {
+      author: "Asap_Kamal",
+      license: "CC BY-SA 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Polio_Vaccination_in_Nigeria.jpg",
+    },
   },
   {
     id: "vaccins-arnm",
@@ -82,6 +130,14 @@ export const exhibitions: Exhibition[] = [
     impact:
       "Un record de vitesse pour un vaccin, et une technologie que l'on peut adapter rapidement à de nouvelles maladies.",
     source: "https://www.nobelprize.org/prizes/medicine/2023/summary/",
+    image: "/images/expositions/vaccins-arnm.webp",
+    imageAlt: "Un flacon de vaccin contre la COVID-19",
+    imageCredit: {
+      author: "Whispyhistory",
+      license: "CC0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg",
+    },
   },
   {
     id: "vaccin-paludisme",
@@ -94,6 +150,14 @@ export const exhibitions: Exhibition[] = [
       "Le paludisme tue surtout de jeunes enfants en Afrique. Ce vaccin, utilisé avec les moustiquaires et les traitements, ajoute une nouvelle arme contre lui.",
     source:
       "https://www.who.int/news/item/06-10-2021-who-recommends-groundbreaking-malaria-vaccine-for-children-at-risk",
+    image: "/images/expositions/vaccin-paludisme.webp",
+    imageAlt: "Un moustique Anopheles, qui transmet le paludisme, en train de piquer",
+    imageCredit: {
+      author: "Jim Gathany, CDC",
+      license: "Domaine public",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Anopheles_stephensi.jpeg",
+    },
   },
 
   // ── Technologie ────────────────────────────────────────────────
@@ -107,6 +171,14 @@ export const exhibitions: Exhibition[] = [
     impact:
       "Il explique pourquoi les particules ont une masse. Sa découverte complète le Modèle standard de la physique et vaut le prix Nobel 2013 à François Englert et Peter Higgs.",
     source: "https://home.cern/science/physics/higgs-boson",
+    image: "/images/expositions/boson-de-higgs.webp",
+    imageAlt: "Trajectoires de particules d’une collision candidate au boson de Higgs dans le détecteur CMS",
+    imageCredit: {
+      author: "CMS Collaboration, CERN",
+      license: "CC BY 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:CMS-PHO-EVENTS-2012-007-1.png",
+    },
   },
   {
     id: "ondes-gravitationnelles",
@@ -118,9 +190,18 @@ export const exhibitions: Exhibition[] = [
     impact:
       "Une nouvelle façon d'observer l'Univers, non plus avec la lumière mais avec les vibrations de l'espace-temps. Prix Nobel de physique 2017.",
     source: "https://www.nobelprize.org/prizes/physics/2017/summary/",
+    image: "/images/expositions/ondes-gravitationnelles.webp",
+    imageAlt: "Simulation de deux trous noirs sur le point de fusionner",
+    imageCredit: {
+      author: "NASA Scientific Visualization Studio",
+      license: "Domaine public",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Black_Holes_Vertical_Video_(SVS14793_-_Binary_Black_Hole_Still).jpg",
+    },
   },
   {
     id: "alphafold",
+    // Pas d’image libre de qualité trouvée : visuel en code (dégradé + pictogramme).
     roomId: "technologie",
     title: "AlphaFold prédit la forme des protéines",
     year: 2020,
@@ -140,5 +221,13 @@ export const exhibitions: Exhibition[] = [
     impact:
       "Il voit des galaxies formées peu après le Big Bang et analyse l'atmosphère de planètes autour d'autres étoiles.",
     source: "https://science.nasa.gov/mission/webb/",
+    image: "/images/expositions/james-webb.webp",
+    imageAlt: "Les « Falaises cosmiques » de la nébuleuse de la Carène vues par le télescope James Webb",
+    imageCredit: {
+      author: "NASA, ESA, CSA, STScI",
+      license: "Domaine public",
+      source:
+        "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg",
+    },
   },
 ];
