@@ -38,3 +38,10 @@ export type HelpContent = {
   sections: HelpSection[];
   noThreeD: { text: string; label: string; href: string };
 };
+
+export type HomeContent = {
+  title: string;
+  tagline: string;
+  enter: { label: string; href: string };
+  noThreeD: { label: string; href: string };
+};
