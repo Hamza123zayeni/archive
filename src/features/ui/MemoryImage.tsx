@@ -108,6 +108,15 @@ function RoomIcon({ roomId }: { roomId: string }) {
       </svg>
     );
   }
+  if (roomId === "espace") {
+    return (
+      <svg {...common}>
+        <circle cx="32" cy="32" r="11" />
+        <ellipse cx="32" cy="32" rx="26" ry="8" transform="rotate(-20 32 32)" />
+        <path d="M50 10v6M47 13h6M12 46v4M10 48h4" />
+      </svg>
+    );
+  }
   return (
     <svg {...common}>
       <circle cx="32" cy="32" r="4" />

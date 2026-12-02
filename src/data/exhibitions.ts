@@ -182,7 +182,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "ondes-gravitationnelles",
-    roomId: "technologie",
+    roomId: "espace",
     title: "Les ondes gravitationnelles détectées",
     year: 2015,
     summary:
@@ -213,7 +213,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "james-webb",
-    roomId: "technologie",
+    roomId: "espace",
     title: "Le télescope spatial James Webb",
     year: 2022,
     summary:
@@ -228,6 +228,92 @@ export const exhibitions: Exhibition[] = [
       license: "Domaine public",
       source:
         "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg",
+    },
+  },
+
+  // ── Technologie (ajouts) ───────────────────────────────────────
+  {
+    id: "fusion-nucleaire",
+    roomId: "technologie",
+    title: "L'ignition de la fusion nucléaire",
+    year: 2022,
+    summary:
+      "Le 5 décembre 2022, au National Ignition Facility (États-Unis), 192 lasers frappent une minuscule capsule de combustible. Pour la première fois, la réaction de fusion libère plus d'énergie (3,15 mégajoules) que celle apportée par les lasers (2,05 mégajoules).",
+    impact:
+      "C'est la preuve scientifique que la fusion, l'énergie des étoiles, peut produire un gain d'énergie. Il reste un long chemin avant une centrale, mais un verrou étudié depuis plus de 60 ans vient de sauter.",
+    source:
+      "https://www.energy.gov/articles/doe-national-laboratory-makes-history-achieving-fusion-ignition",
+    image: "/images/expositions/fusion-nucleaire.webp",
+    imageAlt:
+      "La chambre de cible sphérique du National Ignition Facility, hérissée d'instruments",
+    imageCredit: {
+      author: "Lawrence Livermore National Security",
+      license: "CC BY-SA 3.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:National_Ignition_Facility%27s_target_chamber.jpg",
+    },
+  },
+  {
+    id: "genome-complet",
+    roomId: "technologie",
+    title: "Le génome humain enfin complet",
+    year: 2022,
+    summary:
+      "Le 31 mars 2022, le consortium Telomere-to-Telomere (T2T) publie la première séquence complète d'un génome humain, sans aucun trou. Le Projet génome humain, achevé en 2003, laissait encore environ 8 % de l'ADN impossible à lire.",
+    impact:
+      "Les régions enfin déchiffrées, longtemps hors de portée des machines, aident à mieux comprendre la diversité humaine et certaines maladies génétiques.",
+    source:
+      "https://www.genome.gov/news/news-release/Researchers-generate-the-first-complete-gapless-sequence-of-a-human-genome",
+    image: "/images/expositions/genome-complet.webp",
+    imageAlt: "Les 23 paires de chromosomes humains rangées côte à côte (caryotype)",
+    imageCredit: {
+      author: "National Human Genome Research Institute (NHGRI)",
+      license: "Domaine public",
+      source:
+        "https://commons.wikimedia.org/wiki/File:NHGRI_human_male_karyotype.png",
+    },
+  },
+
+  // ── Espace (ajouts ; James Webb et les ondes gravitationnelles
+  //    sont plus haut, déplacés depuis Technologie) ───────────────
+  {
+    id: "trou-noir",
+    roomId: "espace",
+    title: "La première image d'un trou noir",
+    year: 2019,
+    summary:
+      "Le 10 avril 2019, la collaboration Event Horizon Telescope dévoile la première image d'un trou noir, au cœur de la galaxie M87, à 55 millions d'années-lumière. Huit radiotélescopes répartis sur la planète ont travaillé ensemble comme un télescope de la taille de la Terre.",
+    impact:
+      "On voit enfin l'ombre d'un trou noir, telle que la prévoyait la relativité générale d'Einstein. En 2022, la même équipe photographie Sagittarius A*, le trou noir au centre de notre galaxie.",
+    source: "https://www.eso.org/public/news/eso1907/",
+    image: "/images/expositions/trou-noir.webp",
+    imageAlt:
+      "Un anneau de lumière orangée autour de l'ombre sombre du trou noir de M87",
+    imageCredit: {
+      author: "Event Horizon Telescope Collaboration",
+      license: "CC BY 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg",
+    },
+  },
+  {
+    id: "ingenuity",
+    roomId: "espace",
+    title: "Ingenuity vole sur Mars",
+    year: 2021,
+    summary:
+      "Le 19 avril 2021, le petit hélicoptère Ingenuity, arrivé sur Mars avec le rover Perseverance, décolle et vole une quarantaine de secondes. C'est le premier vol motorisé et contrôlé sur une autre planète.",
+    impact:
+      "Prévu pour cinq vols d'essai, il en réalise 72 jusqu'en janvier 2024. Il ouvre la voie à l'exploration aérienne d'autres mondes.",
+    source:
+      "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/",
+    image: "/images/expositions/ingenuity.webp",
+    imageAlt: "Le petit hélicoptère Ingenuity posé sur le sol rougeâtre de Mars",
+    imageCredit: {
+      author: "NASA/JPL-Caltech/ASU/MSSS",
+      license: "Domaine public",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Mastcam-Z_Gives_Ingenuity_a_Close-up.jpg",
     },
   },
 ];

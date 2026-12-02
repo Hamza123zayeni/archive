@@ -88,16 +88,16 @@ export const quiz: QuizQuestion[] = [
     id: "tech-2",
     roomId: "technologie",
     question:
-      "Qu'est-ce qui a produit les premières ondes gravitationnelles détectées en 2015 ?",
+      "Qu'a réussi le National Ignition Facility le 5 décembre 2022 ?",
     choices: [
-      "Une éruption solaire",
-      "La fusion de deux trous noirs",
-      "Une comète",
-      "Un séisme",
+      "Produire par fusion plus d'énergie que les lasers n'en ont apporté",
+      "Mettre en service la première centrale à fusion",
+      "Faire tourner un réacteur sans uranium pendant un an",
+      "Découvrir un nouvel élément chimique",
     ],
-    answerIndex: 1,
+    answerIndex: 0,
     explanation:
-      "Les détecteurs LIGO ont capté le signal de deux trous noirs qui fusionnaient.",
+      "La réaction a libéré 3,15 mégajoules pour 2,05 mégajoules apportés par les lasers : c'est l'« ignition », une première scientifique.",
   },
   {
     id: "tech-3",
@@ -112,5 +112,43 @@ export const quiz: QuizQuestion[] = [
     answerIndex: 1,
     explanation:
       "AlphaFold prédit la structure 3D des protéines, ce qui a valu à ses créateurs le prix Nobel de chimie 2024.",
+  },
+
+  // ── Espace ─────────────────────────────────────────────────────
+  {
+    // Ancienne question « tech-2 », déplacée avec les ondes gravitationnelles.
+    id: "espace-1",
+    roomId: "espace",
+    question:
+      "Qu'est-ce qui a produit les premières ondes gravitationnelles détectées en 2015 ?",
+    choices: [
+      "Une éruption solaire",
+      "La fusion de deux trous noirs",
+      "Une comète",
+      "Un séisme",
+    ],
+    answerIndex: 1,
+    explanation:
+      "Les détecteurs LIGO ont capté le signal de deux trous noirs qui fusionnaient.",
+  },
+  {
+    id: "espace-2",
+    roomId: "espace",
+    question:
+      "Dans quel type de lumière le télescope James Webb observe-t-il l'Univers ?",
+    choices: ["Les rayons X", "L'ultraviolet", "L'infrarouge", "Les ondes radio"],
+    answerIndex: 2,
+    explanation:
+      "Webb observe en infrarouge : il voit à travers la poussière cosmique et capte la lumière des galaxies les plus lointaines.",
+  },
+  {
+    id: "espace-3",
+    roomId: "espace",
+    question:
+      "Dans quelle galaxie se trouve le premier trou noir photographié, en 2019 ?",
+    choices: ["La Voie lactée", "Andromède", "M87", "Le Grand Nuage de Magellan"],
+    answerIndex: 2,
+    explanation:
+      "Le trou noir M87* se trouve au cœur de la galaxie M87, à environ 55 millions d'années-lumière de la Terre.",
   },
 ];
