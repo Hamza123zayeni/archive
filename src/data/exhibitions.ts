@@ -1,0 +1,144 @@
+import type { Exhibition } from "../types";
+
+export const exhibitions: Exhibition[] = [
+  // ── Environnement ──────────────────────────────────────────────
+  {
+    id: "accord-de-paris",
+    roomId: "environnement",
+    title: "L'Accord de Paris",
+    year: 2015,
+    summary:
+      "Le 12 décembre 2015, lors de la COP21, 196 parties adoptent le premier accord universel sur le climat. Objectif : contenir le réchauffement nettement sous 2 °C et poursuivre les efforts pour le limiter à 1,5 °C.",
+    impact:
+      "Chaque pays doit désormais publier et renforcer tous les cinq ans ses engagements de réduction d'émissions : le climat devient un sujet de suivi permanent pour presque toute la planète.",
+    source: "https://unfccc.int/process-and-meetings/the-paris-agreement",
+  },
+  {
+    id: "kunming-montreal",
+    roomId: "environnement",
+    title: "Le cadre mondial pour la biodiversité",
+    year: 2022,
+    summary:
+      "En décembre 2022, à la COP15, les pays adoptent le cadre mondial de Kunming-Montréal : 23 cibles pour stopper et inverser la perte de biodiversité, dont la protection d'au moins 30 % des terres et des mers d'ici 2030.",
+    impact:
+      "Pour la première fois, la protection de la nature reçoit un objectif chiffré et mondial, comme l'Accord de Paris l'a fait pour le climat.",
+    source: "https://www.cbd.int/gbf",
+  },
+  {
+    id: "couche-ozone",
+    roomId: "environnement",
+    title: "La couche d'ozone se reconstitue",
+    year: 2023,
+    summary:
+      "En janvier 2023, le groupe d'experts soutenu par l'ONU confirme que près de 99 % des substances qui détruisent l'ozone ont été éliminées grâce au Protocole de Montréal. La couche d'ozone devrait retrouver son état de 1980 d'ici quatre décennies environ.",
+    impact:
+      "La preuve qu'un accord mondial peut réparer un problème planétaire. En bonus, l'élimination de ces gaz aide aussi à limiter le réchauffement climatique.",
+    source:
+      "https://wmo.int/news/media-centre/ozone-layer-recovery-track-helping-avoid-global-warming-05degc",
+  },
+  {
+    id: "traite-haute-mer",
+    roomId: "environnement",
+    title: "Le traité sur la haute mer",
+    year: 2026,
+    summary:
+      "Adopté en 2023, l'accord sur la haute mer (BBNJ) entre en vigueur le 17 janvier 2026, après avoir dépassé les 60 ratifications. Il protège la biodiversité des eaux internationales, qui couvrent près des deux tiers de l'océan.",
+    impact:
+      "La haute mer, longtemps sans règles communes, peut désormais accueillir des aires marines protégées décidées collectivement.",
+    source: "https://news.un.org/en/story/2026/01/1166762",
+  },
+
+  // ── Santé ──────────────────────────────────────────────────────
+  {
+    id: "crispr-cas9",
+    roomId: "sante",
+    title: "Les ciseaux génétiques CRISPR-Cas9",
+    year: 2012,
+    summary:
+      "En 2012, Emmanuelle Charpentier et Jennifer Doudna montrent qu'on peut utiliser CRISPR-Cas9 pour couper l'ADN à un endroit précis. Elles reçoivent le prix Nobel de chimie en 2020.",
+    impact:
+      "Modifier un gène devient rapide et peu coûteux. Les premiers traitements issus de CRISPR, contre des maladies du sang, sont approuvés en 2023.",
+    source: "https://www.nobelprize.org/prizes/chemistry/2020/summary/",
+  },
+  {
+    id: "polio-afrique",
+    roomId: "sante",
+    title: "L'Afrique libérée de la polio sauvage",
+    year: 2020,
+    summary:
+      "Le 25 août 2020, la Région africaine de l'OMS est certifiée exempte de poliovirus sauvage, quatre ans après le dernier cas détecté au Nigeria.",
+    impact:
+      "Le fruit de décennies de vaccination, jusque dans les villages les plus isolés. Plus de 90 % de la population mondiale vit désormais dans des régions libérées de la polio sauvage.",
+    source:
+      "https://www.who.int/news/item/25-08-2020-global-polio-eradication-initiative-applauds-who-african-region-for-wild-polio-free-certification",
+  },
+  {
+    id: "vaccins-arnm",
+    roomId: "sante",
+    title: "Les vaccins à ARN messager",
+    year: 2020,
+    summary:
+      "Fin 2020, moins d'un an après l'apparition de la COVID-19, les premiers vaccins à ARN messager sont autorisés. Ils reposent sur les travaux de Katalin Karikó et Drew Weissman, prix Nobel de médecine 2023.",
+    impact:
+      "Un record de vitesse pour un vaccin, et une technologie que l'on peut adapter rapidement à de nouvelles maladies.",
+    source: "https://www.nobelprize.org/prizes/medicine/2023/summary/",
+  },
+  {
+    id: "vaccin-paludisme",
+    roomId: "sante",
+    title: "Le premier vaccin contre le paludisme",
+    year: 2021,
+    summary:
+      "Le 6 octobre 2021, l'OMS recommande pour la première fois un vaccin contre le paludisme, le RTS,S, pour les enfants vivant dans les zones où la maladie circule beaucoup.",
+    impact:
+      "Le paludisme tue surtout de jeunes enfants en Afrique. Ce vaccin, utilisé avec les moustiquaires et les traitements, ajoute une nouvelle arme contre lui.",
+    source:
+      "https://www.who.int/news/item/06-10-2021-who-recommends-groundbreaking-malaria-vaccine-for-children-at-risk",
+  },
+
+  // ── Technologie ────────────────────────────────────────────────
+  {
+    id: "boson-de-higgs",
+    roomId: "technologie",
+    title: "La découverte du boson de Higgs",
+    year: 2012,
+    summary:
+      "Le 4 juillet 2012, le CERN annonce la découverte d'une nouvelle particule au Grand collisionneur de hadrons (LHC) : le boson de Higgs, prédit près de 50 ans plus tôt.",
+    impact:
+      "Il explique pourquoi les particules ont une masse. Sa découverte complète le Modèle standard de la physique et vaut le prix Nobel 2013 à François Englert et Peter Higgs.",
+    source: "https://home.cern/science/physics/higgs-boson",
+  },
+  {
+    id: "ondes-gravitationnelles",
+    roomId: "technologie",
+    title: "Les ondes gravitationnelles détectées",
+    year: 2015,
+    summary:
+      "Le 14 septembre 2015, les détecteurs LIGO captent pour la première fois des ondes gravitationnelles, produites par la fusion de deux trous noirs. Einstein les avait prédites un siècle plus tôt.",
+    impact:
+      "Une nouvelle façon d'observer l'Univers, non plus avec la lumière mais avec les vibrations de l'espace-temps. Prix Nobel de physique 2017.",
+    source: "https://www.nobelprize.org/prizes/physics/2017/summary/",
+  },
+  {
+    id: "alphafold",
+    roomId: "technologie",
+    title: "AlphaFold prédit la forme des protéines",
+    year: 2020,
+    summary:
+      "En 2020, l'intelligence artificielle AlphaFold prédit la forme 3D des protéines avec une précision proche des mesures en laboratoire, un problème resté ouvert pendant 50 ans.",
+    impact:
+      "Les structures de centaines de millions de protéines sont mises à disposition de tous les chercheurs. Prix Nobel de chimie 2024.",
+    source: "https://www.nobelprize.org/prizes/chemistry/2024/summary/",
+  },
+  {
+    id: "james-webb",
+    roomId: "technologie",
+    title: "Le télescope spatial James Webb",
+    year: 2022,
+    summary:
+      "Lancé le 25 décembre 2021, le télescope James Webb dévoile ses premières images en juillet 2022. Il observe l'Univers en infrarouge depuis 1,5 million de kilomètres de la Terre.",
+    impact:
+      "Il voit des galaxies formées peu après le Big Bang et analyse l'atmosphère de planètes autour d'autres étoiles.",
+    source: "https://science.nasa.gov/mission/webb/",
+  },
+];

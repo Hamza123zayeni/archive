@@ -1,0 +1,34 @@
+import type { Exhibition, QuizQuestion, Room } from "../types";
+import { exhibitions } from "./exhibitions";
+import { quiz } from "./quiz";
+import { rooms } from "./rooms";
+
+export function getRooms(): Room[] {
+  return rooms;
+}
+
+export function getRoom(id: string): Room | undefined {
+  return rooms.find((room) => room.id === id);
+}
+
+/** Toutes les expositions (utile pour le total du passeport). */
+export function getExhibitions(): Exhibition[] {
+  return exhibitions;
+}
+
+export function getExhibition(id: string): Exhibition | undefined {
+  return exhibitions.find((exhibition) => exhibition.id === id);
+}
+
+/** Expositions d'une salle, dans l'ordre de `room.exhibitionIds`. */
+export function getExhibitionsByRoom(roomId: string): Exhibition[] {
+  const room = getRoom(roomId);
+  if (!room) return [];
+  return room.exhibitionIds
+    .map((id) => getExhibition(id))
+    .filter((exhibition): exhibition is Exhibition => exhibition !== undefined);
+}
+
+export function getQuizByRoom(roomId: string): QuizQuestion[] {
+  return quiz.filter((question) => question.roomId === roomId);
+}
