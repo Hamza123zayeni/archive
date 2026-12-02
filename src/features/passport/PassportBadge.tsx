@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { getExhibitions, getRooms } from "@/src/data";
 import { usePassport } from "@/src/stores/passport";
 import { useHydrated } from "@/src/stores/useHydrated";
+import "@/src/features/ui/effects.css";
 
 const rooms = getRooms();
 const total = getExhibitions().length;
@@ -90,7 +91,6 @@ export default function PassportBadge() {
     }
   }
 
-  const label = `${hydrated ? discovered : "–"}/${total} expositions découvertes`;
 
   return (
     <div
@@ -108,7 +108,16 @@ export default function PassportBadge() {
         <span aria-hidden="true" className="text-accent">
           ◆
         </span>
-        <span>{label}</span>
+        <span>
+          {/* La clé change quand le compteur change : l'animation « pop » rejoue. */}
+          <span
+            key={discovered}
+            className={hydrated && discovered > 0 ? "fx-pop" : undefined}
+          >
+            {hydrated ? discovered : "–"}
+          </span>
+          /{total} expositions découvertes
+        </span>
       </button>
 
       <p

@@ -1,6 +1,16 @@
-import type { Exhibition, HelpContent, HomeContent, QuizQuestion, Room } from "../types";
+import type {
+  Ambiance,
+  Exhibition,
+  HelpContent,
+  HomeContent,
+  ListeContent,
+  QuizQuestion,
+  Room,
+} from "../types";
+import { ambiance } from "./ambiance";
 import { help } from "./help";
 import { home } from "./home";
+import { liste } from "./liste";
 import { exhibitions } from "./exhibitions";
 import { quiz } from "./quiz";
 import { rooms } from "./rooms";
@@ -41,4 +51,12 @@ export function getHelp(): HelpContent {
 
 export function getHome(): HomeContent {
   return home;
+}
+
+export function getAmbiance(page: "accueil" | "liste"): Ambiance {
+  return ambiance[page];
+}
+
+export function getListe(): ListeContent {
+  return liste;
 }

@@ -1,20 +1,19 @@
 import type { HelpContent } from "../types";
 
+/** Tutoriel en 4 étapes, affiché par le bouton « ? ». */
 export const help: HelpContent = {
   title: "Comment visiter le musée",
-  intro:
-    "Les souvenirs des réussites de l'humanité s'effacent. Explorez les salles et faites-les revivre en découvrant chaque exposition.",
-  sections: [
+  steps: [
     {
-      id: "deplacer",
-      title: "Se déplacer",
-      text: "Avancez, reculez et tournez avec le clavier. Faites glisser la souris (ou le doigt sur téléphone) pour regarder autour de vous.",
+      id: "bienvenue",
+      title: "Bienvenue au musée",
+      text: "Les souvenirs des réussites de l'humanité, de 2006 à 2026, sont en train de s'effacer. Explorez les salles pour les faire revivre. Dans la visite 3D, avancez, reculez et tournez avec le clavier, et faites glisser la souris (ou le doigt) pour regarder autour de vous.",
       keys: ["Z", "Q", "S", "D", "↑", "←", "↓", "→"],
     },
     {
       id: "exposition",
-      title: "Ouvrir une exposition",
-      text: "Approchez-vous d'une exposition pâlie et cliquez dessus : sa fiche s'ouvre et le souvenir reprend ses couleurs. Fermez la fiche avec « Fermer », la touche Échap ou un clic à côté.",
+      title: "Découvrir une exposition",
+      text: "Une exposition pâle et teintée est un souvenir qui s'efface. Cliquez dessus (ou appuyez sur « Découvrir ») : sa fiche s'ouvre et, en la refermant, le souvenir reprend ses vraies couleurs. Fermez la fiche avec « Fermer », la touche Échap ou un clic à côté.",
     },
     {
       id: "passeport",
@@ -24,7 +23,7 @@ export const help: HelpContent = {
     {
       id: "quiz",
       title: "Le quiz",
-      text: "Chaque salle a son quiz de 3 questions. Une explication suit chaque réponse, et votre score s'affiche à la fin.",
+      text: "Chaque domaine a son quiz de 3 questions. Une explication suit chaque réponse, et votre score s'affiche à la fin. Vous pouvez recommencer autant de fois que vous le voulez.",
     },
   ],
   noThreeD: {

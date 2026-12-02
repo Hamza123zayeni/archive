@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { SyntheticEvent } from "react";
 import { getQuizByRoom, getRoom } from "@/src/data";
+import { useAnimatedClose } from "@/src/features/ui/useAnimatedClose";
 
 type Props = { roomId: string; onClose: () => void };
 
@@ -24,6 +25,7 @@ export default function RoomQuiz({ roomId, onClose }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
+  const { closing, requestClose } = useAnimatedClose(onClose);
 
   // Ouverture en modal + retour du focus à la fermeture.
   useEffect(() => {
@@ -49,7 +51,7 @@ export default function RoomQuiz({ roomId, onClose }: Props) {
 
   function handleCancel(event: SyntheticEvent<HTMLDialogElement>) {
     event.preventDefault();
-    onClose();
+    requestClose();
   }
 
   function answer(choiceIndex: number) {
@@ -91,7 +93,7 @@ export default function RoomQuiz({ roomId, onClose }: Props) {
       ref={dialogRef}
       aria-labelledby={titleId}
       onCancel={handleCancel}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-2xl border border-text/15 bg-surface/85 p-0 text-text backdrop-blur-md backdrop:bg-bg/60 backdrop:backdrop-blur-sm"
+      className={`fx-modal m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-2xl border border-text/15 bg-surface/85 p-0 text-text backdrop-blur-md backdrop:bg-bg/60 backdrop:backdrop-blur-sm ${closing ? "fx-closing" : ""}`}
     >
       <div className="flex flex-col gap-6 p-6">
         <header className="flex items-center justify-between gap-4">
@@ -105,7 +107,7 @@ export default function RoomQuiz({ roomId, onClose }: Props) {
             )}
             Quiz · {roomName}
           </p>
-          <button type="button" onClick={onClose} className={secondaryButton}>
+          <button type="button" onClick={requestClose} className={secondaryButton}>
             Fermer
           </button>
         </header>
@@ -132,7 +134,7 @@ export default function RoomQuiz({ roomId, onClose }: Props) {
               <button type="button" onClick={restart} className={primaryButton}>
                 Recommencer
               </button>
-              <button type="button" onClick={onClose} className={secondaryButton}>
+              <button type="button" onClick={requestClose} className={secondaryButton}>
                 Fermer
               </button>
             </div>

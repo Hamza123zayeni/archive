@@ -6,7 +6,9 @@ export type Exhibition = {
   summary: string;
   impact: string;
   source: string; // URL
-  image?: string;
+  image?: string; // chemin dans public/, ex. "/images/expositions/alphafold.webp"
+  imageAlt?: string; // description de l'image (accessibilité)
+  imageCredit?: ImageCredit;
 };
 
 export type Room = {
@@ -14,6 +16,23 @@ export type Room = {
   name: string;
   color: string;
   exhibitionIds: string[];
+  image?: string;
+  imageAlt?: string;
+  imageCredit?: ImageCredit;
+};
+
+/** Crédit d'une image : à afficher en petit à côté de l'image. */
+export type ImageCredit = {
+  author: string;
+  license: string; // ex. "CC BY-SA 4.0", "Domaine public"
+  source: string; // URL de la page de l'image (Wikimedia Commons)
+};
+
+/** Image d'ambiance (accueil, introduction de /liste). */
+export type Ambiance = {
+  image: string;
+  imageAlt: string;
+  imageCredit: ImageCredit;
 };
 
 export type QuizQuestion = {
@@ -25,7 +44,8 @@ export type QuizQuestion = {
   explanation: string;
 };
 
-export type HelpSection = {
+/** Une étape du tutoriel d’aide. */
+export type HelpStep = {
   id: string;
   title: string;
   text: string;
@@ -34,14 +54,24 @@ export type HelpSection = {
 
 export type HelpContent = {
   title: string;
-  intro: string;
-  sections: HelpSection[];
+  steps: HelpStep[];
   noThreeD: { text: string; label: string; href: string };
 };
 
 export type HomeContent = {
+  eyebrow?: string; // petite ligne au-dessus du titre
   title: string;
   tagline: string;
   enter: { label: string; href: string };
   noThreeD: { label: string; href: string };
+};
+
+export type ListeContent = {
+  eyebrow: string;
+  title: string;
+  tagline: string;
+  start: string; // bouton quand rien n'est découvert
+  continue: string; // bouton en cours de visite
+  restart: string; // bouton quand tout est découvert
+  back3d: { label: string; href: string };
 };

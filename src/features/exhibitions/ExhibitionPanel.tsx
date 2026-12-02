@@ -4,6 +4,8 @@ import { useEffect, useId, useRef } from "react";
 import type { MouseEvent, SyntheticEvent } from "react";
 import { getExhibition, getRoom } from "@/src/data";
 import { usePassport } from "@/src/stores/passport";
+import MemoryImage from "@/src/features/ui/MemoryImage";
+import { useAnimatedClose } from "@/src/features/ui/useAnimatedClose";
 
 type Props = { exhibitionId: string | null; onClose: () => void };
 
@@ -13,6 +15,7 @@ type Props = { exhibitionId: string | null; onClose: () => void };
  *
  * Utilise un <dialog> modal natif : le focus entre dans le panneau, Tab y reste
  * enfermé, et le focus revient à l'élément d'origine à la fermeture.
+ * Ouverture et fermeture animées (sauf si les animations sont réduites).
  */
 export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
   const exhibition = exhibitionId ? getExhibition(exhibitionId) : undefined;
@@ -22,6 +25,7 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const markAsSeen = usePassport((state) => state.markAsSeen);
+  const { closing, requestClose } = useAnimatedClose(onClose, exhibitionId);
 
   // Compte l'exposition dans le passeport à chaque ouverture.
   useEffect(() => {
@@ -45,18 +49,19 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
 
   if (!exhibition) return null;
 
-  // Échap : on laisse le parent fermer (il contrôle `exhibitionId`).
+  // Échap : on joue l'animation de sortie, puis le parent ferme.
   function handleCancel(event: SyntheticEvent<HTMLDialogElement>) {
     event.preventDefault();
-    onClose();
+    requestClose();
   }
 
   // Un clic sur le fond assombri a pour cible le <dialog> lui-même.
   function handleClick(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target === dialogRef.current) onClose();
+    if (event.target === dialogRef.current) requestClose();
   }
 
   const hasSource = exhibition.source.startsWith("http");
+  const color = room?.color ?? "currentColor";
 
   return (
     <dialog
@@ -64,59 +69,102 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
       aria-labelledby={titleId}
       onCancel={handleCancel}
       onClick={handleClick}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-text backdrop:bg-bg/60 backdrop:backdrop-blur-sm sm:left-auto sm:w-[28rem]"
+      className={`fx-sheet fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-text backdrop:bg-bg/65 backdrop:backdrop-blur-sm sm:left-auto sm:w-[30rem] ${closing ? "fx-closing" : ""}`}
     >
       <article
         key={exhibition.id}
-        className="flex h-full flex-col overflow-y-auto border-text/15 bg-surface/85 p-6 backdrop-blur-md sm:border-l"
+        className="flex h-full flex-col overflow-y-auto border-text/15 bg-surface/90 backdrop-blur-xl sm:border-l"
       >
-        <div className="mb-6 flex items-center justify-between gap-4">
-          {room && (
-            <span className="flex items-center gap-2 text-base text-muted">
-              <span
-                aria-hidden="true"
-                className="size-3 rounded-full"
-                style={{ backgroundColor: room.color }}
-              />
-              {room.name}
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={onClose}
-            className="ml-auto min-h-11 rounded-full border border-accent px-5 text-base text-accent transition-colors hover:bg-accent hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Fermer
-          </button>
-        </div>
+        {/* Image en vraies couleurs : ouvrir la fiche ravive le souvenir. */}
+        <figure>
+          <div className="relative">
+          <MemoryImage
+            src={exhibition.image}
+            alt={exhibition.imageAlt ?? exhibition.title}
+            color={color}
+            roomId={exhibition.roomId}
+            discovered
+            sizes="(min-width: 640px) 480px, 100vw"
+            priority
+            className="aspect-[16/10]"
+          />
 
-        <p className="font-display text-base text-accent2">{exhibition.year}</p>
-        <h2 id={titleId} className="mt-1 text-3xl font-bold leading-tight">
-          {exhibition.title}
-        </h2>
-
-        <p className="mt-6 text-base leading-relaxed">{exhibition.summary}</p>
-
-        <h3 className="mt-8 text-lg font-semibold">Pourquoi c&apos;est important</h3>
-        <p className="mt-2 text-base leading-relaxed text-muted">
-          {exhibition.impact}
-        </p>
-
-        <div className="mt-auto pt-8">
-          {hasSource ? (
-            <a
-              href={exhibition.source}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 text-base text-accent underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-4">
+            {room && (
+              <span className="flex items-center gap-2 rounded-full bg-bg/60 px-3 py-1 text-base text-text backdrop-blur-md">
+                <span
+                  aria-hidden="true"
+                  className="size-3 rounded-full"
+                  style={{ backgroundColor: room.color }}
+                />
+                {room.name}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={requestClose}
+              className="ml-auto min-h-11 rounded-full border border-accent bg-bg/60 px-5 text-base text-accent backdrop-blur-md transition-colors hover:bg-accent hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              Source
-              <span aria-hidden="true">↗</span>
-              <span className="sr-only">(s&apos;ouvre dans un nouvel onglet)</span>
-            </a>
-          ) : (
-            <p className="text-base text-muted">Source : {exhibition.source}</p>
+              Fermer
+            </button>
+          </div>
+
+          <p
+            aria-hidden="true"
+            className="absolute bottom-1 left-6 font-display text-7xl leading-none font-bold tracking-tight"
+            style={{ color }}
+          >
+            {exhibition.year}
+          </p>
+          </div>
+
+          {exhibition.imageCredit && (
+            <figcaption className="px-6 pt-2 text-sm text-muted">
+              Image : {exhibition.imageCredit.author} ·{" "}
+              {exhibition.imageCredit.license} ·{" "}
+              <a
+                href={exhibition.imageCredit.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-text focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                source<span className="sr-only"> de l&apos;image (nouvel onglet)</span>
+              </a>
+            </figcaption>
           )}
+        </figure>
+
+        <div className="flex flex-1 flex-col p-6">
+          <p className="sr-only">{exhibition.year}</p>
+          <h2 id={titleId} className="text-3xl leading-tight font-bold">
+            {exhibition.title}
+          </h2>
+
+          <p className="mt-5 text-base leading-relaxed">{exhibition.summary}</p>
+
+          <h3 className="mt-8 text-lg font-semibold">
+            Pourquoi c&apos;est important
+          </h3>
+          <p className="mt-2 text-base leading-relaxed text-muted">
+            {exhibition.impact}
+          </p>
+
+          <div className="mt-auto pt-8">
+            {hasSource ? (
+              <a
+                href={exhibition.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 text-base text-accent underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Source
+                <span aria-hidden="true">↗</span>
+                <span className="sr-only">(s&apos;ouvre dans un nouvel onglet)</span>
+              </a>
+            ) : (
+              <p className="text-base text-muted">Source : {exhibition.source}</p>
+            )}
+          </div>
         </div>
       </article>
     </dialog>
