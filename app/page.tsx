@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PassportBadge from "@/src/features/passport/PassportBadge";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       >
         Entrer dans le musée
       </Link>
+      <PassportBadge />
     </main>
   );
 }
