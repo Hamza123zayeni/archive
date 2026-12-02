@@ -1,11 +1,12 @@
 "use client";
 
-// Version provisoire de /liste, pour tester la fiche et le quiz.
+// Version provisoire de /liste, pour tester la fiche, le quiz et l'aide.
 // La vraie version sans 3D (cartes, effacement) arrive à la tâche 6.
 
 import { useState } from "react";
 import { getExhibitionsByRoom, getRooms } from "@/src/data";
 import ExhibitionPanel from "@/src/features/exhibitions/ExhibitionPanel";
+import HelpButton from "@/src/features/help/HelpButton";
 import PassportBadge from "@/src/features/passport/PassportBadge";
 import RoomQuiz from "@/src/features/quiz/RoomQuiz";
 
@@ -63,6 +64,7 @@ export default function ListePage() {
         />
       )}
       <PassportBadge />
+      <HelpButton />
     </main>
   );
 }
