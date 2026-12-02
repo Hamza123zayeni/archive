@@ -45,9 +45,9 @@ export const rooms: Room[] = [
     color: "#8B5CF6",
     exhibitionIds: [
       "boson-de-higgs",
-      "ondes-gravitationnelles",
       "alphafold",
-      "james-webb",
+      "fusion-nucleaire",
+      "genome-complet",
     ],
     image: "/images/salles/technologie.webp",
     imageAlt: "Le tunnel du Grand collisionneur de hadrons (LHC) au CERN",
@@ -56,6 +56,26 @@ export const rooms: Room[] = [
       license: "CC BY-SA 3.0",
       source:
         "https://commons.wikimedia.org/wiki/File:Views_of_the_LHC_tunnel_sector_3-4,_tirage_2.jpg",
+    },
+  },
+  {
+    id: "espace",
+    name: "Espace",
+    color: "#FBBF24",
+    exhibitionIds: [
+      "ondes-gravitationnelles",
+      "trou-noir",
+      "ingenuity",
+      "james-webb",
+    ],
+    image: "/images/salles/espace.webp",
+    imageAlt:
+      "Le premier champ profond du télescope James Webb : des milliers de galaxies lointaines",
+    imageCredit: {
+      author: "NASA, ESA, CSA, STScI",
+      license: "Domaine public",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg",
     },
   },
 ];

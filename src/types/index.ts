@@ -1,6 +1,6 @@
 export type Exhibition = {
   id: string;
-  roomId: string; // "environnement" | "sante" | "technologie"
+  roomId: string; // "environnement" | "sante" | "technologie" | "espace"
   title: string;
   year: number;
   summary: string;

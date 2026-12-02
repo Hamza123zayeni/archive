@@ -21,6 +21,10 @@ Toutes les images de ce dossier viennent de [Wikimedia Commons](https://commons.
 | `boson-de-higgs.webp` | Collision candidate au boson de Higgs, détecteur CMS (2012) | CMS Collaboration (T. McCauley, L. Taylor), CERN | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:CMS-PHO-EVENTS-2012-007-1.png) |
 | `ondes-gravitationnelles.webp` | Simulation d'un couple de trous noirs | NASA Scientific Visualization Studio | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Black_Holes_Vertical_Video_(SVS14793_-_Binary_Black_Hole_Still).jpg) |
 | `james-webb.webp` | « Cosmic Cliffs », nébuleuse de la Carène | NASA, ESA, CSA, STScI | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg) |
+| `fusion-nucleaire.webp` | Chambre de cible du National Ignition Facility | Lawrence Livermore National Security | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:National_Ignition_Facility%27s_target_chamber.jpg) |
+| `genome-complet.webp` | Caryotype humain | National Human Genome Research Institute (NHGRI) | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:NHGRI_human_male_karyotype.png) |
+| `trou-noir.webp` | Première image d'un trou noir (M87*) | Event Horizon Telescope Collaboration | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg) |
+| `ingenuity.webp` | L'hélicoptère Ingenuity sur Mars | NASA/JPL-Caltech/ASU/MSSS | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Mastcam-Z_Gives_Ingenuity_a_Close-up.jpg) |
 
 L'exposition AlphaFold n'a pas d'image : le site affiche à sa place un visuel dessiné en code.
 
@@ -30,6 +34,7 @@ L'exposition AlphaFold n'a pas d'image : le site affiche à sa place un visuel d
 |---|---|---|---|---|
 | `environnement.webp` | La Terre, « Blue Marble » | NASA, Reto Stöckli | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Blue_Marble_Western_Hemisphere.jpg) |
 | `sante.webp` | Pipetage en laboratoire | National Cancer Institute | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Pipetting_culture_media.jpg) |
+| `espace.webp` | Premier champ profond du télescope James Webb | NASA, ESA, CSA, STScI | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg) |
 | `technologie.webp` | Tunnel du LHC, CERN | Maximilien Brice, CERN | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Views_of_the_LHC_tunnel_sector_3-4,_tirage_2.jpg) |
 
 ## Ambiance (`ambiance/`)
