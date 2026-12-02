@@ -115,7 +115,7 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
               <span className="sr-only">(s&apos;ouvre dans un nouvel onglet)</span>
             </a>
           ) : (
-            <p className="text-base text-muted">Source : {exhibition.source}</p>
+            <p className="text-base text-muted">Source : {exhibition.source}</p>
           )}
         </div>
       </article>

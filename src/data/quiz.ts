@@ -6,17 +6,17 @@ export const quiz: QuizQuestion[] = [
     id: "env-1",
     roomId: "environnement",
     question:
-      "À combien l'Accord de Paris cherche-t-il à limiter le réchauffement, si possible ?",
-    choices: ["1,5 °C", "3 °C", "4 °C", "5 °C"],
+      "À combien l'Accord de Paris cherche-t-il à limiter le réchauffement, si possible ?",
+    choices: ["1,5 °C", "3 °C", "4 °C", "5 °C"],
     answerIndex: 0,
     explanation:
-      "L'Accord vise un réchauffement nettement inférieur à 2 °C, en poursuivant les efforts pour le limiter à 1,5 °C.",
+      "L'Accord vise un réchauffement nettement inférieur à 2 °C, en poursuivant les efforts pour le limiter à 1,5 °C.",
   },
   {
     id: "env-2",
     roomId: "environnement",
     question:
-      "Quel accord a permis à la couche d'ozone de commencer à se reconstituer ?",
+      "Quel accord a permis à la couche d'ozone de commencer à se reconstituer ?",
     choices: [
       "Le Protocole de Kyoto",
       "Le Protocole de Montréal",
@@ -25,24 +25,24 @@ export const quiz: QuizQuestion[] = [
     ],
     answerIndex: 1,
     explanation:
-      "Le Protocole de Montréal a permis d'éliminer près de 99 % des substances qui détruisent l'ozone.",
+      "Le Protocole de Montréal a permis d'éliminer près de 99 % des substances qui détruisent l'ozone.",
   },
   {
     id: "env-3",
     roomId: "environnement",
     question:
-      "Quelle part des terres et des mers le cadre de Kunming-Montréal veut-il protéger d'ici 2030 ?",
-    choices: ["10 %", "20 %", "30 %", "50 %"],
+      "Quelle part des terres et des mers le cadre de Kunming-Montréal veut-il protéger d'ici 2030 ?",
+    choices: ["10 %", "20 %", "30 %", "50 %"],
     answerIndex: 2,
     explanation:
-      "C'est la cible « 30x30 » : protéger au moins 30 % des terres et des mers d'ici 2030.",
+      "C'est la cible « 30x30 » : protéger au moins 30 % des terres et des mers d'ici 2030.",
   },
 
   // ── Santé ──────────────────────────────────────────────────────
   {
     id: "sante-1",
     roomId: "sante",
-    question: "À quoi sert la technologie CRISPR-Cas9 ?",
+    question: "À quoi sert la technologie CRISPR-Cas9 ?",
     choices: [
       "Observer les étoiles",
       "Couper l'ADN à un endroit précis",
@@ -51,13 +51,13 @@ export const quiz: QuizQuestion[] = [
     ],
     answerIndex: 1,
     explanation:
-      "CRISPR-Cas9 agit comme des « ciseaux génétiques » qui coupent l'ADN là où on le souhaite.",
+      "CRISPR-Cas9 agit comme des « ciseaux génétiques » qui coupent l'ADN là où on le souhaite.",
   },
   {
     id: "sante-2",
     roomId: "sante",
     question:
-      "En quelle année la Région africaine de l'OMS a-t-elle été certifiée libre de la polio sauvage ?",
+      "En quelle année la Région africaine de l'OMS a-t-elle été certifiée libre de la polio sauvage ?",
     choices: ["2010", "2016", "2020", "2024"],
     answerIndex: 2,
     explanation:
@@ -67,7 +67,7 @@ export const quiz: QuizQuestion[] = [
     id: "sante-3",
     roomId: "sante",
     question:
-      "Contre quelle maladie l'OMS a-t-elle recommandé un premier vaccin en 2021 ?",
+      "Contre quelle maladie l'OMS a-t-elle recommandé un premier vaccin en 2021 ?",
     choices: ["La rougeole", "Le paludisme", "La grippe", "La tuberculose"],
     answerIndex: 1,
     explanation:
@@ -78,7 +78,7 @@ export const quiz: QuizQuestion[] = [
   {
     id: "tech-1",
     roomId: "technologie",
-    question: "Où le boson de Higgs a-t-il été découvert en 2012 ?",
+    question: "Où le boson de Higgs a-t-il été découvert en 2012 ?",
     choices: ["À la NASA", "Au CERN", "Au MIT", "À l'ESA"],
     answerIndex: 1,
     explanation:
@@ -88,7 +88,7 @@ export const quiz: QuizQuestion[] = [
     id: "tech-2",
     roomId: "technologie",
     question:
-      "Qu'est-ce qui a produit les premières ondes gravitationnelles détectées en 2015 ?",
+      "Qu'est-ce qui a produit les premières ondes gravitationnelles détectées en 2015 ?",
     choices: [
       "Une éruption solaire",
       "La fusion de deux trous noirs",
@@ -102,7 +102,7 @@ export const quiz: QuizQuestion[] = [
   {
     id: "tech-3",
     roomId: "technologie",
-    question: "Que prédit l'intelligence artificielle AlphaFold ?",
+    question: "Que prédit l'intelligence artificielle AlphaFold ?",
     choices: [
       "La météo",
       "La forme 3D des protéines",

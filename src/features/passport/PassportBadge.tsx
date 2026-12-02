@@ -38,7 +38,7 @@ export default function PassportBadge() {
 
       const wasMuseumComplete = previous.seen.length === total;
       if (state.seen.length === total && !wasMuseumComplete) {
-        setCelebration("Bravo ! Vous avez fait revivre tout le musée.");
+        setCelebration("Bravo ! Vous avez fait revivre tout le musée.");
         return;
       }
 
@@ -48,7 +48,7 @@ export default function PassportBadge() {
           !isRoomComplete(room.exhibitionIds, previous.seen),
       );
       if (completedRoom) {
-        setCelebration(`Salle ${completedRoom.name} complète !`);
+        setCelebration(`Salle ${completedRoom.name} complète !`);
       }
     });
   }, []);
@@ -167,7 +167,7 @@ export default function PassportBadge() {
                     />
                   </div>
                   {complete && (
-                    <p className="text-muted">Salle complète, bravo !</p>
+                    <p className="text-muted">Salle complète, bravo !</p>
                   )}
                 </li>
               );
@@ -176,7 +176,7 @@ export default function PassportBadge() {
 
           {museumComplete && (
             <p className="mt-4 rounded-xl border border-accent2/60 px-3 py-2">
-              Félicitations ! Vous avez fait revivre toutes les expositions du
+              Félicitations ! Vous avez fait revivre toutes les expositions du
               musée.
             </p>
           )}

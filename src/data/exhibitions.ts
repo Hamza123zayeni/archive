@@ -8,9 +8,9 @@ export const exhibitions: Exhibition[] = [
     title: "L'Accord de Paris",
     year: 2015,
     summary:
-      "Le 12 décembre 2015, lors de la COP21, 196 parties adoptent le premier accord universel sur le climat. Objectif : contenir le réchauffement nettement sous 2 °C et poursuivre les efforts pour le limiter à 1,5 °C.",
+      "Le 12 décembre 2015, lors de la COP21, 196 parties adoptent le premier accord universel sur le climat. Objectif : contenir le réchauffement nettement sous 2 °C et poursuivre les efforts pour le limiter à 1,5 °C.",
     impact:
-      "Chaque pays doit désormais publier et renforcer tous les cinq ans ses engagements de réduction d'émissions : le climat devient un sujet de suivi permanent pour presque toute la planète.",
+      "Chaque pays doit désormais publier et renforcer tous les cinq ans ses engagements de réduction d'émissions : le climat devient un sujet de suivi permanent pour presque toute la planète.",
     source: "https://unfccc.int/process-and-meetings/the-paris-agreement",
   },
   {
@@ -19,7 +19,7 @@ export const exhibitions: Exhibition[] = [
     title: "Le cadre mondial pour la biodiversité",
     year: 2022,
     summary:
-      "En décembre 2022, à la COP15, les pays adoptent le cadre mondial de Kunming-Montréal : 23 cibles pour stopper et inverser la perte de biodiversité, dont la protection d'au moins 30 % des terres et des mers d'ici 2030.",
+      "En décembre 2022, à la COP15, les pays adoptent le cadre mondial de Kunming-Montréal : 23 cibles pour stopper et inverser la perte de biodiversité, dont la protection d'au moins 30 % des terres et des mers d'ici 2030.",
     impact:
       "Pour la première fois, la protection de la nature reçoit un objectif chiffré et mondial, comme l'Accord de Paris l'a fait pour le climat.",
     source: "https://www.cbd.int/gbf",
@@ -30,7 +30,7 @@ export const exhibitions: Exhibition[] = [
     title: "La couche d'ozone se reconstitue",
     year: 2023,
     summary:
-      "En janvier 2023, le groupe d'experts soutenu par l'ONU confirme que près de 99 % des substances qui détruisent l'ozone ont été éliminées grâce au Protocole de Montréal. La couche d'ozone devrait retrouver son état de 1980 d'ici quatre décennies environ.",
+      "En janvier 2023, le groupe d'experts soutenu par l'ONU confirme que près de 99 % des substances qui détruisent l'ozone ont été éliminées grâce au Protocole de Montréal. La couche d'ozone devrait retrouver son état de 1980 d'ici quatre décennies environ.",
     impact:
       "La preuve qu'un accord mondial peut réparer un problème planétaire. En bonus, l'élimination de ces gaz aide aussi à limiter le réchauffement climatique.",
     source:
@@ -68,7 +68,7 @@ export const exhibitions: Exhibition[] = [
     summary:
       "Le 25 août 2020, la Région africaine de l'OMS est certifiée exempte de poliovirus sauvage, quatre ans après le dernier cas détecté au Nigeria.",
     impact:
-      "Le fruit de décennies de vaccination, jusque dans les villages les plus isolés. Plus de 90 % de la population mondiale vit désormais dans des régions libérées de la polio sauvage.",
+      "Le fruit de décennies de vaccination, jusque dans les villages les plus isolés. Plus de 90 % de la population mondiale vit désormais dans des régions libérées de la polio sauvage.",
     source:
       "https://www.who.int/news/item/25-08-2020-global-polio-eradication-initiative-applauds-who-african-region-for-wild-polio-free-certification",
   },
@@ -103,7 +103,7 @@ export const exhibitions: Exhibition[] = [
     title: "La découverte du boson de Higgs",
     year: 2012,
     summary:
-      "Le 4 juillet 2012, le CERN annonce la découverte d'une nouvelle particule au Grand collisionneur de hadrons (LHC) : le boson de Higgs, prédit près de 50 ans plus tôt.",
+      "Le 4 juillet 2012, le CERN annonce la découverte d'une nouvelle particule au Grand collisionneur de hadrons (LHC) : le boson de Higgs, prédit près de 50 ans plus tôt.",
     impact:
       "Il explique pourquoi les particules ont une masse. Sa découverte complète le Modèle standard de la physique et vaut le prix Nobel 2013 à François Englert et Peter Higgs.",
     source: "https://home.cern/science/physics/higgs-boson",
