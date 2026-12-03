@@ -93,7 +93,7 @@ export default function RoomQuiz({ roomId, onClose }: Props) {
       ref={dialogRef}
       aria-labelledby={titleId}
       onCancel={handleCancel}
-      className={`fx-modal m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-2xl border border-text/15 bg-surface/85 p-0 text-text backdrop-blur-md backdrop:bg-bg/60 backdrop:backdrop-blur-sm ${closing ? "fx-closing" : ""}`}
+      className={`fx-modal m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-2xl border border-text/15 bg-surface/95 p-0 text-text backdrop:bg-bg/85 ${closing ? "fx-closing" : ""}`}
     >
       <div className="flex flex-col gap-6 p-6">
         <header className="flex items-center justify-between gap-4">
@@ -176,7 +176,7 @@ export default function RoomQuiz({ roomId, onClose }: Props) {
                       type="button"
                       onClick={() => answer(choiceIndex)}
                       disabled={answered}
-                      className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border bg-bg/40 px-4 py-2 text-left text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default ${state}`}
+                      className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border bg-bg/85 px-4 py-2 text-left text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default ${state}`}
                     >
                       <span>{choice}</span>
                       {mark && (

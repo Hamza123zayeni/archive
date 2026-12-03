@@ -10,6 +10,7 @@ import {
   getExhibitions,
   getListe,
   getRooms,
+  isMuseum3DReady,
 } from "@/src/data";
 import HelpButton from "@/src/features/help/HelpButton";
 import PassportBadge from "@/src/features/passport/PassportBadge";
@@ -52,29 +53,32 @@ export default function HallPage() {
         aria-labelledby="liste-titre"
         className="relative flex min-h-[88dvh] flex-col justify-end overflow-hidden"
       >
-        {/* Image d'ambiance : légère parallaxe au défilement (CSS seul). */}
-        <div aria-hidden="true" className="fx-parallax absolute inset-0">
+        {/* Image d'ambiance (fixe). */}
+        <div aria-hidden="true" className="absolute inset-0">
           <Image
             src={ambiance.image}
             alt=""
             fill
             priority
             sizes="100vw"
-            className="fx-kenburns opacity-75"
+            className="fx-kenburns"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/50 to-bg/30" />
-          <div className="absolute inset-0 bg-linear-to-r from-bg/80 via-bg/30 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/30 to-bg/5" />
+          <div className="absolute inset-0 bg-linear-to-r from-bg/65 via-bg/15 to-transparent" />
           <div className="fx-grain" />
         </div>
 
         <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-28 pb-12 sm:px-8 sm:pb-16">
-          <Link
-            href={text.back3d.href}
-            className={`inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-text/25 bg-bg/40 px-5 text-base text-text backdrop-blur-md transition-colors hover:border-accent hover:text-accent ${focusRing}`}
-          >
-            <span aria-hidden="true">←</span>
-            {text.back3d.label}
-          </Link>
+          {/* Caché tant que la visite 3D n'est pas prête (src/data/site.ts). */}
+          {isMuseum3DReady() && (
+            <Link
+              href={text.back3d.href}
+              className={`inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-text/25 bg-bg/85 px-5 text-base text-text transition-colors hover:border-accent hover:text-accent ${focusRing}`}
+            >
+              <span aria-hidden="true">←</span>
+              {text.back3d.label}
+            </Link>
+          )}
 
           <p className="font-display text-base tracking-[0.3em] text-muted uppercase">
             {text.eyebrow}

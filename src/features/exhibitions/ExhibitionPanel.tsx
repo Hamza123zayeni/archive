@@ -69,11 +69,11 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
       aria-labelledby={titleId}
       onCancel={handleCancel}
       onClick={handleClick}
-      className={`fx-sheet fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-text backdrop:bg-bg/65 backdrop:backdrop-blur-sm sm:left-auto sm:w-[30rem] ${closing ? "fx-closing" : ""}`}
+      className={`fx-sheet fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-text backdrop:bg-bg/80 sm:left-auto sm:w-[30rem] ${closing ? "fx-closing" : ""}`}
     >
       <article
         key={exhibition.id}
-        className="flex h-full flex-col overflow-y-auto border-text/15 bg-surface/90 backdrop-blur-xl sm:border-l"
+        className="flex h-full flex-col overflow-y-auto border-text/15 bg-surface/90 sm:border-l"
       >
         {/* Image en vraies couleurs : ouvrir la fiche ravive le souvenir. */}
         <figure>
@@ -91,7 +91,7 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
 
           <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-4">
             {room && (
-              <span className="flex items-center gap-2 rounded-full bg-bg/60 px-3 py-1 text-base text-text backdrop-blur-md">
+              <span className="flex items-center gap-2 rounded-full bg-bg/85 px-3 py-1 text-base text-text">
                 <span
                   aria-hidden="true"
                   className="size-3 rounded-full"
@@ -103,7 +103,7 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
             <button
               type="button"
               onClick={requestClose}
-              className="ml-auto min-h-11 rounded-full border border-accent bg-bg/60 px-5 text-base text-accent backdrop-blur-md transition-colors hover:bg-accent hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="ml-auto min-h-11 rounded-full border border-accent bg-bg/85 px-5 text-base text-accent transition-colors hover:bg-accent hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Fermer
             </button>

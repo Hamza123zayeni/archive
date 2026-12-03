@@ -91,19 +91,7 @@
     );
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .fx-stars {
-    animation: drift 160s linear infinite;
-  }
-  .fx-starsFar {
-    animation:
-      drift 260s linear infinite,
-      twinkle 7s ease-in-out infinite alternate;
-  }
-  .fx-nebula {
-    animation: breathe 24s ease-in-out infinite alternate;
-  }
-}
+/* Fond immobile : aucune animation (plus léger pour la carte graphique). */
 
 @keyframes drift {
   to {
@@ -183,9 +171,8 @@
 
 .fx-duotoneImg {
   object-fit: cover;
-  filter: grayscale(1) contrast(1.15) blur(2.5px);
+  filter: grayscale(1) contrast(1.15);
   mix-blend-mode: multiply;
-  transform: scale(1.06);
 }
 
 /* …et les ombres deviennent bleu nuit. */
@@ -250,7 +237,7 @@
       color-mix(in oklab, var(--domain) 30%, var(--color-bg)),
       var(--color-bg)
     );
-  filter: grayscale(0.85) blur(1px);
+  filter: grayscale(0.85);
   opacity: 0.75;
 }
 
@@ -269,13 +256,13 @@
   .fx-duotone,
   .fx-fallback {
     transition:
-      opacity 1.4s ease,
-      filter 1.4s ease;
+      opacity 0.8s ease,
+      filter 0.8s ease;
   }
 
   /* « Reprise de vie » : bref éclat à la couleur du domaine. */
   .fx-revive {
-    animation: revive 1.8s ease-out;
+    animation: revive 1s ease-out;
   }
 }
 
@@ -324,14 +311,6 @@
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .fx-kenburns {
-    animation: kenburns 40s ease-in-out infinite alternate;
-  }
-  .fx-halo::after {
-    animation: halo 2.8s ease-out infinite;
-  }
-}
 
 @keyframes kenburns {
   from {
@@ -383,7 +362,7 @@
 /* Halo de « reprise de vie » autour de toute la carte (couleur du domaine). */
 @media (prefers-reduced-motion: no-preference) {
   .fx-revive-card {
-    animation: revive-card 1.8s ease-out;
+    animation: revive-card 1s ease-out;
   }
 }
 
@@ -513,19 +492,10 @@
 
 /* La carte de la salle se transforme en en-tête de la page (et inversement). */
 ::view-transition-group(.morph) {
-  animation-duration: 650ms;
+  animation-duration: 420ms;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-::view-transition-image-pair(.morph) {
-  animation-name: fx-via-blur;
-}
-
-@keyframes fx-via-blur {
-  35% {
-    filter: blur(4px) brightness(1.15);
-  }
-}
 
 /* Les clics passent à la page pendant la transition. */
 ::view-transition {
@@ -542,33 +512,11 @@
   }
 }
 
-/* Les expositions « s'allument » une par une (délai via --light-delay). */
+/* Le contenu n'est jamais caché par une animation : seul le fond s'anime. */
 @media (prefers-reduced-motion: no-preference) {
-  .fx-light {
-    animation: fx-light-on 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: var(--light-delay, 0ms);
-  }
-
   /* Teinte du fond qui s'installe en entrant dans la salle. */
   .fx-tint {
-    animation: fx-tint-in 1.6s ease-out both;
-  }
-}
-
-@keyframes fx-light-on {
-  0% {
-    opacity: 0;
-    filter: brightness(0.2) blur(6px);
-    transform: translateY(16px) scale(0.98);
-  }
-  45% {
-    opacity: 1;
-    filter: brightness(1.6) blur(0);
-  }
-  100% {
-    opacity: 1;
-    filter: none;
-    transform: none;
+    animation: fx-tint-in 0.6s ease-out both;
   }
 }
 
@@ -578,57 +526,3 @@
   }
 }
 
-/* ─── Hall : inclinaison 3D des cartes et parallaxe ───────────────────── */
-/*
- * .fx-tilt : la carte s'incline selon la position de la souris (variables
- * --rx, --ry posées en JavaScript), avec un reflet lumineux qui suit le
- * curseur (--mx, --my). Uniquement avec une souris (pas sur écran tactile),
- * et jamais si les animations sont réduites : le JavaScript ne pose alors
- * aucune variable, la carte reste à plat.
- */
-.fx-tilt {
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: transform;
-}
-
-.fx-tilt[data-tilting] {
-  transition: transform 0.12s ease-out;
-}
-
-.fx-glare {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklab, var(--color-text) 14%, transparent),
-    transparent 55%
-  );
-  transition: opacity 0.4s ease;
-}
-
-.fx-tilt[data-tilting] .fx-glare {
-  opacity: 1;
-}
-
-/* Parallaxe de l'image d'ambiance : elle descend plus lentement que la page. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .fx-parallax {
-      animation: fx-parallax linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0px 100vh;
-    }
-  }
-}
-
-@keyframes fx-parallax {
-  to {
-    transform: translateY(30%) scale(1.05);
-  }
-}
