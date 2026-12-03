@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ViewTransition, useLayoutEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
-import { getExhibitionsByRoom, getRoom, getRooms } from "@/src/data";
+import { ViewTransition, useState } from "react";
+import { getExhibitionsByRoom, getListe, getRoom, getRooms } from "@/src/data";
 import ExhibitionPanel from "@/src/features/exhibitions/ExhibitionPanel";
 import HelpButton from "@/src/features/help/HelpButton";
 import PassportBadge from "@/src/features/passport/PassportBadge";
@@ -32,36 +31,6 @@ export default function RoomView({ roomId }: { roomId: string }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [quizOpen, setQuizOpen] = useState(false);
   const { isDiscovered, revivingId, onPanelClosed } = useDiscovery();
-  const titleRef = useRef<HTMLHeadingElement>(null);
-
-  // À l'arrivée, le nom de la salle apparaît en très grand au centre de
-  // l'écran, puis se place en titre. Rien si les animations sont réduites.
-  useLayoutEffect(() => {
-    const title = titleRef.current;
-    if (!title) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const rect = title.getBoundingClientRect();
-    const textWidth = title.scrollWidth || rect.width;
-    const scale = Math.max(
-      1,
-      Math.min(2.2, (window.innerWidth * 0.86) / textWidth),
-    );
-    const dx = (window.innerWidth - textWidth * scale) / 2 - rect.left;
-    const dy = window.innerHeight / 2 - (rect.top + (rect.height * scale) / 2);
-    const big = `translate(${dx}px, ${dy}px) scale(${scale})`;
-
-    const animation = title.animate(
-      [
-        { transform: big, opacity: 0, letterSpacing: "0.08em" },
-        { transform: big, opacity: 1, letterSpacing: "0em", offset: 0.3 },
-        { transform: big, opacity: 1, offset: 0.5 },
-        { transform: "none", opacity: 1 },
-      ],
-      { duration: 1700, easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
-    );
-    return () => animation.cancel();
-  }, []);
 
   if (!room) return null;
 
@@ -101,7 +70,7 @@ export default function RoomView({ roomId }: { roomId: string }) {
         <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 pt-28 pb-10 sm:px-8 sm:pb-14">
           <Link
             href="/liste"
-            className={`inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-text/25 bg-bg/40 px-5 text-base text-text backdrop-blur-md transition-colors hover:border-accent hover:text-accent ${focusRing}`}
+            className={`inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-text/25 bg-bg/85 px-5 text-base text-text transition-colors hover:border-accent hover:text-accent ${focusRing}`}
           >
             <span aria-hidden="true">←</span>
             Retour au hall
@@ -112,8 +81,7 @@ export default function RoomView({ roomId }: { roomId: string }) {
             {String(rooms.length).padStart(2, "0")}
           </p>
           <h1
-            ref={titleRef}
-            className="w-fit max-w-full origin-top-left font-display text-[clamp(3rem,12vw,8rem)] leading-[0.9] font-bold tracking-tight"
+            className="font-display text-[clamp(3rem,12vw,8rem)] leading-[0.9] font-bold tracking-tight"
             style={{ color: room.color }}
           >
             {room.name}
@@ -160,25 +128,21 @@ export default function RoomView({ roomId }: { roomId: string }) {
         className="mx-auto w-full max-w-6xl px-4 pt-10 sm:px-8"
       >
         <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {exhibitions.map((exhibition, i) => (
+          {/* Pas d'animation d'apparition : les expositions sont visibles
+              dès le premier affichage, même en accès direct. */}
+          {exhibitions.map((exhibition) => (
             <li
               key={exhibition.id}
               id={`expo-${exhibition.id}`}
               className="scroll-mt-24"
             >
-              {/* Les expositions « s'allument » une par une à l'arrivée. */}
-              <div
-                className="fx-light h-full"
-                style={{ "--light-delay": `${700 + i * 220}ms` } as CSSProperties}
-              >
-                <ExhibitionCard
-                  exhibition={exhibition}
-                  color={room.color}
-                  discovered={isDiscovered(exhibition.id)}
-                  reviving={revivingId === exhibition.id}
-                  onOpen={() => setSelectedId(exhibition.id)}
-                />
-              </div>
+              <ExhibitionCard
+                exhibition={exhibition}
+                color={room.color}
+                discovered={isDiscovered(exhibition.id)}
+                reviving={revivingId === exhibition.id}
+                onOpen={() => setSelectedId(exhibition.id)}
+              />
             </li>
           ))}
         </ul>
@@ -196,14 +160,21 @@ export default function RoomView({ roomId }: { roomId: string }) {
         )}
         <Link
           href="/liste"
-          className={`flex min-h-14 items-center justify-center rounded-2xl border border-text/15 bg-surface/50 px-5 text-base backdrop-blur-md transition-colors hover:border-accent hover:text-accent ${focusRing}`}
+          className={`flex min-h-14 items-center justify-center rounded-2xl border border-text/15 bg-surface/95 px-5 text-base transition-colors hover:border-accent hover:text-accent ${focusRing}`}
         >
           Retour au hall
         </Link>
         {next ? (
           <RoomNavLink href={`/liste/${next.id}`} label="Salle suivante" name={next.name} color={next.color} align="end" />
         ) : (
-          <span className="hidden sm:block" />
+          // Dernière salle : on termine la visite par l'écran récapitulatif.
+          <Link
+            href="/liste/bilan"
+            className={`flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-accent px-5 py-3 font-display text-lg font-semibold text-bg transition-colors hover:bg-accent/85 sm:justify-end ${focusRing}`}
+          >
+            {getListe().finish}
+            <span aria-hidden="true">→</span>
+          </Link>
         )}
       </nav>
 
@@ -231,7 +202,7 @@ function RoomNavLink({
   return (
     <Link
       href={href}
-      className={`flex min-h-14 flex-col justify-center gap-0.5 rounded-2xl border border-text/15 bg-surface/50 px-5 py-3 backdrop-blur-md transition-colors hover:border-accent ${
+      className={`flex min-h-14 flex-col justify-center gap-0.5 rounded-2xl border border-text/15 bg-surface/95 px-5 py-3 transition-colors hover:border-accent ${
         align === "end" ? "sm:items-end sm:text-right" : ""
       } ${focusRing}`}
     >

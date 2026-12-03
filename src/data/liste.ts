@@ -9,4 +9,12 @@ export const liste: ListeContent = {
   continue: "Continuer la visite",
   restart: "Revoir les expositions",
   back3d: { label: "Revenir à la visite 3D", href: "/musee" },
+  finish: "Terminer la visite",
+  recap: {
+    title: "Bilan de la visite",
+    intro:
+      "Voici les souvenirs que vous avez ravivés, salle par salle. Retournez dans une salle pour découvrir ceux qui s'effacent encore, ou testez votre mémoire avec les quiz.",
+    complete:
+      "Bravo, vous avez fait revivre toutes les expositions du musée.",
+  },
 };

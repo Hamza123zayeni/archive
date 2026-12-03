@@ -26,7 +26,7 @@ export default function ExhibitionCard({
 }: Props) {
   return (
     <article
-      className={`fx-lift relative flex h-full flex-col overflow-hidden rounded-3xl border bg-surface/60 backdrop-blur-md has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-accent ${
+      className={`fx-lift relative flex h-full flex-col overflow-hidden rounded-3xl border bg-surface/95 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-accent ${
         discovered ? "border-text/20" : "border-text/10"
       } ${reviving ? "fx-revive-card" : ""}`}
       style={{ "--domain": color } as CSSProperties}
@@ -53,10 +53,10 @@ export default function ExhibitionCard({
         </p>
         <span
           aria-hidden="true"
-          className={`absolute top-4 right-4 rounded-full border px-3 py-1 text-base backdrop-blur-md ${
+          className={`absolute top-4 left-4 rounded-full border px-3 py-1 text-base ${
             discovered
-              ? "border-text/30 bg-bg/50 text-text"
-              : "border-text/15 bg-bg/40 text-muted italic"
+              ? "border-text/30 bg-bg/85 text-text"
+              : "border-text/15 bg-bg/85 text-muted italic"
           }`}
         >
           {discovered ? "✓ Ravivé" : "En train de s'effacer"}

@@ -20,7 +20,7 @@ export default function HelpButton() {
         aria-label="Aide"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="fixed right-4 bottom-4 z-50 flex size-12 items-center justify-center rounded-full border border-text/15 bg-surface/70 font-display text-xl font-bold text-accent backdrop-blur-md transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="fixed right-4 bottom-4 z-50 flex size-12 items-center justify-center rounded-full border border-text/15 bg-surface/95 font-display text-xl font-bold text-accent transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <span aria-hidden="true">?</span>
       </button>
@@ -104,7 +104,7 @@ function HelpTutorial({ onClose }: { onClose: () => void }) {
       onCancel={handleCancel}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      className={`fx-modal m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-3xl border border-text/15 bg-surface/90 p-0 text-text backdrop-blur-xl backdrop:bg-bg/65 backdrop:backdrop-blur-sm ${closing ? "fx-closing" : ""}`}
+      className={`fx-modal m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-3xl border border-text/15 bg-surface/90 p-0 text-text backdrop:bg-bg/80 ${closing ? "fx-closing" : ""}`}
     >
       <div className="flex flex-col gap-6 p-6 sm:p-8">
         {/* En-tête : position dans le tutoriel + « Passer ». */}
@@ -137,7 +137,7 @@ function HelpTutorial({ onClose }: { onClose: () => void }) {
               {step.keys.map((key) => (
                 <kbd
                   key={key}
-                  className="flex size-10 items-center justify-center rounded-lg border border-text/25 bg-bg/60 font-sans text-base shadow-[inset_0_-2px_0] shadow-text/15"
+                  className="flex size-10 items-center justify-center rounded-lg border border-text/25 bg-bg/85 font-sans text-base shadow-[inset_0_-2px_0] shadow-text/15"
                 >
                   {key}
                 </kbd>

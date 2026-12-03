@@ -32,6 +32,15 @@ export default function PassportBadge() {
   const discovered = hydrated ? seen.length : 0;
   const museumComplete = hydrated && discovered === total;
 
+  // Badge compact dès qu'on a fait défiler la page.
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const update = () => setCompact(window.scrollY > 80);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   // Message de félicitation au moment où une salle (ou tout le musée) est complétée.
   useEffect(() => {
     return usePassport.subscribe((state, previous) => {
@@ -103,7 +112,7 @@ export default function PassportBadge() {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-11 items-center gap-2 rounded-full border border-text/15 bg-surface/70 px-4 py-2 text-base text-text backdrop-blur-md transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="flex min-h-11 items-center gap-2 rounded-full border border-text/15 bg-surface/95 px-4 py-2 text-base text-text transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <span aria-hidden="true" className="text-accent">
           ◆
@@ -116,7 +125,13 @@ export default function PassportBadge() {
           >
             {hydrated ? discovered : "–"}
           </span>
-          /{total} expositions découvertes
+          /{total}
+          {/* Au défilement, le badge devient compact (« ◆ 3/16 ») pour ne pas
+              recouvrir le contenu ; le texte reste lu par les lecteurs d'écran. */}
+          <span className={compact && !open ? "sr-only" : undefined}>
+            {" "}
+            expositions découvertes
+          </span>
         </span>
       </button>
 
@@ -124,7 +139,7 @@ export default function PassportBadge() {
         aria-live="polite"
         className={
           celebration
-            ? "rounded-xl border border-accent2/60 bg-surface/80 px-4 py-2 text-base text-text backdrop-blur-md"
+            ? "rounded-xl border border-accent2/60 bg-surface/95 px-4 py-2 text-base text-text"
             : "sr-only"
         }
       >
@@ -135,7 +150,7 @@ export default function PassportBadge() {
         <section
           id={panelId}
           aria-label="Passeport du visiteur"
-          className="w-80 max-w-full rounded-2xl border border-text/15 bg-surface/80 p-4 text-base text-text shadow-lg backdrop-blur-md"
+          className="w-80 max-w-full rounded-2xl border border-text/15 bg-surface/95 p-4 text-base text-text shadow-lg"
         >
           <h2 className="mb-3 text-lg font-semibold">Passeport</h2>
 
@@ -160,7 +175,7 @@ export default function PassportBadge() {
                     </span>
                   </div>
                   <div
-                    className="h-2 overflow-hidden rounded-full bg-bg/60"
+                    className="h-2 overflow-hidden rounded-full bg-bg/85"
                     role="progressbar"
                     aria-label={`Salle ${room.name}`}
                     aria-valuemin={0}

@@ -5,6 +5,7 @@ import {
   getExhibitions,
   getHome,
   getRooms,
+  isMuseum3DReady,
 } from "@/src/data";
 import PassportBadge from "@/src/features/passport/PassportBadge";
 import Starfield from "@/src/features/ui/Starfield";
@@ -13,6 +14,7 @@ const home = getHome();
 const ambiance = getAmbiance("accueil");
 const rooms = getRooms();
 const exhibitionCount = getExhibitions().length;
+const museum3DReady = isMuseum3DReady();
 
 // « HUMANITY 2046 » → « HUMANITY » plein, « 2046 » en contour.
 const titleWords = home.title.split(" ");
@@ -68,19 +70,23 @@ export default function Home() {
         <div
           className={`flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 motion-safe:delay-500 ${appear}`}
         >
+          {/* Tant que la 3D n'est pas prête, « Entrer » mène à la version sans
+              3D, et le lien secondaire (qui y mènerait aussi) est caché. */}
           <Link
-            href={home.enter.href}
+            href={museum3DReady ? home.enter.href : home.noThreeD.href}
             className="fx-halo inline-flex min-h-14 items-center gap-3 rounded-full bg-accent px-8 font-display text-lg font-semibold text-bg transition-colors hover:bg-accent/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             {home.enter.label}
             <span aria-hidden="true">→</span>
           </Link>
-          <Link
-            href={home.noThreeD.href}
-            className="inline-flex min-h-11 items-center text-base text-accent underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {home.noThreeD.label}
-          </Link>
+          {museum3DReady && (
+            <Link
+              href={home.noThreeD.href}
+              className="inline-flex min-h-11 items-center text-base text-accent underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {home.noThreeD.label}
+            </Link>
+          )}
         </div>
 
         {/* Les 3 domaines du musée. */}

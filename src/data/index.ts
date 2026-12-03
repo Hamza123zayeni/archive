@@ -14,6 +14,7 @@ import { liste } from "./liste";
 import { exhibitions } from "./exhibitions";
 import { quiz } from "./quiz";
 import { rooms } from "./rooms";
+import { site } from "./site";
 
 export function getRooms(): Room[] {
   return rooms;
@@ -59,4 +60,9 @@ export function getAmbiance(page: "accueil" | "liste"): Ambiance {
 
 export function getListe(): ListeContent {
   return liste;
+}
+
+/** La visite 3D (/musee) est-elle prête ? Voir src/data/site.ts. */
+export function isMuseum3DReady(): boolean {
+  return site.museum3DReady;
 }
