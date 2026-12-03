@@ -74,6 +74,10 @@ export type ListeContent = {
   continue: string; // bouton en cours de visite
   restart: string; // bouton quand tout est découvert
   back3d: { label: string; href: string };
+  /** Section du hall où se trouvent la sphère et les portes des salles. */
+  hall: { title: string; intro: string };
+  /** Constellation des expositions, dans le hall. */
+  constellation: { title: string; intro: string };
   /** Bouton de la dernière salle, vers l'écran récapitulatif. */
   finish: string;
   /** Écran récapitulatif de fin de visite (/liste/bilan). */
