@@ -43,7 +43,7 @@ Le musée ne reste vivant que si on le visite. Le message du sujet, « transmett
 | Expositions permanentes ou temporaires | Collection permanente et **exposition éphémère** : des inventions du futur proposées par les visiteurs, visibles 24 h |
 | « Vos souvenirs commencent à s'effacer » | Lisibilité partagée qui baisse en temps réel (déjà amorcée par l'« image mémoire ») |
 | « Accessible au plus grand nombre » | Visée RGAA 4.1 / WCAG 2.1 AA, lecture facile (FALC), audio, FR/EN/AR avec vrai RTL, police pour la dyslexie, version sans 3D |
-| « Une obscure IA » | L'accueil **est** l'invite de l'IA obscure qui vous envoie en 2046. Elle devient ensuite Écho, le guide du musée |
+| « Une obscure IA » | L'accueil **est** l'invite de l'IA obscure qui vous envoie en 2046. Elle devient ensuite Écho, le guide du musée, un personnage 3D qui accueille, parle et répond aux questions |
 
 ### 1.3 Règle d'honnêteté
 - Les expositions de **2006 à 2026 sont réelles** et sourcées (`kind: "real"`).
@@ -104,8 +104,9 @@ Manque encore : les autres langues, le lien d'évitement, les annonces `aria-liv
 | F20 | Exposition éphémère | P3 | À attribuer | F10 |
 | F21 | Lettres à 2046 | P3 | À attribuer | F10 |
 | F22 | Image de partage par exposition (Open Graph) | P3 | Cheikh\* | F4 |
+| F23 | Écho en personnage 3D : accueil, voix, dialogue | P2 | Oumar + Cheikh\* + À attribuer | F3, F14, F15 |
 
-**Ordre de coupe en cas de retard :** F19 présence → F21 lettres → F20 éphémère → F22 image de partage → modèles 3D générés par IA (garder les objets procéduraux et ceux de la NASA) → visite sur mesure d'Écho → questions à Écho → F12 couloir → F13 nouvelles salles.
+**Ordre de coupe en cas de retard :** F19 présence → F21 lettres → F20 éphémère → F22 image de partage → personnage 3D d'Écho (garder sa version 2D et le dialogue de F23) → modèles 3D générés par IA (garder les objets procéduraux et ceux de la NASA) → visite sur mesure d'Écho → questions à Écho et dialogue de F23 → F12 couloir → F13 nouvelles salles.
 
 **Ne jamais couper :** l'accessibilité (F7, F8, F9, F11, §8), l'accueil (F3), la lisibilité (F1), « Raconte-moi » d'Écho (avec son repli sans IA) et la dissolution d'au moins l'objet 3D du télescope James Webb.
 
@@ -150,7 +151,7 @@ app/
     a-propos/                   Cheikh* : F11
     salle-des-20-ans/           Cheikh* : F18
     ephemere/, lettres/         À attribuer : F20, F21
-  api/echo/{story,ask,tour,landing}/route.ts    À attribuer : F14
+  api/echo/{story,ask,tour,landing,chat}/route.ts    À attribuer : F14, F23
 proxy.ts                        Commun : détection de la langue (next-intl)
 messages/{fr,en,ar}.json        Cheikh : textes de l'interface
 src/
@@ -158,7 +159,7 @@ src/
   data/                         Cheikh : + tours.ts, legibility.ts, locales/{en,ar}/, salles et expositions F5/F13
   features/                     Cheikh : + a11y/, landing/, legibility/, tours/, echo/, ticket/, corridor/
   stores/                       Cheikh : + legibility.ts, a11y.ts, session.ts
-  three/                        Oumar : + ExhibitViewer.tsx, dissolve/ (shader), objects/
+  three/                        Oumar : + ExhibitViewer.tsx, dissolve/ (shader), objects/, echo/ (personnage F23)
   lib/                          À attribuer : supabase.ts, realtime.ts, tts.ts
   server/echo/                  À attribuer : system.ts, grounding.ts, cache.ts, fallback.ts
 supabase/migrations/*.sql       À attribuer
@@ -549,6 +550,60 @@ Les 3 salles de §5.2 et les 7 expositions de §5.3, avec leurs images libres et
 ### F22. Image de partage (P3, Cheikh\*, Nouveau)
 Un fichier `opengraph-image.tsx` par exposition (`next/og`) : titre, année, salle, tampon « Souvenir du futur » si besoin, aux couleurs du projet.
 
+### F23. Écho en personnage 3D (P2 ; Oumar pour le personnage, Cheikh\* pour le dialogue, À attribuer pour le serveur ; Nouveau)
+Écho (F14) prend corps : un personnage holographique en 3D qui accueille le visiteur, parle, répond à ses questions écrites et le guide dans le musée. C'est un **ajout** : le musée, la version sans 3D et toutes les autres fonctionnalités marchent sans lui.
+
+**Première visite**
+- Écho apparaît dans le hall juste après le voyage temporel de l'accueil (F3), avec une courte introduction animée (15 s au plus). Il se présente comme l'IA un peu obscure qui a amené le visiteur en 2046. Le texte est écrit à l'avance dans `messages/{fr,en,ar}.json`, il n'est pas généré par l'IA. Par exemple : « Bonjour. Je suis Écho, l'IA qui vous a fait voyager jusqu'en 2046, un peu par accident. Les souvenirs de ce musée s'effacent. Aidez-moi à les restaurer. »
+- **Voix automatique, sous condition :** les navigateurs bloquent le son tant que le visiteur n'a pas agi sur la page. L'envoi de la requête de l'accueil compte comme une action : Écho peut donc parler tout seul à l'arrivée dans le hall. Si le visiteur est passé par « Visiter sans voyager » ou arrive directement sur une page, l'introduction s'affiche en sous-titres, avec un bouton « Écouter Écho ».
+- Pendant l'introduction, deux boutons restent visibles : « Couper le son » et « Rejouer l'introduction ». Échap coupe aussi la voix. Le choix de couper le son est gardé dans localStorage. Si la lecture à voix haute est désactivée dans le panneau d'accessibilité (F7), Écho ne parle jamais tout seul.
+- L'introduction ne se joue qu'à la première visite. Ensuite, Écho attend dans un coin de l'écran.
+- Des sous-titres affichent tout ce qu'Écho dit : la voix n'est jamais le seul moyen d'avoir l'information.
+
+**Apparence**
+- Un personnage holographique, ni humain réaliste, ni bulle de chatbot : par exemple un visage stylisé fait de lignes et de points lumineux, entouré d'un anneau d'archives en orbite. Il est construit en code, comme la maquette du James Webb : pas de fichier de modèle à charger, pas de licence à vérifier.
+- **Couleurs du projet, pas le cyanotype d'Archive 2046 :** `accent` (cyan) et `accent2` (violet) sur fond `bg`, avec un liseré lumineux et de légères lignes de balayage.
+- Il réutilise les shaders de F15. Quand il parle d'une exposition peu lisible, il « bugue » : de petits morceaux se défont puis reviennent. C'est l'effet visuel prévu par F14.
+- Animations douces : flottement lent, regard qui suit le pointeur de loin, clignement des yeux. Pas de mouvement brusque, pas de clignotement de plus de 3 fois par seconde.
+- **Bouche :** la synthèse vocale du navigateur ne donne pas accès au son, seulement au début de chaque mot (événement `boundary`). La bouche s'ouvre donc à chaque mot et se referme doucement. Ce n'est pas une vraie synchronisation des lèvres. Certaines voix n'envoient pas ces événements : la bouche bouge alors à un rythme régulier tant que la voix parle.
+
+**Dialogue**
+- Un bouton « Parler à Écho » / « Terminer la conversation » sur toutes les pages, en bas à droite, au-dessus du bouton d'aide. Il ouvre un panneau latéral qui ne bloque pas le reste : on peut continuer à utiliser le musée à côté.
+- Le visiteur écrit sa question (300 caractères au plus). Écho répond par écrit, et à voix haute si le son est activé. Chaque réponse a un bouton « Écouter », qui devient « Arrêter » pendant la lecture.
+- **Écho guide :** ses réponses peuvent proposer des liens vers des expositions, des salles ou une visite (F6), choisis uniquement parmi les id du catalogue et vérifiés par le serveur. À « Par où commencer ? », il propose le souvenir le plus menacé (F2).
+- Sur une page d'exposition, il sait laquelle est affichée et peut la raconter (« Raconte-moi », F14).
+
+**Côté serveur :** une nouvelle route, avec les mêmes règles que F14 (ancrage, langue, limites, cache, `ECHO_ENABLED`, repli).
+
+| Route | Entrée | Sortie |
+|---|---|---|
+| `POST /api/echo/chat` | `{ message (300 caractères au plus), page, exhibitId?, history (les 4 derniers échanges), locale, sessionId }` | Flux `text/event-stream` comme F14, puis `done` `{ cached, fallback, links: [{ type: "exhibit" \| "room" \| "tour", id }] }` |
+
+- Le serveur envoie au modèle le catalogue (id, titre, salle, année, type) et, sur une page d'exposition, les données de cette exposition seulement.
+- Les liens sont validés avec zod. Les id inconnus sont retirés.
+- 300 tokens au plus par réponse. La limite de 10 appels par session toutes les 10 minutes est partagée avec F14.
+- **Repli sans IA :** Écho reconnaît quelques mots-clés (le nom d'une salle, une année, « visite », « aide ») et répond par un texte écrit à l'avance, avec les liens correspondants. Sinon, il répond « Écho n'est pas joignable. Voici ce que dit l'archive : » et propose le souvenir le plus menacé.
+
+**Technique**
+- `src/three/echo/` (Oumar) : le personnage, ses animations et sa bouche. Il ne fait qu'afficher : il reçoit en props `speaking`, `wordTick` (un compteur qui augmente à chaque mot) et `glitch` (de 0 à 1). Il n'appelle ni l'IA ni la voix.
+- `src/features/echo/` (Cheikh\*) : le bouton, le panneau de dialogue, les sous-titres, l'introduction et la voix (`speechSynthesis`, le même code que les visites de F6).
+- **Chargement progressif :** le bouton, le panneau et les sous-titres s'affichent tout de suite. Le personnage 3D est importé avec `next/dynamic` et `{ ssr: false }` quand le navigateur est libre (`requestIdleCallback`), après le chargement de la page. Il partage three.js avec F15.
+- **Version 2D :** une illustration SVG fixe d'Écho, dans le même cadre. Elle remplace la 3D sans WebGL, avec les animations réduites, avec l'économie de données, sur un appareil faible (mêmes règles que F15) ou si le chargement de la 3D échoue. Le dialogue marche de la même façon.
+- **Sobriété :** `frameloop="demand"`. Le personnage n'est animé que pendant l'introduction, quand il parle et quand le pointeur bouge. Au repos, il reste fixe, ou s'anime à 15 images par seconde au plus. Rien n'est rendu quand l'onglet est masqué.
+- **Ne jamais bloquer le musée :** si la 3D, la voix ou l'IA échouent, Écho passe en 2D, en texte seul ou en repli scripté, sans message d'erreur qui bloque la page.
+- **Accessibilité :**
+  - Le panneau est un `aside` nommé « Écho, votre guide ».
+  - L'historique a `role="log"` : chaque réponse est annoncée une seule fois, quand elle est complète.
+  - Le champ de saisie a une étiquette visible.
+  - Échap coupe d'abord la voix, puis ferme le panneau, et le focus revient sur le bouton.
+  - Le personnage est décoratif (`aria-hidden`) : tout ce qu'il dit est dans les sous-titres et l'historique.
+
+**Terminé quand :**
+- À la première visite, après le voyage, Écho se présente avec la voix et les sous-titres, et on peut couper le son et rejouer l'introduction.
+- Une question écrite reçoit une réponse dont les liens mènent à de vraies pages.
+- Tout marche avec `ECHO_ENABLED=false`, sans WebGL et avec les animations réduites.
+- Le musée reste utilisable si la 3D ne se charge pas.
+
 ---
 
 ## 7. Design : compléments à CLAUDE.md
@@ -567,6 +622,7 @@ Un fichier `opengraph-image.tsx` par exposition (`next/og`) : titre, année, sal
 - L'effacement ne fait **jamais** passer le texte sous le contraste AA : seule l'image pâlit, et la lisibilité est aussi donnée en texte.
 - Chaque image a un texte alternatif utile. Les SVG décoratifs ont `aria-hidden`.
 - Annonces `aria-live="polite"` pour les actions du visiteur seulement.
+- Aucun son ne démarre avant une action du visiteur. Tout son qui démarre seul et dure plus de 3 s peut être coupé, par un bouton visible et par Échap (F23).
 - La synthèse vocale utilise une voix de la langue courante, avec un message si aucune n'est disponible.
 - **RTL :** propriétés logiques partout. Ni les images, ni la 3D, ni les chiffres de la frise ne sont inversés.
 - Cibles tactiles de 44 px au moins. Le site fonctionne à 320 px de large et avec un zoom de 200 %.
@@ -614,13 +670,13 @@ Les horaires sont indicatifs : les recaler au démarrage. Les lots d'une même l
 | 23:15 | **Lot 0, socle commun :** accord sur le tableau de propriété, dépendances (§4.4), routes sous `app/[locale]/`, `proxy.ts`, `<html lang dir>`, couleurs dans `@theme`, variante `motion-safe`, attributs `data-*`, polices, lien d'évitement, zone d'annonce | Équipe (Commun) | Build OK, URL Vercel en FR / EN / AR, `/liste` toujours valide |
 | 00:45 | F1 lisibilité locale, F2 jauge, F4 page d'exposition | Cheikh | Visite complète hors ligne |
 | 00:45 | Supabase : migrations, RPC, RLS, `seed` | À attribuer | `restore_exhibit` répond depuis l'éditeur SQL |
-| 00:45 → 06:45 | Visite 3D, puis F15 dissolution et objets | Oumar | James Webb se dissout et se reforme |
+| 00:45 → 06:45 | Visite 3D, F15 dissolution et objets, puis F23 personnage d'Écho | Oumar | James Webb se dissout et se reforme. Écho flotte, parle et bouge la bouche |
 | 01:45 | F5 souvenirs du futur, F8 textes FALC en français | Cheikh (+ agent) | Chaque exposition réelle a une source, chaque future a son tampon |
 | 01:45 | F10 branchement du temps réel | À attribuer | Deux navigateurs se voient en direct |
 | 02:30 | F3 accueil et voyage temporel | Cheikh | Superbe, et le lien « Visiter sans voyager » marche |
 | 03:45 | F7 panneau, F9 interface traduite et RTL | Cheikh + Commun | Parcours au clavier seul réussi, en arabe aussi |
 | 04:45 | F6 visites guidées, F12 couloir | Cheikh | Les 3 visites se lisent à voix haute |
-| 05:45 | F14 Écho et pré-génération | À attribuer + Cheikh | Fonctionne aussi avec `ECHO_ENABLED=false` |
+| 05:45 | F14 Écho et pré-génération, puis le dialogue et l'introduction de F23 | À attribuer + Cheikh | Fonctionne aussi avec `ECHO_ENABLED=false` |
 | 06:45 | F16 ticket, F17 cartels QR, F11 À propos, F18 salle des 20 ans, F13 si le temps le permet | Cheikh | Le QR scanné restaure l'exposition |
 | 07:15 | P3 : F19, F20, F21, F22 | À attribuer | Une contribution apparaît en direct |
 | 07:35 | **QA et gel :** axe, Lighthouse, 320 px, zoom 200 %, README, vidéo de démo | Équipe | Plus aucune fonctionnalité après 07:35 |
@@ -651,12 +707,13 @@ Consignes à ajouter selon la tâche :
 - **F9 (lot 0) :** « Lis d'abord les guides de node_modules/next/dist/docs/ sur proxy et l'internationalisation. Déplace les routes avec git mv. »
 - **F14 :** « Clé et appels au modèle côté serveur seulement. Prévois un repli scripté pour chaque fonction, et teste avec ECHO_ENABLED=false. »
 - **F15 :** « Charge la 3D avec next/dynamic et ssr:false dans un petit composant client. frameloop="demand". Respecte les règles de retour à la 2D. Mesure Lighthouse sur une page d'exposition. »
+- **F23 :** « Le personnage (src/three/echo) ne fait qu'afficher : il reçoit speaking, wordTick et glitch en props. Prévois sa version 2D en SVG et charge la 3D quand le navigateur est libre. La voix automatique ne part qu'après une action du visiteur, avec « Couper le son » et « Rejouer l'introduction ». Rien ne doit bloquer le musée. »
 
 ---
 
 ## 14. Scénario de démo (2 minutes environ)
 1. Ouvrir l'accueil. Taper le nom du jury, regarder la réponse de l'IA, puis le voyage de 2026 à 2046. (15 s)
-2. Le hall : « Chaque salle s'efface en ce moment, pour tout le monde. » Montrer la jauge et le souvenir le plus menacé. (15 s)
+2. Le hall : Écho apparaît en 3D et se présente à voix haute. « Chaque salle s'efface en ce moment, pour tout le monde. » Montrer la jauge et le souvenir le plus menacé. (20 s)
 3. Ouvrir James Webb en 3D : il est à moitié dissous. Répondre à la question et regarder le télescope se reformer. Montrer un **deuxième ordinateur** qui se met à jour en direct. (25 s)
 4. « Raconte-moi » avec la voix d'enfant, puis demander à Écho une visite à partir de « le foot et la cuisine ». (15 s)
 5. Ouvrir le panneau d'accessibilité : passer en arabe, puis en lecture facile, puis lancer la lecture à voix haute. (20 s)
