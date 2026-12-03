@@ -25,6 +25,7 @@ export const rooms: Room[] = [
     name: "Santé",
     color: "#F87171",
     exhibitionIds: [
+      "vaccin-hpv",
       "crispr-cas9",
       "polio-afrique",
       "vaccins-arnm",
@@ -44,6 +45,7 @@ export const rooms: Room[] = [
     name: "Technologie",
     color: "#8B5CF6",
     exhibitionIds: [
+      "cellules-ips",
       "boson-de-higgs",
       "alphafold",
       "fusion-nucleaire",
@@ -63,6 +65,8 @@ export const rooms: Room[] = [
     name: "Espace",
     color: "#FBBF24",
     exhibitionIds: [
+      "eau-mars",
+      "kepler",
       "ondes-gravitationnelles",
       "trou-noir",
       "ingenuity",

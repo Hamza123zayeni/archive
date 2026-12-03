@@ -89,7 +89,16 @@ export default function Home() {
           )}
         </div>
 
-        {/* Les 3 domaines du musée. */}
+        {/* Le contexte « 2046 », en second plan sous l'appel principal. */}
+        {home.story && (
+          <p
+            className={`max-w-lg border-l-2 border-accent2/50 pl-4 text-base leading-relaxed text-muted motion-safe:delay-700 ${appear}`}
+          >
+            {home.story}
+          </p>
+        )}
+
+        {/* Les domaines du musée. */}
         <ul
           aria-label={`${rooms.length} salles, ${exhibitionCount} expositions`}
           className={`mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-text/15 pt-6 motion-safe:delay-700 ${appear}`}

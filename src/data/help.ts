@@ -12,8 +12,8 @@ export const help: HelpContent = {
     },
     {
       id: "exposition",
-      title: "Découvrir une exposition",
-      text: "Une exposition pâle et teintée est un souvenir qui s'efface. Cliquez dessus (ou appuyez sur « Découvrir ») : sa fiche s'ouvre et, en la refermant, le souvenir reprend ses vraies couleurs. Fermez la fiche avec « Fermer », la touche Échap ou un clic à côté.",
+      title: "Restaurer un souvenir",
+      text: "Chaque exposition est une archive numérotée. Pâle et teintée, c'est un souvenir effacé : cliquez dessus (ou sur « Restaurer ce souvenir ») pour ouvrir sa fiche, et l'image retrouve ses couleurs. Fermez la fiche avec « Fermer », la touche Échap ou un clic à côté.",
     },
     {
       id: "passeport",

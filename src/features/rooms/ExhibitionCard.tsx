@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import type { Exhibition } from "@/src/types";
+import { getArchiveLabel } from "@/src/data";
 import MemoryImage from "@/src/features/ui/MemoryImage";
 
 type Props = {
@@ -13,8 +14,10 @@ type Props = {
 };
 
 /**
- * Carte d'exposition : image (duotone « effacée » ou en couleurs), année en
- * très grand, titre, résumé court et bouton « Découvrir ». Toute la carte est
+ * Carte d'exposition, présentée comme une archive : image (duotone « effacée »
+ * ou en couleurs), année en très grand, numéro d'archive, état de
+ * conservation, titre, résumé court et bouton « Restaurer ce souvenir »
+ * (« Revoir » une fois restaurée). Toute la carte est
  * cliquable (le bouton s'étend sur la carte avec `after:inset-0`).
  */
 export default function ExhibitionCard({
@@ -59,11 +62,14 @@ export default function ExhibitionCard({
               : "border-text/15 bg-bg/85 text-muted italic"
           }`}
         >
-          {discovered ? "✓ Ravivé" : "En train de s'effacer"}
+          {discovered ? "✓ Souvenir restauré" : "Souvenir effacé"}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+        <p className="font-display text-base tracking-[0.2em] text-muted">
+          {getArchiveLabel(exhibition.id)}
+        </p>
         <h3
           className={`text-2xl leading-snug font-semibold ${discovered ? "" : "text-text/80"}`}
         >
@@ -77,11 +83,11 @@ export default function ExhibitionCard({
           onClick={onOpen}
           className="mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-accent px-5 text-base text-accent transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-accent hover:text-bg focus-visible:outline-none"
         >
-          {discovered ? "Revoir" : "Découvrir"}
+          {discovered ? "Revoir" : "Restaurer ce souvenir"}
           <span className="sr-only">
             {" "}
             : {exhibition.title} ({exhibition.year})
-            {discovered ? ", déjà découverte" : ", pas encore découverte"}
+            {discovered ? ", souvenir restauré" : ", souvenir effacé"}
           </span>
           <span aria-hidden="true">→</span>
         </button>

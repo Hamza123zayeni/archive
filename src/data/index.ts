@@ -66,3 +66,19 @@ export function getListe(): ListeContent {
 export function isMuseum3DReady(): boolean {
   return site.museum3DReady;
 }
+
+/**
+ * Numéro d'archive d'une exposition (1, 2, 3…) dans l'ordre des salles, et le
+ * nombre total d'archives. Ex. « ARCHIVE 07 / 16 ».
+ */
+export function getArchiveNumber(id: string): { number: number; total: number } {
+  const ids = rooms.flatMap((room) => room.exhibitionIds);
+  return { number: ids.indexOf(id) + 1, total: ids.length };
+}
+
+/** Libellé d'archive prêt à afficher, ex. « ARCHIVE 07 / 16 ». */
+export function getArchiveLabel(id: string): string {
+  const { number, total } = getArchiveNumber(id);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `ARCHIVE ${pad(number)} / ${pad(total)}`;
+}

@@ -172,7 +172,8 @@ export const exhibitions: Exhibition[] = [
       "Il explique pourquoi les particules ont une masse. Sa découverte complète le Modèle standard de la physique et vaut le prix Nobel 2013 à François Englert et Peter Higgs.",
     source: "https://home.cern/science/physics/higgs-boson",
     image: "/images/expositions/boson-de-higgs.webp",
-    imageAlt: "Trajectoires de particules d’une collision candidate au boson de Higgs dans le détecteur CMS",
+    imageAlt:
+      "Trajectoires de particules d’une collision de protons enregistrée par le détecteur CMS du CERN en 2012",
     imageCredit: {
       author: "CMS Collaboration, CERN",
       license: "CC BY 4.0",
@@ -201,7 +202,6 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "alphafold",
-    // Pas d’image libre de qualité trouvée : visuel en code (dégradé + pictogramme).
     roomId: "technologie",
     title: "AlphaFold prédit la forme des protéines",
     year: 2020,
@@ -210,6 +210,15 @@ export const exhibitions: Exhibition[] = [
     impact:
       "Les structures de centaines de millions de protéines sont mises à disposition de tous les chercheurs. Prix Nobel de chimie 2024.",
     source: "https://www.nobelprize.org/prizes/chemistry/2024/summary/",
+    image: "/images/expositions/alphafold.webp",
+    imageAlt:
+      "Une grande protéine dessinée en rubans : la structure prédite par AlphaFold (en bleu) se superpose presque parfaitement à celle mesurée en laboratoire (en vert)",
+    imageCredit: {
+      author:
+        "Jumper et al., Nature 2021 (figure recadrée, fond assombri)",
+      license: "CC BY 4.0",
+      source: "https://commons.wikimedia.org/wiki/File:AlphaFold_2.png",
+    },
   },
   {
     id: "james-webb",
@@ -314,6 +323,88 @@ export const exhibitions: Exhibition[] = [
       license: "Domaine public",
       source:
         "https://commons.wikimedia.org/wiki/File:Mastcam-Z_Gives_Ingenuity_a_Close-up.jpg",
+    },
+  },
+  // ── 2006-2011 ──────────────────────────────────────────────────
+  {
+    id: "cellules-ips",
+    roomId: "technologie",
+    title: "Les cellules souches reprogrammées",
+    year: 2006,
+    summary:
+      "En 2006, le Japonais Shinya Yamanaka montre qu'en introduisant seulement quelques gènes dans des cellules adultes de souris, on peut les reprogrammer en cellules souches capables de devenir n'importe quel type de cellule.",
+    impact:
+      "Ces cellules « iPS » s'obtiennent sans embryon : elles servent à étudier des maladies et ouvrent la voie à la médecine régénératrice. Prix Nobel de médecine 2012.",
+    source: "https://www.nobelprize.org/prizes/medicine/2012/press-release/",
+    image: "/images/expositions/cellules-ips.webp",
+    imageAlt:
+      "Une colonie ronde de cellules souches humaines reprogrammées, vue au microscope en couleurs",
+    imageCredit: {
+      author: "NIH, National Eye Institute",
+      license: "Domaine public",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Human_induced_pluripotent_stem_cell_colony_(51816035910).jpg",
+    },
+  },
+  {
+    id: "vaccin-hpv",
+    roomId: "sante",
+    title: "Un vaccin contre un cancer",
+    year: 2006,
+    summary:
+      "Le 8 juin 2006, l'Agence américaine du médicament (FDA) autorise le Gardasil, premier vaccin conçu pour prévenir le cancer du col de l'utérus, causé par certains papillomavirus humains (HPV).",
+    impact:
+      "Pour la première fois, un vaccin protège contre un cancer. Ces vaccins protègent à plus de 95 % contre l'infection par les deux types de papillomavirus les plus dangereux.",
+    source:
+      "https://web.archive.org/web/2006/http://www.fda.gov/bbs/topics/NEWS/2006/NEW01385.html",
+    image: "/images/expositions/vaccin-hpv.webp",
+    imageAlt:
+      "La boîte du vaccin Gardasil 9, version plus récente du premier vaccin contre les papillomavirus",
+    imageCredit: {
+      author: "Aveaoz",
+      license: "CC0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:HPV_Vaccine_Gardasil_9_box.jpg",
+    },
+  },
+  {
+    id: "eau-mars",
+    roomId: "espace",
+    title: "De l'eau confirmée sur Mars",
+    year: 2008,
+    summary:
+      "Le 31 juillet 2008, la NASA annonce que les instruments de la sonde Phoenix, posée près du pôle Nord de Mars, ont identifié de l'eau dans un échantillon de sol martien.",
+    impact:
+      "Phoenix voit même de la glace d'eau s'évaporer au fond des tranchées qu'elle creuse. Une clé pour comprendre l'histoire de Mars et préparer de futures missions.",
+    source:
+      "https://www.jpl.nasa.gov/news/nasa-spacecraft-confirms-martian-water-mission-extended/",
+    image: "/images/expositions/eau-mars.webp",
+    imageAlt:
+      "Deux photos de la même tranchée creusée par Phoenix sur Mars, à quatre jours d'écart : des morceaux de glace blanche ont disparu",
+    imageCredit: {
+      author: "NASA/JPL-Caltech/University of Arizona/Texas A&M University",
+      license: "Domaine public",
+      source: "https://commons.wikimedia.org/wiki/File:Phoenix_Ice.jpg",
+    },
+  },
+  {
+    id: "kepler",
+    roomId: "espace",
+    title: "Kepler part chasser les exoplanètes",
+    year: 2009,
+    summary:
+      "Le 6 mars 2009, le télescope spatial Kepler est lancé depuis Cap Canaveral. Sa mission : fixer en continu 150 000 étoiles pour repérer les planètes qui passent devant elles.",
+    impact:
+      "Kepler découvre des milliers d'exoplanètes et montre qu'il y a plus de planètes que d'étoiles dans notre galaxie.",
+    source: "https://science.nasa.gov/mission/kepler/",
+    image: "/images/expositions/kepler.webp",
+    imageAlt:
+      "Une fusée Delta II décolle de nuit dans un nuage de flammes, emportant le télescope Kepler",
+    imageCredit: {
+      author: "NASA/Regina Mitchell-Ryall, Tom Farrar",
+      license: "Domaine public",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Kepler_mission_Delta_II_liftoff.jpg",
     },
   },
 ];

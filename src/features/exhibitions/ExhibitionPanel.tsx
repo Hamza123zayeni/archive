@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef } from "react";
 import type { MouseEvent, SyntheticEvent } from "react";
-import { getExhibition, getRoom } from "@/src/data";
+import { getArchiveLabel, getExhibition, getRoom } from "@/src/data";
 import { usePassport } from "@/src/stores/passport";
 import MemoryImage from "@/src/features/ui/MemoryImage";
 import { useAnimatedClose } from "@/src/features/ui/useAnimatedClose";
@@ -23,13 +23,25 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
   const isOpen = exhibition !== undefined;
 
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const markAsSeen = usePassport((state) => state.markAsSeen);
   const { closing, requestClose } = useAnimatedClose(onClose, exhibitionId);
 
-  // Compte l'exposition dans le passeport à chaque ouverture.
+  // Compte l'exposition dans le passeport à chaque ouverture. Si le souvenir
+  // n'était pas encore restauré, l'image joue la restauration (effacée puis
+  // en couleurs, avec un balayage de lumière). Le passeport n'est que lu ici,
+  // puis mis à jour comme avant par markAsSeen.
   useEffect(() => {
-    if (exhibition) markAsSeen(exhibition.id);
+    if (!exhibition) return;
+    const wasRestored = usePassport.getState().isDiscovered(exhibition.id);
+    const image = imageRef.current;
+    if (!wasRestored && image) {
+      image.classList.remove("fx-restoring");
+      void image.offsetWidth; // relance l'animation si on rouvre
+      image.classList.add("fx-restoring");
+    }
+    markAsSeen(exhibition.id);
   }, [exhibition, markAsSeen]);
 
   // Ouverture en modal + retour du focus à la fermeture.
@@ -75,9 +87,9 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
         key={exhibition.id}
         className="flex h-full flex-col overflow-y-auto border-text/15 bg-surface/90 sm:border-l"
       >
-        {/* Image en vraies couleurs : ouvrir la fiche ravive le souvenir. */}
+        {/* Image en vraies couleurs : ouvrir la fiche restaure le souvenir. */}
         <figure>
-          <div className="relative">
+          <div ref={imageRef} className="relative overflow-hidden">
           <MemoryImage
             src={exhibition.image}
             alt={exhibition.imageAlt ?? exhibition.title}
@@ -88,6 +100,8 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
             priority
             className="aspect-[16/10]"
           />
+          {/* Balayage de lumière pendant la restauration. */}
+          <div aria-hidden="true" className="fx-sweep" />
 
           <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-4">
             {room && (
@@ -136,6 +150,12 @@ export default function ExhibitionPanel({ exhibitionId, onClose }: Props) {
 
         <div className="flex flex-1 flex-col p-6">
           <p className="sr-only">{exhibition.year}</p>
+          {/* Numéro d'archive et état de conservation : ouvrir la fiche
+              restaure le souvenir. */}
+          <p className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-base tracking-[0.2em] text-muted">
+            <span>{getArchiveLabel(exhibition.id)}</span>
+            <span className="tracking-normal text-text">✓ Souvenir restauré</span>
+          </p>
           <h2 id={titleId} className="text-3xl leading-tight font-bold">
             {exhibition.title}
           </h2>
