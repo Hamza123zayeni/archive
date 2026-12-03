@@ -18,15 +18,21 @@ Toutes les images de ce dossier viennent de [Wikimedia Commons](https://commons.
 | `polio-afrique.webp` | Vaccination contre la polio au Nigeria | Asap_Kamal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Polio_Vaccination_in_Nigeria.jpg) |
 | `vaccins-arnm.webp` | Flacon de vaccin contre la COVID-19 | Whispyhistory | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons](https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg) |
 | `vaccin-paludisme.webp` | Moustique *Anopheles stephensi* | Jim Gathany, CDC | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Anopheles_stephensi.jpeg) |
-| `boson-de-higgs.webp` | Collision candidate au boson de Higgs, détecteur CMS (2012) | CMS Collaboration (T. McCauley, L. Taylor), CERN | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:CMS-PHO-EVENTS-2012-007-1.png) |
+| `boson-de-higgs.webp` | Collision de protons enregistrée par le détecteur CMS (2012, 8 TeV) | CMS Collaboration (T. McCauley, L. Taylor), CERN | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:CMS-PHO-EVENTS-2012-007-1.png) |
 | `ondes-gravitationnelles.webp` | Simulation d'un couple de trous noirs | NASA Scientific Visualization Studio | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Black_Holes_Vertical_Video_(SVS14793_-_Binary_Black_Hole_Still).jpg) |
 | `james-webb.webp` | « Cosmic Cliffs », nébuleuse de la Carène | NASA, ESA, CSA, STScI | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg) |
 | `fusion-nucleaire.webp` | Chambre de cible du National Ignition Facility | Lawrence Livermore National Security | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:National_Ignition_Facility%27s_target_chamber.jpg) |
 | `genome-complet.webp` | Caryotype humain | National Human Genome Research Institute (NHGRI) | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:NHGRI_human_male_karyotype.png) |
 | `trou-noir.webp` | Première image d'un trou noir (M87*) | Event Horizon Telescope Collaboration | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg) |
 | `ingenuity.webp` | L'hélicoptère Ingenuity sur Mars | NASA/JPL-Caltech/ASU/MSSS | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Mastcam-Z_Gives_Ingenuity_a_Close-up.jpg) |
+| `alphafold.webp` | Structure prédite par AlphaFold (bleu) superposée à la structure mesurée (vert) — panneau d de la figure 1 | John Jumper et al., « Highly accurate protein structure prediction with AlphaFold », *Nature* 596, 2021 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:AlphaFold_2.png) |
 
-L'exposition AlphaFold n'a pas d'image : le site affiche à sa place un visuel dessiné en code.
+| `cellules-ips.webp` | Colonie de cellules souches pluripotentes induites humaines (microscopie) | NIH, National Eye Institute | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Human_induced_pluripotent_stem_cell_colony_(51816035910).jpg) |
+| `vaccin-hpv.webp` | Boîte du vaccin Gardasil 9 | Aveaoz | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons](https://commons.wikimedia.org/wiki/File:HPV_Vaccine_Gardasil_9_box.jpg) |
+| `eau-mars.webp` | Glace qui s'évapore dans une tranchée creusée par la sonde Phoenix (sols 20 et 24) | NASA/JPL-Caltech/University of Arizona/Texas A&M University | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Phoenix_Ice.jpg) |
+| `kepler.webp` | Décollage de la fusée Delta II emportant le télescope Kepler (2009) | NASA/Regina Mitchell-Ryall, Tom Farrar | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Kepler_mission_Delta_II_liftoff.jpg) |
+
+Modifications de `alphafold.webp` : seul le panneau d de la figure a été conservé (recadrage), la lettre « d » retirée et le fond blanc remplacé par le bleu nuit du site.
 
 ## Domaines (`salles/`)
 

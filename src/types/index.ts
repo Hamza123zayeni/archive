@@ -61,7 +61,8 @@ export type HelpContent = {
 export type HomeContent = {
   eyebrow?: string; // petite ligne au-dessus du titre
   title: string;
-  tagline: string;
+  tagline: string; // la phrase d'appel, bien visible
+  story?: string; // le contexte « 2046 », affiché en second plan
   enter: { label: string; href: string };
   noThreeD: { label: string; href: string };
 };
