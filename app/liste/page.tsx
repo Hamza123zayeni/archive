@@ -5,6 +5,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import {
   getAmbiance,
   getExhibitions,
@@ -14,7 +15,9 @@ import {
 } from "@/src/data";
 import HelpButton from "@/src/features/help/HelpButton";
 import PassportBadge from "@/src/features/passport/PassportBadge";
-import RoomCard from "@/src/features/rooms/RoomCard";
+import ExhibitionPanel from "@/src/features/exhibitions/ExhibitionPanel";
+import Constellation from "@/src/features/rooms/Constellation";
+import HallRotunda from "@/src/features/rooms/HallRotunda";
 import { useDiscovery } from "@/src/features/rooms/useDiscovery";
 import Reveal from "@/src/features/ui/Reveal";
 import Starfield from "@/src/features/ui/Starfield";
@@ -28,7 +31,14 @@ const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export default function HallPage() {
-  const { hydrated, isDiscovered } = useDiscovery();
+  const { hydrated, isDiscovered, revivingId, onPanelClosed } = useDiscovery();
+
+  // Fiche ouverte depuis la constellation.
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  function closePanel() {
+    setSelectedId(null);
+    onPanelClosed();
+  }
 
   const total = allExhibitions.length;
   const count = allExhibitions.filter((e) => isDiscovered(e.id)).length;
@@ -149,23 +159,53 @@ export default function HallPage() {
       >
         <Reveal as="header" className="flex flex-col gap-2">
           <h2 id="salles-titre" className="text-3xl font-bold sm:text-4xl">
-            Les salles du musée
+            {text.hall.title}
           </h2>
-          <p className="text-base text-muted">
-            Entrez dans une salle pour découvrir ses expositions. Chaque salle
-            reprend ses couleurs quand toutes ses expositions sont découvertes.
-          </p>
+          <p className="text-base text-muted">{text.hall.intro}</p>
         </Reveal>
 
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {rooms.map((room, index) => (
-            <Reveal as="li" key={room.id}>
-              <RoomCard room={room} index={index} isDiscovered={isDiscovered} />
-            </Reveal>
+        {/* Rotonde : la sphère au centre, les salles autour comme des portes. */}
+        <HallRotunda isDiscovered={isDiscovered} />
+      </section>
+
+      {/* ─── Constellation des expositions ─── */}
+      <section
+        aria-labelledby="constellation-titre"
+        className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-20 sm:px-8"
+      >
+        <header className="flex flex-col gap-2">
+          <h2 id="constellation-titre" className="text-3xl font-bold sm:text-4xl">
+            {text.constellation.title}
+          </h2>
+          <p className="max-w-2xl text-base text-muted">{text.constellation.intro}</p>
+        </header>
+
+        <Constellation
+          isDiscovered={isDiscovered}
+          revivingId={revivingId}
+          onOpen={setSelectedId}
+        />
+
+        {/* Légende : couleur et progression de chaque salle. */}
+        <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Légende">
+          {rooms.map((room) => (
+            <li key={room.id} className="flex items-center gap-2 text-base">
+              <span
+                aria-hidden="true"
+                className="size-3 rounded-full"
+                style={{ backgroundColor: room.color }}
+              />
+              {room.name}
+              <span className="text-muted">
+                {room.exhibitionIds.filter(isDiscovered).length}/
+                {room.exhibitionIds.length}
+              </span>
+            </li>
           ))}
         </ul>
       </section>
 
+      <ExhibitionPanel exhibitionId={selectedId} onClose={closePanel} />
       <PassportBadge />
       <HelpButton />
     </main>

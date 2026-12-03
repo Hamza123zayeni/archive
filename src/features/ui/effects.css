@@ -526,3 +526,132 @@
   }
 }
 
+
+/* ─── Hall : sphère centrale, faisceau de lumière et portes ───────────── */
+/* Tout est statique (aucune animation en boucle, aucun flou) pour rester
+   léger pour la carte graphique. */
+
+/* Faisceau qui descend du haut jusqu'à la sphère. */
+.fx-beam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(520px, 90%);
+  height: 62%;
+  translate: -50% 0;
+  pointer-events: none;
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-accent) 30%, transparent),
+    color-mix(in oklab, var(--color-accent) 8%, transparent) 70%,
+    transparent
+  );
+}
+
+/* Halo derrière la sphère. */
+.fx-sphere-halo {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--color-accent) 28%, transparent) 0%,
+    color-mix(in oklab, var(--color-accent2) 14%, transparent) 40%,
+    transparent 70%
+  );
+}
+
+/* La sphère : relief (lumière en haut à gauche, ombre en bas à droite). */
+.fx-sphere {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 40px color-mix(in oklab, var(--color-accent) 35%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--color-text) 20%, transparent);
+}
+
+.fx-sphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      color-mix(in oklab, var(--color-text) 22%, transparent),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 70% 75%,
+      transparent 40%,
+      color-mix(in oklab, var(--color-bg) 75%, transparent) 75%
+    );
+}
+
+/* Porte en arche. */
+.fx-door {
+  border-radius: 999px 999px 1.5rem 1.5rem;
+}
+
+/* ─── Constellation des expositions (hall) ────────────────────────────── */
+
+.fx-star {
+  cursor: pointer;
+  outline: none;
+}
+
+/* Étoile éteinte : pâle (le flou vient d'un filtre SVG léger). */
+.fx-star-off .fx-star-core {
+  opacity: 0.35;
+}
+
+.fx-star-glow {
+  opacity: 0;
+}
+
+.fx-star-on .fx-star-glow {
+  opacity: 0.35;
+}
+
+/* Focus clavier et survol : anneau cyan. */
+.fx-star-focus {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  opacity: 0;
+}
+
+.fx-star:hover .fx-star-focus,
+.fx-star:focus-visible .fx-star-focus {
+  opacity: 1;
+}
+
+/* Allumage : un anneau de la couleur de la salle s'étend puis disparaît. */
+.fx-star-ring {
+  fill: none;
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-star-igniting .fx-star-ring {
+    animation: fx-star-ignite 0.9s ease-out;
+  }
+}
+
+@keyframes fx-star-ignite {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
