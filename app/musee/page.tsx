@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
+import AtelierPreview from "./AtelierPreview";
+
+export const metadata: Metadata = {
+  title: "Le musée en 3D · HUMANITY 2046",
+};
+
 export default function MuseePage() {
-  return (
-    <main className="flex flex-1 items-center justify-center">
-      <h1 className="text-4xl font-bold">Musée</h1>
-    </main>
-  );
+  return <AtelierPreview />;
 }
