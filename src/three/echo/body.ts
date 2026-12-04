@@ -1,34 +1,29 @@
-// Corps d'Écho (F23 du cahier des charges), d'après son portrait illustré :
-// une femme debout, en long manteau d'archiviste bleu nuit, croisé, à col
-// montant liseré d'or, un col roulé sombre dessous, un insigne en laiton sur
-// la poitrine. Chaque partie est une surface lisse qui passe par quelques
-// sections (./shape.ts), mesurées en mètres.
+// Corps d'Écho (F23 du cahier des charges) : un homme debout, en costume
+// sombre, chemise claire et cravate. Chaque partie est une surface lisse qui
+// passe par quelques sections (./shape.ts), mesurées en mètres.
 //
-// Repère : les pieds sur le sol (y = 0), le personnage regarde vers +z. Elle
-// mesure environ 1,80 m, chignon compris.
+// Repère : les pieds sur le sol (y = 0), le personnage regarde vers +z. Il
+// mesure environ 1,85 m, cheveux compris.
 //
 // Les membres sont décrits pendants, depuis leur articulation (origine) vers
 // le bas, pour le côté droit de l'écran (+x) ; le côté gauche est le même
-// membre en miroir. La couture des manches et du pantalon est sur le côté
-// extérieur (x > 0, z = 0), dessinée par le shader.
+// membre en miroir. La couture lumineuse des manches et du pantalon est sur
+// le côté extérieur (x > 0, z = 0), dessinée par le shader.
 //
-// Le dessin du manteau (pan croisé, ouverture du col, insigne) est peint par
-// le shader sur le torse, le liseré d'or sur le col (./materials.ts).
+// Le dessin de la veste (encolure en V, revers, cravate, bouton, poches,
+// liserés lumineux) est peint par le shader sur le torse (./materials.ts).
 
 import { BufferGeometry, CapsuleGeometry, CylinderGeometry } from "three";
 import { loft, type Ring } from "./shape";
 
-/** Le col montant : ouvert devant sur cet angle (de chaque côté du milieu). */
-export const COLLAR = { gap: 0.5, height: 0.056, y: 1.555 };
-
 /** Articulations et dimensions, en mètres. */
 export const BODY = {
   /** Pivot du cou (la tête tourne autour), et centre de la tête par rapport à lui. */
-  neck: [0, 1.62, -0.018] as const,
-  headOffset: [0, 0.09, 0.018] as const,
-  /** La tête sculptée mesure 2 de haut : réduite à 23 cm. */
-  headScale: 0.114,
-  shoulder: [0.166, 1.412, -0.005] as const,
+  neck: [0, 1.612, -0.018] as const,
+  headOffset: [0, 0.085, 0.018] as const,
+  /** La tête sculptée mesure 2 de haut : réduite à 24 cm. */
+  headScale: 0.12,
+  shoulder: [0.19, 1.425, -0.005] as const,
   upperArm: 0.29,
   forearm: 0.265,
   hip: [0.09, 0.93, 0] as const,
@@ -36,58 +31,58 @@ export const BODY = {
   waist: 0.95,
 };
 
-// Manteau : ourlet à 0,835 m, taille marquée, poitrine, épaules plus étroites, encolure.
+// Veste : ourlet à 0,835 m, taille marquée, poitrine, épaules carrées, col.
 const TORSO: Ring[] = [
-  { y: 0.835, w: 0.176, d: 0.118 },
-  { y: 0.88, w: 0.17, d: 0.114 },
-  { y: 0.96, w: 0.156, d: 0.107 },
-  { y: 1.04, w: 0.144, d: 0.1 },
-  { y: 1.12, w: 0.148, d: 0.106, z: 0.006 },
-  { y: 1.21, w: 0.16, d: 0.122, z: 0.016 },
-  { y: 1.29, w: 0.17, d: 0.13, z: 0.02 },
-  { y: 1.36, w: 0.17, d: 0.118, z: 0.008 },
-  { y: 1.41, w: 0.174, d: 0.102, z: -0.004 },
-  { y: 1.447, w: 0.16, d: 0.088, z: -0.01 },
-  { y: 1.482, w: 0.126, d: 0.074, z: -0.014 },
-  { y: 1.51, w: 0.084, d: 0.06, z: -0.016 },
-  { y: 1.528, w: 0.062, d: 0.054, z: -0.016 },
+  { y: 0.835, w: 0.178, d: 0.118 },
+  { y: 0.88, w: 0.174, d: 0.116 },
+  { y: 0.96, w: 0.164, d: 0.112 },
+  { y: 1.04, w: 0.156, d: 0.108 },
+  { y: 1.12, w: 0.162, d: 0.112, z: 0.004 },
+  { y: 1.22, w: 0.178, d: 0.12, z: 0.008 },
+  { y: 1.31, w: 0.19, d: 0.124, z: 0.01 },
+  { y: 1.38, w: 0.198, d: 0.12, z: 0.004 },
+  { y: 1.43, w: 0.2, d: 0.108, z: -0.004 },
+  { y: 1.465, w: 0.186, d: 0.094, z: -0.01 },
+  { y: 1.495, w: 0.15, d: 0.08, z: -0.014 },
+  { y: 1.522, w: 0.1, d: 0.066, z: -0.016 },
+  { y: 1.538, w: 0.07, d: 0.058, z: -0.016 },
 ].map((ring) => ({ ...ring, n: 2.6 }));
 
-// Bassin (pantalon), caché par le manteau sauf entre les jambes.
+// Bassin (pantalon), caché par la veste sauf entre les jambes.
 const PELVIS: Ring[] = [
   { y: 0.78, w: 0.11, d: 0.08 },
-  { y: 0.82, w: 0.152, d: 0.1 },
-  { y: 0.9, w: 0.168, d: 0.108 },
+  { y: 0.82, w: 0.15, d: 0.1 },
+  { y: 0.9, w: 0.163, d: 0.106 },
   { y: 0.98, w: 0.158, d: 0.104 },
 ].map((ring) => ({ ...ring, n: 2.4 }));
 
 // Manche du haut (épaule → coude) et du bas (coude → poignet).
 const UPPER_SLEEVE: Ring[] = [
-  { y: -0.3, w: 0.041, d: 0.043 },
-  { y: -0.24, w: 0.044, d: 0.047 },
-  { y: -0.14, w: 0.048, d: 0.051 },
-  { y: -0.05, w: 0.052, d: 0.054 },
-  { y: -0.01, w: 0.05, d: 0.053 },
-  { y: 0.02, w: 0.028, d: 0.034 },
+  { y: -0.3, w: 0.044, d: 0.046 },
+  { y: -0.24, w: 0.047, d: 0.05 },
+  { y: -0.14, w: 0.052, d: 0.055 },
+  { y: -0.05, w: 0.056, d: 0.058 },
+  { y: -0.01, w: 0.054, d: 0.057 },
+  { y: 0.02, w: 0.03, d: 0.036 },
 ];
 const LOWER_SLEEVE: Ring[] = [
-  { y: -0.262, w: 0.036, d: 0.038 },
-  { y: -0.2, w: 0.038, d: 0.04 },
-  { y: -0.1, w: 0.042, d: 0.044 },
-  { y: 0.0, w: 0.043, d: 0.045 },
-  { y: 0.04, w: 0.034, d: 0.038 },
+  { y: -0.262, w: 0.039, d: 0.041 },
+  { y: -0.2, w: 0.041, d: 0.043 },
+  { y: -0.1, w: 0.045, d: 0.047 },
+  { y: 0.0, w: 0.046, d: 0.048 },
+  { y: 0.04, w: 0.036, d: 0.04 },
 ];
 
 // Main pendante, paume vers la cuisse (−x) : fine en x, large en z, doigts
 // un peu repliés vers l'avant.
 const HAND: Ring[] = [
-  { y: -0.168, w: 0.007, d: 0.011, x: -0.007, z: 0.013 },
-  { y: -0.156, w: 0.013, d: 0.024, x: -0.005, z: 0.011 },
-  { y: -0.132, w: 0.015, d: 0.033, x: -0.003, z: 0.006 },
-  { y: -0.094, w: 0.018, d: 0.038, z: 0.003 },
-  { y: -0.056, w: 0.02, d: 0.039 },
-  { y: -0.023, w: 0.019, d: 0.033 },
-  { y: 0.0, w: 0.019, d: 0.026 },
+  { y: -0.178, w: 0.008, d: 0.012, x: -0.008, z: 0.014 },
+  { y: -0.165, w: 0.014, d: 0.026, x: -0.006, z: 0.012 },
+  { y: -0.14, w: 0.017, d: 0.036, x: -0.003, z: 0.007 },
+  { y: -0.1, w: 0.02, d: 0.042, z: 0.003 },
+  { y: -0.06, w: 0.022, d: 0.043 },
+  { y: -0.025, w: 0.021, d: 0.036 },
+  { y: 0.0, w: 0.021, d: 0.028 },
 ];
 
 // Jambe de pantalon, de l'ourlet (sur la chaussure) à la hanche.
@@ -125,27 +120,14 @@ function shoe() {
 }
 
 export function buildBody() {
-  // Col montant : un cylindre ouvert devant, un peu évasé vers le haut. Le
-  // cylindre de three.js commence à l'avant (+z) : on laisse l'écart autour.
-  const collar = new CylinderGeometry(
-    0.067,
-    0.062,
-    COLLAR.height,
-    48,
-    1,
-    true,
-    COLLAR.gap,
-    Math.PI * 2 - 2 * COLLAR.gap,
-  );
-  const cuff = new CylinderGeometry(0.035, 0.036, 0.022, 24, 1, true);
-  const thumb = new CapsuleGeometry(0.009, 0.042, 4, 10);
+  const collar = new CylinderGeometry(0.068, 0.073, 0.058, 32, 1, true);
+  const cuff = new CylinderGeometry(0.037, 0.038, 0.022, 24, 1, true);
+  const thumb = new CapsuleGeometry(0.01, 0.045, 4, 10);
 
   return {
     torso: loft(TORSO, { segments: 56, capEnd: true }),
     pelvis: loft(PELVIS, { segments: 40, capStart: true }),
-    neck: new CylinderGeometry(0.046, 0.05, 0.16, 24, 1, true),
-    /** Col roulé sombre, sous le manteau, visible dans l'ouverture du col. */
-    turtleneck: new CylinderGeometry(0.052, 0.057, 0.06, 32, 1, true),
+    neck: new CylinderGeometry(0.059, 0.064, 0.16, 24, 1, true),
     collar,
     upperSleeve: loft(UPPER_SLEEVE, { segments: 28, capEnd: true }),
     lowerSleeve: loft(LOWER_SLEEVE, { segments: 28, capEnd: true }),

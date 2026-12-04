@@ -7,24 +7,21 @@
 // - le grésillement de F15 (ordre de dissolution) : de petits morceaux
 //   disparaissent puis reviennent, et des tranches se décalent au plus 2 fois
 //   par seconde ;
-// - selon la pièce (`uPart`) : le dessin du manteau (pan croisé, ouverture du
-//   col, insigne en laiton), le liseré d'or du col montant, la couture des
-//   manches et du pantalon, les mèches des cheveux ramenées vers le chignon ;
+// - selon la pièce (`uPart`) : le dessin de la veste (chemise, cravate,
+//   revers, liserés lumineux), la couture lumineuse des manches et du
+//   pantalon, les mèches des cheveux ;
 // - pour la tête : l'ouverture des yeux, la mâchoire qui s'ouvre, l'intérieur
 //   sombre de la bouche.
 //
 // Tous les matériaux du corps partagent le même programme : une seule
-// compilation de shader pour le manteau, le col roulé, les cheveux, les
-// mains, les chaussures et la plateforme.
+// compilation de shader pour le costume, la chemise, les cheveux, les mains,
+// les chaussures et la plateforme.
 //
 // Couleurs : les tokens du thème (app/globals.css), jamais de couleur en dur.
-// Avec le cyanotype d'Archive 2046 : peau et cheveux couleur papier, manteau
-// à l'encre, or pour le liseré, l'insigne et l'étincelle du bandeau.
 
 import {
   CanvasTexture,
   Color,
-  DoubleSide,
   MeshBasicMaterial,
   MeshPhysicalMaterial,
   SRGBColorSpace,
@@ -32,7 +29,6 @@ import {
   type Texture,
 } from "three";
 import { dissolveOrder } from "../dissolve/shaders";
-import { COLLAR } from "./body";
 import { HEAD } from "./head";
 
 export type Palette = {
@@ -56,12 +52,12 @@ export type EchoUniforms = {
   uNoiseScale: IUniform<number>;
   uAccent: IUniform<Color>;
   uAccent2: IUniform<Color>;
-  /** Le col roulé, sous le manteau. */
-  uInner: IUniform<Color>;
+  uShirt: IUniform<Color>;
+  uTie: IUniform<Color>;
 };
 
 /** Les pièces : chacune a son dessin dans le shader. */
-export const PART = { plain: 0, coat: 1, seam: 2, hair: 3, stage: 4, collar: 5 } as const;
+export const PART = { plain: 0, jacket: 1, seam: 2, hair: 3, stage: 4 } as const;
 
 const vertexHeader = /* glsl */ `
 uniform float uTime;
@@ -127,7 +123,8 @@ uniform float uMouth;
 uniform float uEnergy;
 uniform float uPart;
 uniform vec3 uAccent;
-uniform vec3 uInner;
+uniform vec3 uShirt;
+uniform vec3 uTie;
 varying vec3 vRest;
 varying vec3 vWorld;
 ${dissolveOrder}
@@ -182,73 +179,75 @@ if (echoLid.x > 0.0) discard;
 
 const fragmentColor = /* glsl */ `
 #include <color_fragment>
-float echoGlow = 0.0;   // liseré d'or, qui s'allume quand Écho parle
-float echoMatte = 0.0;  // col roulé : tissu mat, sans vernis
-float echoSmooth = 0.0; // insigne et liseré : polis
-float echoMetal = 0.0;  // insigne en laiton
+float echoGlow = 0.0;   // liserés lumineux
+float echoMatte = 0.0;  // chemise : tissu mat, sans vernis
+float echoSmooth = 0.0; // revers et cravate : satinés
 if (echoIs(1.0)) {
-  // Le manteau, dessiné sur le torse (mètres, devant vers +z).
+  // La veste, dessinée sur le torse (mètres, devant vers +z).
   vec3 p = vRest;
   float ax = abs(p.x);
-  float aa = fwidth(p.x) + 1e-5;
+  float aa = fwidth(ax) + 1e-5;
   float front = smoothstep(0.0, 0.05, p.z);
+  // Encolure en V, du bouton (1,12 m) jusqu'au col.
+  float vHalf = 0.074 * clamp((p.y - 1.12) / 0.34, 0.0, 1.0);
+  float inV = front * step(1.12, p.y) * (1.0 - smoothstep(vHalf - aa, vHalf + aa, ax));
+  // Sous le bouton, les pans de la veste s'écartent en arrondi.
+  float cut = 0.075 * pow(smoothstep(1.12, 0.84, p.y), 1.3);
+  float inCut = front * step(p.y, 1.12) * (1.0 - smoothstep(cut - aa, cut + aa, ax));
+  // Chemise au-dessus de la ceinture, pantalon en dessous.
+  float shirt = max(inV, inCut * step(0.95, p.y));
+  float trousers = inCut * step(p.y, 0.95);
+  // Cravate : le nœud, puis la lame qui s'élargit, pointe vers 0,97 m.
+  float tieHalf = p.y > 1.44 ? 0.02 - 0.25 * (p.y - 1.44) : 0.014 + 0.035 * (1.44 - p.y);
+  float tie = shirt * (1.0 - smoothstep(tieHalf - aa, tieHalf + aa, ax))
+    * smoothstep(0.965, 0.975, p.y - 0.5 * ax);
+  // Revers : une bande de chaque côté du V, plus large en haut.
+  float lapW = 0.045 * smoothstep(1.1, 1.42, p.y);
+  float lapel = front * step(1.1, p.y) * (1.0 - inV)
+    * (1.0 - smoothstep(vHalf + lapW - aa, vHalf + lapW + aa, ax));
   vec3 cloth = diffuseColor.rgb;
-  // Ouverture du col : un petit V où l'on voit le col roulé.
-  float vHalf = 0.03 * clamp((p.y - 1.47) / 0.07, 0.0, 1.0);
-  float inV = front * step(1.47, p.y) * (1.0 - smoothstep(vHalf - aa, vHalf + aa, ax));
-  diffuseColor.rgb = mix(cloth, uInner, inV);
-  echoMatte = inV;
-  // Pan croisé : son bord descend en biais du col (côté droit d'Écho, x < 0)
-  // vers sa hanche gauche, puis tout droit jusqu'à l'ourlet. Il fait une
-  // couture et une ombre sur le pan de dessous.
-  float edgeX = mix(0.1, -0.02, clamp((p.y - 1.22) / 0.27, 0.0, 1.0));
-  float dEdge = p.x - edgeX;
-  float panel = front * step(p.y, 1.49) * (1.0 - inV);
-  float seam = echoLine(dEdge, 0.0012) * panel;
-  float shadow = panel * smoothstep(0.0, 0.004, dEdge) * (1.0 - smoothstep(0.004, 0.035, dEdge));
-  diffuseColor.rgb *= 1.0 - 0.4 * shadow - 0.55 * seam;
-  // Insigne rond en laiton sur la poitrine gauche, au pictogramme du musée :
-  // fronton, trois colonnes, socle.
-  vec2 b = vec2(p.x - 0.112, p.y - 1.345);
-  float rb = length(b);
-  float disc = (1.0 - smoothstep(0.019 - aa, 0.019 + aa, rb)) * front;
-  float rim = echoLine(rb - 0.0163, 0.0009);
-  float roof = step(0.003, b.y) * step(b.y, 0.0105) * step(abs(b.x), 0.0105 - (b.y - 0.003) * 1.3);
-  float columns = step(-0.0075, b.y) * step(b.y, 0.0025)
-    * max(step(abs(abs(b.x) - 0.0058), 0.0012), step(abs(b.x), 0.0012));
-  float base = step(-0.0105, b.y) * step(b.y, -0.0075) * step(abs(b.x), 0.0105);
-  float icon = clamp(roof + columns + base, 0.0, 1.0);
-  diffuseColor.rgb = mix(diffuseColor.rgb, uAccent * 0.85, disc);
-  diffuseColor.rgb = mix(diffuseColor.rgb, uAccent * 0.4, max(rim, icon) * disc);
-  echoSmooth = disc;
-  echoMetal = disc;
-  echoGlow = 0.12 * disc;
-} else if (echoIs(5.0)) {
-  // Col montant : liseré d'or le long du bord du haut et des deux bords de
-  // l'ouverture, devant (le cylindre du col commence à l'avant, +z).
-  vec3 p = vRest;
-  float radius = length(p.xz);
-  float sideDist = (abs(atan(p.x, p.z)) - COLLAR_GAP) * radius;
-  float topDist = COLLAR_HALF - p.y;
-  float piping = max(echoLine(sideDist - 0.0024, 0.0022), echoLine(topDist - 0.0024, 0.0022));
-  diffuseColor.rgb = mix(diffuseColor.rgb, uAccent * 0.9, piping);
-  echoSmooth = piping;
-  echoGlow = 0.45 * piping;
+  diffuseColor.rgb = mix(cloth, cloth * 0.6, lapel);
+  diffuseColor.rgb = mix(diffuseColor.rgb, cloth * 0.9, trousers);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uShirt, shirt);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uTie, tie);
+  // Le nœud de cravate est un peu plus sombre en bas (il fait un pli).
+  diffuseColor.rgb *= 1.0 - 0.3 * tie * smoothstep(1.47, 1.44, p.y) * step(1.43, p.y);
+  // Bouton.
+  float button = (1.0 - smoothstep(0.0065, 0.0065 + aa, length(vec2(p.x, p.y - 1.1)))) * front;
+  diffuseColor.rgb = mix(diffuseColor.rgb, cloth * 0.25, button);
+  echoMatte = shirt * (1.0 - tie);
+  echoSmooth = max(lapel, tie);
+  // Pochette blanche, pliée en deux pointes, au-dessus de la poche de poitrine.
+  float peak = 1.3 + 0.016 - 0.6 * abs(abs(p.x - 0.115) - 0.01);
+  float square = front * step(0.095, p.x) * step(p.x, 0.135)
+    * step(1.3, p.y) * (1.0 - smoothstep(peak - aa, peak + aa, p.y));
+  diffuseColor.rgb = mix(diffuseColor.rgb, uShirt, square);
+  echoMatte = max(echoMatte, square);
+  // Liserés, discrets : bord des revers (le plus visible), puis des pans,
+  // ourlet, poches.
+  float edgeX = p.y >= 1.12 ? vHalf + lapW : cut;
+  float edge = echoLine(ax - edgeX, 0.0013) * front * step(p.y, 1.47);
+  float lapelEdge = edge * step(1.12, p.y);
+  float lowerEdge = edge * step(p.y, 1.12);
+  float hem = echoLine(p.y - 0.848, 0.0013);
+  float pocket = echoLine(p.y - 0.95, 0.001) * step(0.065, ax) * step(ax, 0.15) * front;
+  float breast = echoLine(p.y - 1.3, 0.001) * step(0.085, p.x) * step(p.x, 0.145) * front;
+  echoGlow = max(max(lapelEdge, 0.55 * max(lowerEdge, hem)), 0.3 * max(pocket, breast));
+  // Insigne lumineux sur le revers gauche : le signe d'Écho.
+  float pin = length(vec2(p.x - 0.074, p.y - 1.37));
+  echoGlow = max(echoGlow, 2.0 * (1.0 - smoothstep(0.0045, 0.0045 + aa, pin)) * front);
 } else if (echoIs(2.0)) {
-  // Couture discrète sur le côté extérieur des manches et du pantalon.
-  echoGlow = 0.12 * echoLine(vRest.z, 0.0012) * step(0.0, vRest.x);
+  // Couture lumineuse sur le côté extérieur des manches et du pantalon.
+  echoGlow = 0.35 * echoLine(vRest.z, 0.0012) * step(0.0, vRest.x);
 } else if (echoIs(3.0)) {
-  // Mèches ramenées vers le chignon : des lignes qui partent de la limite
-  // des cheveux et convergent vers lui. Elles s'effacent quand elles
-  // deviennent trop fines pour l'écran.
-  vec3 axis = normalize(vec3(0.0, 0.8, -0.6));
-  vec3 q = vRest - axis * dot(vRest, axis);
-  float a = atan(q.x, dot(q, vec3(0.0, -0.6, -0.8)));
-  float f = a * 45.0 + 3.0 * sin(vRest.y * 4.0 + a * 5.0);
+  // Mèches coiffées en arrière : des lignes qui partent du front vers la
+  // nuque. Elles s'effacent quand elles deviennent trop fines pour l'écran.
+  float a = atan(vRest.x, vRest.y + 0.4);
+  float f = a * 70.0;
   float fine = 1.0 - smoothstep(0.5, 1.4, fwidth(f));
-  float strands = 0.5 + 0.5 * sin(f + 2.0 * sin(a * 9.0 + vRest.y * 3.0));
-  float clumps = 0.5 + 0.5 * sin(a * 7.0 + vRest.y * 4.0 + 1.7);
-  diffuseColor.rgb *= 0.6 + 0.2 * fine * strands + 0.28 * clumps;
+  float strands = 0.5 + 0.5 * sin(f + 2.0 * sin(a * 11.0));
+  float clumps = 0.5 + 0.5 * sin(a * 16.0 + 1.7);
+  diffuseColor.rgb *= 0.8 + 0.16 * fine * strands + 0.1 * clumps;
 }
 #ifdef ECHO_HEAD
 // L'intérieur de la bouche, visible seulement bouche ouverte.
@@ -256,21 +255,16 @@ float echoInside = smoothstep(0.02, 0.25, uMouth) * smoothstep(0.1, 0.55, vMouth
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.01, 0.012, 0.02), echoInside);
 // Ligne des cils au bord de la paupière du haut, plus légère en bas.
 float echoLash = echoLid.x > -0.02
-  ? max(1.0 - smoothstep(0.0, 0.016, echoLid.y), 0.55 * (1.0 - smoothstep(0.0, 0.006, -echoLid.x)))
+  ? max(1.0 - smoothstep(0.0, 0.008, echoLid.y), 0.5 * (1.0 - smoothstep(0.0, 0.005, -echoLid.x)))
   : 0.0;
-diffuseColor.rgb *= 1.0 - 0.85 * echoLash;
+diffuseColor.rgb *= 1.0 - 0.8 * echoLash;
 #endif
 `;
 
 const fragmentRoughness = /* glsl */ `
 #include <roughnessmap_fragment>
-roughnessFactor = mix(roughnessFactor, 0.85, echoMatte);
-roughnessFactor *= 1.0 - 0.55 * echoSmooth;
-`;
-
-const fragmentMetalness = /* glsl */ `
-#include <metalnessmap_fragment>
-metalnessFactor = mix(metalnessFactor, 0.85, echoMetal);
+roughnessFactor = mix(roughnessFactor, 0.65, echoMatte);
+roughnessFactor *= 1.0 - 0.45 * echoSmooth;
 `;
 
 const fragmentClearcoat = /* glsl */ `
@@ -282,7 +276,11 @@ material.clearcoat *= 1.0 - echoMatte;
 
 const fragmentEmissive = /* glsl */ `
 #include <emissivemap_fragment>
-// Le liseré d'or s'allume quand elle parle ; une onde lente le parcourt vers
+#ifdef ECHO_HEAD
+// Une lueur à peine visible au fond de la bouche quand il parle.
+totalEmissiveRadiance += uAccent * 0.05 * uEnergy * echoInside;
+#endif
+// Les liserés s'allument quand il parle ; une onde lente les parcourt vers
 // le haut (moins d'une fois par seconde).
 float echoPulse = 0.75 + 0.25 * sin(vWorld.y * 14.0 - uTime * 3.0);
 totalEmissiveRadiance += uAccent * echoGlow * (0.55 + 1.0 * uEnergy * echoPulse);
@@ -301,11 +299,6 @@ function patch(
   part: number,
   head = false,
 ): MeshPhysicalMaterial {
-  material.defines = {
-    ...material.defines,
-    COLLAR_GAP: COLLAR.gap.toFixed(4),
-    COLLAR_HALF: (COLLAR.height / 2).toFixed(4),
-  };
   if (head) {
     material.defines = {
       ...material.defines,
@@ -326,7 +319,6 @@ function patch(
     fragment = inject(fragment, "#include <clipping_planes_fragment>", fragmentCut);
     fragment = inject(fragment, "#include <color_fragment>", fragmentColor);
     fragment = inject(fragment, "#include <roughnessmap_fragment>", fragmentRoughness);
-    fragment = inject(fragment, "#include <metalnessmap_fragment>", fragmentMetalness);
     fragment = inject(fragment, "#include <lights_physical_fragment>", fragmentClearcoat);
     fragment = inject(fragment, "#include <emissivemap_fragment>", fragmentEmissive);
     shader.vertexShader = vertex;
@@ -338,8 +330,8 @@ function patch(
 
 /**
  * Textures de l'œil, enroulées sur le globe (le haut de l'image est l'avant
- * de l'œil) : blanc de l'œil, iris bleu clair cerclé de lavis, avec des
- * fibres, pupille, et une légère lueur de l'iris.
+ * de l'œil) : blanc de l'œil, iris du violet au cyan avec des fibres, pupille,
+ * et une légère lueur de l'iris.
  */
 function eyeTextures(palette: Palette) {
   const width = 256;
@@ -355,9 +347,9 @@ function eyeTextures(palette: Palette) {
   const glow = make();
 
   // Blanc de l'œil un peu voilé : de loin, des yeux trop blancs font androïde.
-  const sclera = new Color(palette.muted).lerp(new Color(palette.surface), 0.55);
-  const inner = new Color(palette.muted);
-  const outer = new Color(palette.accent2);
+  const sclera = new Color(palette.muted).lerp(new Color(palette.surface), 0.25);
+  const inner = new Color(palette.accent2);
+  const outer = new Color(palette.accent);
   const pupil = new Color(palette.bg).multiplyScalar(0.4);
   const pixel = new Color();
   // Couleurs calculées en linéaire, écrites en sRGB (l'espace de la texture).
@@ -369,23 +361,23 @@ function eyeTextures(palette: Palette) {
     for (let x = 0; x < width; x++) {
       const u = x / width;
       let lit = 0;
-      if (a < 0.07) {
+      if (a < 0.06) {
         pixel.copy(pupil);
-      } else if (a < 0.24) {
-        const k = (a - 0.07) / (0.24 - 0.07);
+      } else if (a < 0.2) {
+        const k = (a - 0.06) / (0.2 - 0.06);
         const fibers =
           0.7 + 0.3 * (0.5 + 0.5 * Math.sin(u * Math.PI * 96 + 2 * Math.sin(u * Math.PI * 14)));
-        const limbus = 1 - 0.8 * smoothRange(0.18, 0.24, a);
+        const limbus = 1 - 0.75 * smoothRange(0.15, 0.2, a);
         pixel.copy(inner).lerp(outer, k).multiplyScalar(fibers * limbus);
         lit = fibers * limbus;
       } else {
         // Blanc de l'œil, un peu ombré près de l'iris.
-        pixel.copy(sclera).multiplyScalar(0.8 + 0.2 * smoothRange(0.24, 0.36, a));
+        pixel.copy(sclera).multiplyScalar(0.82 + 0.18 * smoothRange(0.2, 0.32, a));
       }
       const i = (y * width + x) * 4;
       pixel.getRGB(rgb, SRGBColorSpace);
       color.image.data.set([rgb.r * 255, rgb.g * 255, rgb.b * 255, 255], i);
-      const g = a >= 0.07 && a < 0.24 ? lit : 0;
+      const g = a >= 0.06 && a < 0.2 ? lit : 0;
       glow.image.data.set([glowRgb.r * 255 * g, glowRgb.g * 255 * g, glowRgb.b * 255 * g, 255], i);
     }
   }
@@ -429,7 +421,8 @@ export function createMaterials(palette: Palette, environment: Texture) {
     uNoiseScale: { value: 1.8 },
     uAccent: { value: accent.clone() },
     uAccent2: { value: accent2.clone() },
-    uInner: { value: bg.clone().lerp(surface, 0.2).multiplyScalar(0.7) },
+    uShirt: { value: text.clone().lerp(muted, 0.12) },
+    uTie: { value: bg.clone().lerp(accent2, 0.16) },
   };
 
   // Tous les matériaux du corps ont les mêmes options (vernis, reflet
@@ -444,7 +437,7 @@ export function createMaterials(palette: Palette, environment: Texture) {
         clearcoatRoughness: 0.4,
         sheen: 0.05,
         sheenRoughness: 0.5,
-        sheenColor: accent2.clone(),
+        sheenColor: accent.clone(),
         envMap: environment,
         envMapIntensity: 0.35,
         ...settings,
@@ -453,21 +446,21 @@ export function createMaterials(palette: Palette, environment: Texture) {
       part,
     );
 
-  // Peau couleur papier d'archive, comme le portrait au cyanotype, un peu
-  // plus sombre que les cheveux.
+  // Peau froide (une IA, un peu hologramme), nacrée de cyan au bord, plus
+  // sombre que les cheveux argentés.
   const skinSettings = {
-    color: muted.clone().lerp(surface, 0.12),
+    color: muted.clone().lerp(text, 0.2),
     roughness: 0.55,
-    clearcoat: 0.12,
+    clearcoat: 0.15,
     clearcoatRoughness: 0.35,
-    sheen: 0.15,
+    sheen: 0.12,
     envMapIntensity: 0.25,
   };
   const head = patch(
     new MeshPhysicalMaterial({
       ...skinSettings,
       sheenRoughness: 0.5,
-      sheenColor: text.clone(),
+      sheenColor: accent.clone(),
       envMap: environment,
       vertexColors: true,
     }),
@@ -475,46 +468,37 @@ export function createMaterials(palette: Palette, environment: Texture) {
     PART.plain,
     true,
   );
-  const skin = physical(PART.plain, { ...skinSettings, sheenColor: text.clone() });
+  const skin = physical(PART.plain, skinSettings);
 
-  // Manteau d'archiviste : un drap épais, mat, à peine velouté.
-  const coatSettings = {
-    color: bg.clone().lerp(surface, 0.5),
-    roughness: 0.78,
-    clearcoat: 0.08,
-    clearcoatRoughness: 0.5,
-    sheen: 0.4,
-    sheenRoughness: 0.45,
+  // Costume sombre et brillant : un tissu vernis qui reflète la pièce.
+  const suitSettings = {
+    color: bg.clone().lerp(surface, 0.45),
+    roughness: 0.5,
+    metalness: 0.1,
+    clearcoat: 0.45,
+    clearcoatRoughness: 0.3,
+    sheen: 0.25,
+    sheenRoughness: 0.4,
     sheenColor: accent2.clone(),
-    envMapIntensity: 0.4,
+    envMapIntensity: 0.55,
   };
-  const coat = physical(PART.coat, coatSettings);
-  const suit = physical(PART.seam, coatSettings);
-  const collar = physical(PART.collar, { ...coatSettings, side: DoubleSide });
-  const inner = physical(PART.plain, {
-    color: uniforms.uInner.value.clone(),
-    roughness: 0.85,
-    envMapIntensity: 0.15,
+  const jacket = physical(PART.jacket, suitSettings);
+  const suit = physical(PART.seam, suitSettings);
+  const shirt = physical(PART.plain, {
+    color: uniforms.uShirt.value.clone(),
+    roughness: 0.65,
+    envMapIntensity: 0.2,
   });
-  // Cheveux blonds, couleur papier comme dans le portrait, un rien dorés.
+  // Cheveux argentés, brillants.
   const hair = physical(PART.hair, {
-    color: text.clone().lerp(accent, 0.08),
-    roughness: 0.45,
-    clearcoat: 0.3,
-    clearcoatRoughness: 0.35,
+    color: text.clone(),
+    roughness: 0.38,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.3,
     sheen: 0.6,
     sheenRoughness: 0.3,
     sheenColor: text.clone(),
-    envMapIntensity: 0.45,
-  });
-  // Bandeau de données : métal clair et poli.
-  const band = physical(PART.plain, {
-    color: muted.clone(),
-    roughness: 0.25,
-    metalness: 0.8,
-    clearcoat: 0.6,
-    clearcoatRoughness: 0.15,
-    envMapIntensity: 0.9,
+    envMapIntensity: 0.5,
   });
   const shoes = physical(PART.plain, {
     color: bg.clone().multiplyScalar(0.6),
@@ -539,7 +523,7 @@ export function createMaterials(palette: Palette, environment: Texture) {
       map: textures.map,
       emissiveMap: textures.emissiveMap,
       emissive: new Color(1, 1, 1),
-      emissiveIntensity: 0.15,
+      emissiveIntensity: 0.25,
       roughness: 0.3,
       clearcoat: 1,
       clearcoatRoughness: 0.04,
@@ -550,7 +534,7 @@ export function createMaterials(palette: Palette, environment: Texture) {
     PART.plain,
   );
 
-  // Liserés de la plateforme, et l'étincelle dorée du bandeau.
+  // Liserés de la plateforme.
   const glow = new MeshBasicMaterial({ color: accent.clone(), toneMapped: false });
   const glow2 = new MeshBasicMaterial({ color: accent2.clone(), toneMapped: false });
   // Fond d'orbite : ombre autour du globe.
@@ -561,12 +545,10 @@ export function createMaterials(palette: Palette, environment: Texture) {
     head,
     skin,
     eye,
-    coat,
+    jacket,
     suit,
-    collar,
-    inner,
+    shirt,
     hair,
-    band,
     shoes,
     platform,
     glow,

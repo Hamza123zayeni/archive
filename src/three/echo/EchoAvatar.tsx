@@ -2,23 +2,21 @@
 
 // Écho à l'écran (F23 du cahier des charges).
 //
-// La version 2D (`fallback`, le portrait illustré d'Écho) s'affiche tout de
-// suite. Le personnage 3D est chargé ensuite, quand le navigateur est libre
-// (requestIdleCallback), seulement si l'appareil s'y prête (mêmes règles que
-// F15). Les deux se fondent l'un dans l'autre. Si la 3D échoue, la 2D reste,
-// sans message qui bloque la page.
+// La version 2D s'affiche tout de suite. Le personnage 3D est chargé ensuite,
+// quand le navigateur est libre (requestIdleCallback), seulement si l'appareil
+// s'y prête (mêmes règles que F15). Les deux se fondent l'un dans l'autre. Si
+// la 3D échoue, la 2D reste, sans message qui bloque la page.
 //
-// Décoratif (aria-hidden) : tout ce qu'Écho dit doit être dans le texte de la
-// page (dialogue, sous-titres).
+// Décoratif (aria-hidden) : tout ce qu'Écho dit doit être dans les
+// sous-titres ou l'historique du dialogue.
 //
 // Usage, sans rien importer de three.js :
-//   <EchoAvatar speaking={…} wordTick={…} glitch={…} framing="bust"
-//     fallback={<Image … />} className="h-20 w-16" />
+//   <EchoAvatar speaking={…} wordTick={…} glitch={…} className="aspect-square" />
 
 import dynamic from "next/dynamic";
 import { Component, useEffect, useState, type ReactNode } from "react";
 import { useThreeSupport } from "../support";
-import type { EchoFraming } from "./EchoScene";
+import EchoPortrait from "./EchoPortrait";
 
 const EchoScene = dynamic(() => import("./EchoScene"), {
   ssr: false,
@@ -32,10 +30,6 @@ type Props = {
   wordTick: number;
   /** Grésillement, de 0 à 1 (souvenir peu lisible). */
   glitch: number;
-  /** "bust" : la tête et les épaules, sans décor. "full" : en pied, sur sa plateforme. */
-  framing?: EchoFraming;
-  /** La version 2D, affichée pendant le chargement et quand la 3D n'est pas possible. */
-  fallback: ReactNode;
   /** Afficher la 2D même si la 3D est possible (choix du visiteur). */
   force2D?: boolean;
   /** Appelé si la 3D n'a pas pu s'afficher. */
@@ -85,8 +79,6 @@ export default function EchoAvatar({
   speaking,
   wordTick,
   glitch,
-  framing = "full",
-  fallback,
   force2D = false,
   onFallback,
   className = "",
@@ -104,7 +96,7 @@ export default function EchoAvatar({
           show3D && ready ? "opacity-0" : "opacity-100"
         }`}
       >
-        {fallback}
+        <EchoPortrait speaking={speaking} />
       </div>
       {show3D && (
         <div className="absolute inset-0">
@@ -118,7 +110,6 @@ export default function EchoAvatar({
               speaking={speaking}
               wordTick={wordTick}
               glitch={glitch}
-              framing={framing}
               onReady={setReady}
             />
           </SceneBoundary>

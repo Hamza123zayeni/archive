@@ -1,11 +1,8 @@
 "use client";
 
-// Personnage 3D d'Écho (F23 du cahier des charges), d'après son portrait
-// illustré : la gardienne de la mémoire humaine, cheveux blonds relevés,
-// manteau d'archiviste à col montant liseré d'or, insigne en laiton, bandeau
-// de données au-dessus de l'oreille. En pied, elle se tient sur une
-// plateforme holographique entourée d'écrans flottants ; en buste, on ne voit
-// que sa tête et ses épaules, sans décor. Tout est construit en code
+// Personnage 3D d'Écho (F23 du cahier des charges) : un homme en costume
+// sombre, cheveux argentés coiffés en arrière, debout sur une plateforme
+// holographique, entouré d'écrans flottants. Tout est construit en code
 // (./head.ts, ./body.ts, ./stage.ts) et éclairé comme un objet réel
 // (./materials.ts). Chargé par EchoAvatar avec next/dynamic et
 // { ssr: false }, quand le navigateur est libre.
@@ -19,20 +16,19 @@
 // Il n'appelle ni l'IA, ni la voix.
 //
 // Vie : respiration, appui qui change doucement, tête et regard qui suivent
-// le pointeur de loin, saccades des yeux, clignements. Quand elle parle :
-// elle lève la main droite, paume ouverte, hoche la tête sur les mots ; les
-// anneaux de la plateforme, le liseré d'or et l'étincelle du bandeau
-// s'avivent.
+// le pointeur de loin, saccades des yeux, clignements. Quand il parle : il
+// lève la main droite, paume ouverte, hoche la tête sur les mots ; les
+// anneaux de la plateforme et les liserés du costume s'avivent.
 //
 // Sobriété : `frameloop="demand"`. Au repos, 15 images par seconde au plus ;
-// à pleine vitesse seulement quand elle parle, apparaît, cligne, grésille ou
+// à pleine vitesse seulement quand il parle, apparaît, cligne, grésille ou
 // suit le pointeur. Rien n'est dessiné quand l'onglet est masqué.
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { PMREMGenerator, type Group, type Mesh, type PointLight, type Vector3 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { BODY, buildBody, COLLAR, disposeBody, type BodyGeometry } from "./body";
+import { BODY, buildBody, disposeBody, type BodyGeometry } from "./body";
 import { buildHeadParts, disposeHead, LIDS, type HeadGeometry } from "./head";
 import {
   createMaterials,
@@ -42,49 +38,16 @@ import {
 } from "./materials";
 import { BEAM, createStage, disposeStage, PANEL_LAYOUT, PLATFORM, type Stage } from "./stage";
 
-/** "full" : en pied, sur sa plateforme. "bust" : la tête et les épaules, sans décor. */
-export type EchoFraming = "full" | "bust";
-
 export type EchoSceneProps = {
   speaking: boolean;
   wordTick: number;
   glitch: number;
-  framing?: EchoFraming;
   /** Appelé avec true quand la 3D est prête, false quand elle disparaît. */
   onReady?: (ready: boolean) => void;
 };
 
 const IDLE_FPS = 15;
 const APPEAR_SECONDS = 2.4;
-
-/**
- * Les deux cadrages : la caméra, ce qu'elle regarde, où commence
- * l'apparition (part de la hauteur de 2 m déjà « là » : en buste, Écho se
- * matérialise à partir de la poitrine, pas des pieds hors du cadre), et le
- * regard au repos (de −1 à 1, comme le pointeur) : en buste, elle regarde la
- * caméra, la tête un peu penchée, comme dans son portrait.
- */
-const FRAMINGS: Record<
-  EchoFraming,
-  {
-    fov: number;
-    position: [number, number, number];
-    target: [number, number, number];
-    appearFrom: number;
-    rest: [number, number];
-    tilt: number;
-  }
-> = {
-  full: { fov: 34, position: [0, 1.45, 4.2], target: [0, 0.73, 0], appearFrom: 0, rest: [0, 0], tilt: 0 },
-  bust: {
-    fov: 22,
-    position: [-0.17, 1.69, 1.15],
-    target: [0.005, 1.65, 0],
-    appearFrom: 0.62,
-    rest: [-0.27, -0.05],
-    tilt: 0.05,
-  },
-};
 
 /** Lit les tokens du thème (app/globals.css). */
 function readPalette(): Palette {
@@ -131,7 +94,7 @@ type Anim = {
   energy: number;
 };
 
-function createAnim([restX, restY]: readonly [number, number]): Anim {
+function createAnim(): Anim {
   return {
     start: 0,
     last: 0,
@@ -149,10 +112,10 @@ function createAnim([restX, restY]: readonly [number, number]): Anim {
     saccadeX: 0,
     saccadeY: 0,
     nextSaccade: 1.5,
-    lookX: restX,
-    lookY: restY,
-    targetX: restX,
-    targetY: restY,
+    lookX: 0,
+    lookY: 0,
+    targetX: 0,
+    targetY: 0,
     pointerAt: -10,
     glitch: 0,
     energy: 0,
@@ -283,7 +246,7 @@ function Arm({
         <mesh geometry={body.upperSleeve} material={kit.suit} />
         <group ref={elbow} position={[0, -BODY.upperArm, 0]}>
           <mesh geometry={body.lowerSleeve} material={kit.suit} />
-          <mesh geometry={body.cuff} material={kit.inner} position={[0, -0.262, 0]} />
+          <mesh geometry={body.cuff} material={kit.shirt} position={[0, -0.262, 0]} />
           <group ref={hand} position={[0, -BODY.forearm, 0]}>
             <mesh geometry={body.hand} material={kit.skin} />
             <mesh
@@ -346,27 +309,14 @@ function Scenery({ stage, kit, anim }: { stage: Stage; kit: EchoMaterials; anim:
   );
 }
 
-/** Oriente la caméra vers le sujet du cadrage. */
-function Aim({ target }: { target: readonly [number, number, number] }) {
-  const camera = useThree((state) => state.camera);
-  const invalidate = useThree((state) => state.invalidate);
-  useEffect(() => {
-    camera.lookAt(target[0], target[1], target[2]);
-    invalidate();
-  }, [camera, target, invalidate]);
-  return null;
-}
-
 function Character({
   speaking,
   wordTick,
   glitch,
-  framing,
   palette,
-}: Omit<EchoSceneProps, "onReady" | "framing"> & { framing: EchoFraming; palette: Palette }) {
+}: Omit<EchoSceneProps, "onReady"> & { palette: Palette }) {
   const invalidate = useThree((state) => state.invalidate);
   const gl = useThree((state) => state.gl);
-  const full = framing === "full";
 
   const head = useMemo(() => buildHeadParts(), []);
   const body = useMemo(() => buildBody(), []);
@@ -380,18 +330,15 @@ function Character({
     return texture;
   }, [gl]);
   const kit = useMemo(() => createMaterials(palette, environment), [palette, environment]);
-  // Le décor n'existe qu'en pied : en buste, il serait hors du cadre.
   const stage = useMemo(
-    () => (full ? createStage(palette, kit.uniforms, gl.getPixelRatio()) : null),
-    [full, palette, kit, gl],
+    () => createStage(palette, kit.uniforms, gl.getPixelRatio()),
+    [palette, kit, gl],
   );
 
   useEffect(() => () => disposeHead(head), [head]);
   useEffect(() => () => disposeBody(body), [body]);
   useEffect(() => () => disposeMaterials(kit), [kit]);
-  useEffect(() => () => {
-    if (stage) disposeStage(stage);
-  }, [stage]);
+  useEffect(() => () => disposeStage(stage), [stage]);
   useEffect(() => () => environment.dispose(), [environment]);
 
   // Les uniforms et couleurs changent à chaque image : on les modifie via une
@@ -404,10 +351,8 @@ function Character({
   const spine = useRef<Group>(null);
   const torso = useRef<Mesh>(null);
   const neck = useRef<Group>(null);
-  const spark = useRef<Mesh>(null);
   const light = useRef<PointLight>(null);
-  const anim = useRef<Anim>(createAnim(FRAMINGS[framing].rest));
-  const tilt = FRAMINGS[framing].tilt;
+  const anim = useRef<Anim>(createAnim());
   const target = useRef({ speaking, glitch });
 
   useEffect(() => {
@@ -481,8 +426,7 @@ function Character({
 
     // Apparition : la plateforme s'allume, puis Écho se matérialise.
     a.appear = Math.min(1, a.appear + dt / APPEAR_SECONDS);
-    const from = FRAMINGS[framing].appearFrom;
-    const appear = from + (1 - from) * (1 - Math.pow(1 - a.appear, 3));
+    const appear = 1 - Math.pow(1 - a.appear, 3);
 
     // Mâchoire.
     let mouth = 0;
@@ -541,11 +485,9 @@ function Character({
       neck.current.rotation.y = a.lookX * 0.35 + 0.04 * Math.sin(time * 0.37);
       neck.current.rotation.x =
         -a.lookY * 0.15 + 0.02 * Math.sin(time * 0.29) + 0.05 * a.mouth;
-      neck.current.rotation.z = tilt + 0.02 * Math.sin(time * 0.23);
+      neck.current.rotation.z = 0.02 * Math.sin(time * 0.23);
     }
-    // L'étincelle du bandeau grossit un peu quand elle parle.
-    if (spark.current) spark.current.scale.setScalar(1 + 0.5 * a.energy + 0.4 * a.voice);
-    // Respiration et appui qui change doucement ; elle se penche un peu en parlant.
+    // Respiration et appui qui change doucement ; il se penche un peu en parlant.
     const breath = Math.sin(time * 1.4);
     const g = smooth(a.gesture);
     if (spine.current) {
@@ -576,12 +518,12 @@ function Character({
 
   return (
     <>
-      {/* Ciel et sol, lumière principale, débouchage, contre-jours papier et lavis. */}
-      <hemisphereLight args={[palette.muted, palette.bg, 0.35]} />
-      <directionalLight position={[-3, 3, 2.2]} intensity={2.6} color={palette.text} />
-      <directionalLight position={[2.5, 2, 3]} intensity={0.35} color={palette.muted} />
-      <directionalLight position={[2.5, 3, -3]} intensity={1.8} color={palette.text} />
-      <directionalLight position={[-2.5, 2, -3]} intensity={1.8} color={palette.accent2} />
+      {/* Ciel et sol, lumière principale, débouchage, contre-jours cyan et violet. */}
+      <hemisphereLight args={[palette.muted, palette.bg, 0.5]} />
+      <directionalLight position={[-2.5, 4, 3.5]} intensity={2.2} color={palette.text} />
+      <directionalLight position={[2.5, 2, 3]} intensity={0.45} color={palette.muted} />
+      <directionalLight position={[2.5, 3, -3]} intensity={2.4} color={palette.accent} />
+      <directionalLight position={[-2.5, 2, -3]} intensity={1.4} color={palette.accent2} />
       <pointLight
         ref={light}
         position={[0, 0.25, 0.45]}
@@ -591,7 +533,7 @@ function Character({
         decay={2}
       />
 
-      {stage && <Scenery stage={stage} kit={kit} anim={anim} />}
+      <Scenery stage={stage} kit={kit} anim={anim} />
 
       {/* Jambes et bassin. */}
       <mesh geometry={body.pelvis} material={kit.suit} />
@@ -605,17 +547,19 @@ function Character({
       {/* Le haut du corps pivote à la taille. */}
       <group ref={spine} position={[0, BODY.waist, 0]}>
         <group position={[0, -BODY.waist, 0]}>
-          <mesh ref={torso} geometry={body.torso} material={kit.coat} />
-          <mesh geometry={body.turtleneck} material={kit.inner} position={[0, 1.555, -0.018]} />
-          <mesh geometry={body.collar} material={kit.collar} position={[0, COLLAR.y, -0.016]} />
-          <mesh geometry={body.neck} material={kit.skin} position={[0, 1.585, -0.02]} />
+          <mesh ref={torso} geometry={body.torso} material={kit.jacket} />
+          <mesh
+            geometry={body.collar}
+            material={kit.shirt}
+            position={[0, 1.552, -0.016]}
+            rotation-x={0.2}
+          />
+          <mesh geometry={body.neck} material={kit.skin} position={[0, 1.57, -0.02]} />
 
           <group ref={neck} position={BODY.neck}>
             <group position={BODY.headOffset} scale={BODY.headScale}>
               <mesh geometry={head.head} material={kit.head} />
               <mesh geometry={head.hair} material={kit.hair} />
-              <mesh geometry={head.band} material={kit.band} />
-              <mesh ref={spark} geometry={head.spark} material={kit.glow} position={head.bandTip} />
               <Eye center={eyeLeft} head={head} kit={kit} anim={anim} />
               <Eye center={eyeRight} head={head} kit={kit} anim={anim} />
               {head.ears.map((ear, i) => (
@@ -635,23 +579,21 @@ function Character({
   );
 }
 
-export default function EchoScene({ onReady, framing = "full", ...props }: EchoSceneProps) {
+export default function EchoScene({ onReady, ...props }: EchoSceneProps) {
   const palette = useMemo(() => readPalette(), []);
-  const view = FRAMINGS[framing];
 
   useEffect(() => () => onReady?.(false), [onReady]);
 
   return (
     <Canvas
       frameloop="demand"
-      // En buste, le cadre est petit : une définition plus fine garde les traits nets.
-      dpr={framing === "bust" ? [2, 3] : [1, 2]}
+      dpr={[1, 2]}
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
-      camera={{ fov: view.fov, near: 0.1, far: 30, position: view.position }}
+      // En pied : la plateforme entière, le personnage, les écrans de chaque côté.
+      camera={{ fov: 34, near: 0.1, far: 30, position: [0, 1.45, 4.2], rotation: [-0.17, 0, 0] }}
       onCreated={() => onReady?.(true)}
     >
-      <Aim target={view.target} />
-      <Character {...props} framing={framing} palette={palette} />
+      <Character {...props} palette={palette} />
     </Canvas>
   );
 }
