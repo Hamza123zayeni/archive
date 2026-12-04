@@ -2,8 +2,26 @@
 
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
-import { Vector3, type Group, type Mesh, type Object3D } from "three";
-import { BODY, createGuideKit, disposeGuideKit, HEAD_CENTER, solveArm } from "./guideFigure";
+import { Vector3, type Group, type Mesh, type MeshBasicMaterial, type Object3D } from "three";
+import {
+  BODY,
+  createGuideKit,
+  disposeGuideKit,
+  EYE,
+  HEAD_CENTER,
+  IRIS_DEPTH,
+  PUPIL_DEPTH,
+  solveArm,
+} from "./guideFigure";
+import {
+  ANKLE_HEIGHT,
+  createFoot,
+  footAt,
+  hipHeight,
+  soleClearance,
+  solveLeg,
+  stanceReach,
+} from "./guideGait";
 import { HALL_BOUNDS } from "./hallLayout";
 
 export type VisitorPose = {
@@ -59,7 +77,13 @@ type Props = {
   onLeave?: () => void;
 };
 
-const WALK_SPEED = 4.6;
+/** Allure du guide (m/s) : le pas posé d'un homme âgé qui fait visiter. */
+const WALK_SPEED = 1.35;
+/** Au clavier, le visiteur presse le pas (m/s). */
+const BRISK_SPEED = 1.9;
+/** Longueur d'un pas à l'allure du guide (m) ; plus long quand il presse le pas. */
+const STEP_LENGTH = 0.62;
+const MAX_STEP = 0.76;
 const TURN_SPEED = 8.5;
 /** Pause minimale à chaque étape de la visite automatique (secondes). */
 const STOP_PAUSE = 2.4;
@@ -74,12 +98,22 @@ const THINK_TURN = 0.55;
  * devant l'axe du cou. Elle tourne avec la tête.
  */
 const CHIN_HAND = [-0.012, 0.535, 0.112] as const;
+/** Paupières (rotation autour de l'axe x de l'œil) : haut ouvert, haut fermé, bas. */
+const LID_OPEN = -0.31;
+const LID_CLOSED = 0.92;
+const LOWER_LID = 0.41;
 
 /** -1 : côté x < 0 (main droite du guide) ; +1 : côté x > 0. */
 const SIDES = [-1, 1] as const;
 
 function mix(a: number, b: number, t: number): number {
   return a + (b - a) * t;
+}
+
+/** Transition douce de 0 à 1 (t borné à [0, 1]). */
+function smooth(t: number): number {
+  const c = Math.min(1, Math.max(0, t));
+  return c * c * (3 - 2 * c);
 }
 
 /** Rapproche `value` de `target` sans dépendre de la cadence d'affichage. */
@@ -121,6 +155,9 @@ type Joints = {
   shoulder: [Group, Group];
   elbow: [Group, Group];
   finger: [Mesh, Mesh];
+  eye: [Group, Group];
+  lid: [Mesh, Mesh];
+  footShadow: [Mesh, Mesh];
 };
 
 function collectJoints(root: Object3D): Joints | null {
@@ -138,6 +175,9 @@ function collectJoints(root: Object3D): Joints | null {
     shoulder: pair("shoulder"),
     elbow: pair("elbow"),
     finger: pair("finger"),
+    eye: pair("eye"),
+    lid: pair("lid"),
+    footShadow: pair("footShadow"),
   };
   const all = Object.values(joints).flat();
   return all.every(Boolean) ? (joints as unknown as Joints) : null;
@@ -154,12 +194,17 @@ const pointPole = new Vector3();
 const thinkAt = new Vector3();
 const thinkPole = new Vector3();
 const rightElbow = new Vector3();
+const lookAt = new Vector3();
+const feet = [createFoot(), createFoot()];
 
 /**
  * Le guide de la visite, un historien en costume, qui marche dans le hall :
  * - Z/Q/S/D, W/A/S/D ou flèches du clavier
  * - clic sur le sol (targetRef) ou visite automatique (autoTour)
- * - marche articulée (hanches, genoux, chevilles, bras qui balancent).
+ * - marche articulée au pas d'un homme âgé : talon, pied à plat, pointe ;
+ *   le pied d'appui reste posé au sol, une ombre douce le relie au sol.
+ * Ses yeux regardent le visiteur (ou le chemin), font de petites saccades
+ * et clignent.
  *
  * Arrivé à une étape commentée, il fait face à l'œuvre, tourne la tête vers
  * la caméra, la désigne du bras, parle (la bouche suit la voix) et attend la
@@ -205,6 +250,15 @@ export default function VisitorAvatar({
   const camSideRef = useRef(1);
   const sideBlendRef = useRef(1);
   const headYawRef = useRef(0);
+  // Démarche : vitesse et longueur de pas du moment.
+  const speedRef = useRef(0);
+  const strideRef = useRef(STEP_LENGTH);
+  // Yeux : direction du regard, saccades, clignements, coups d'œil vers l'œuvre.
+  const eyeYawRef = useRef(0);
+  const eyePitchRef = useRef(0);
+  const saccadeRef = useRef({ wait: 0, yaw: 0, pitch: 0 });
+  const blinkRef = useRef({ wait: 1.5, t: -1 });
+  const glanceRef = useRef({ wait: 2.5, t: -1 });
 
   useEffect(() => {
     const down = (event: KeyboardEvent) => {
@@ -248,6 +302,8 @@ export default function VisitorAvatar({
     const signal = guide;
     let moveX = 0;
     let moveZ = 0;
+    /** Distance qui reste jusqu'à la destination : il ralentit en arrivant. */
+    let remaining = Infinity;
 
     // Arrivée : garde l'orientation vers l'œuvre et prévient le guide.
     const arrive = (walkTarget: WalkTarget, via: "tour" | "target") => {
@@ -280,6 +336,7 @@ export default function VisitorAvatar({
       if (dist > 0.22) {
         moveX = dx / dist;
         moveZ = dz / dist;
+        remaining = dist;
       } else {
         targetRef.current = null;
         arrive(walkTarget, "target");
@@ -296,6 +353,7 @@ export default function VisitorAvatar({
         if (dist > 0.35) {
           moveX = dx / dist;
           moveZ = dz / dist;
+          remaining = dist;
         } else {
           autoPauseRef.current = STOP_PAUSE;
           autoIndexRef.current = (autoIndexRef.current + 1) % waypoints.length;
@@ -317,16 +375,25 @@ export default function VisitorAvatar({
         onLeave?.();
       }
 
-      const step = WALK_SPEED * delta;
-      const [nx, nz] = clampPosition(pose.x + moveX * step, pose.z + moveZ * step);
+      // Allure : il accélère au départ, presse le pas au clavier, ralentit en arrivant.
+      const cruise = Math.min(hasManualInput ? BRISK_SPEED : WALK_SPEED, 0.45 + remaining * 1.3);
+      speedRef.current = approach(speedRef.current, cruise, 3, delta);
+      const travel = speedRef.current * delta;
+      const [nx, nz] = clampPosition(pose.x + moveX * travel, pose.z + moveZ * travel);
+      const moved = Math.hypot(nx - pose.x, nz - pose.z);
       pose.x = nx;
       pose.z = nz;
 
       const targetYaw = Math.atan2(moveX, moveZ);
       const diff = normalizeAngle(targetYaw - pose.yaw);
       pose.yaw = normalizeAngle(pose.yaw + diff * Math.min(1, delta * TURN_SPEED));
-      walkCycleRef.current += delta * 8.5;
+
+      // Un demi-cycle par pas : les jambes avancent au rythme du sol, sans glisser.
+      strideRef.current = Math.min(MAX_STEP, STEP_LENGTH * Math.sqrt(speedRef.current / WALK_SPEED));
+      const strideNow = strideRef.current * walkRef.current;
+      if (strideNow > 0.02) walkCycleRef.current += (Math.PI * moved) / strideNow;
     } else {
+      speedRef.current = 0;
       // À l'arrêt : face à l'œuvre ; sans œuvre (accueil), face au public.
       const faceYaw =
         standYawRef.current ?? (signal?.active && !signal.pointing ? cameraYaw : null);
@@ -387,39 +454,123 @@ export default function VisitorAvatar({
         : camSideRef.current * HEAD_TURN;
     headYawRef.current = approach(headYawRef.current, headTarget, 3, delta);
 
-    // ── Jambes : la jambe d'appui reste au sol ──
-    let reach = 0;
+    // ── Jambes : le pied d'appui reste posé au sol (voir guideGait) ──
+    const stride = strideRef.current * walk;
+    for (let i = 0; i < 2; i++) footAt(phase + i * Math.PI, stride, walk, feet[i]);
+    const pelvis = hipHeight(feet, stanceReach(walk));
+    // Le poids passe d'une jambe sur l'autre : le bassin glisse au-dessus du pied d'appui.
+    const sway = -0.018 * walk * Math.sin(phase);
+    joints.hips.position.set(sway, pelvis, 0);
     for (let i = 0; i < 2; i++) {
-      const legPhase = phase + i * Math.PI;
-      const hip = -0.5 * Math.sin(legPhase) * walk;
-      const knee = walk * (0.08 + 0.9 * Math.max(0, Math.cos(legPhase + 0.35)) ** 1.5);
-      joints.hip[i].rotation.x = hip;
+      const foot = feet[i];
+      const drop = pelvis - (ANKLE_HEIGHT + foot.y);
+      const [hip, knee] = solveLeg(foot.z, drop);
+      // La jambe s'incline : le pied reste à sa place quand le bassin se décale.
+      joints.hip[i].rotation.set(hip, 0, -Math.asin(sway / drop));
       joints.knee[i].rotation.x = knee;
-      joints.ankle[i].rotation.x =
-        -(hip + knee) * 0.75 + walk * 0.22 * Math.max(0, -Math.sin(legPhase));
-      reach = Math.max(reach, BODY.thigh * Math.cos(hip) + BODY.shin * Math.cos(hip + knee));
+      joints.ankle[i].rotation.x = -(hip + knee) + foot.pitch;
+
+      // Ombre du pied : nette quand il est posé, elle s'efface quand il se lève.
+      const clearance = soleClearance(foot);
+      const shade = joints.footShadow[i];
+      const roll = foot.pitch;
+      shade.position.set(SIDES[i] * BODY.hipX, 0.005, foot.z + 0.045 + roll * (roll > 0 ? 0.25 : 0.4));
+      const spread = 1 + clearance * 3;
+      shade.scale.set(0.14 * spread, 1, (0.3 - 0.35 * Math.abs(roll)) * spread);
+      (shade.material as MeshBasicMaterial).opacity = 0.6 * (1 - Math.min(1, clearance / 0.08));
     }
-    joints.hips.position.y =
-      BODY.pelvis - (BODY.thigh + BODY.shin - reach) + (1 - walk) * 0.003 * Math.sin(time * 1.5);
-    joints.hips.rotation.y = walk * 0.07 * Math.sin(phase);
-    joints.hips.rotation.z = walk * 0.025 * Math.cos(phase);
-    joints.torso.rotation.y = -walk * 0.11 * Math.sin(phase);
+    // Les épaules tournent à l'inverse des pas, le buste penche sur la jambe d'appui.
+    const pace = walk * Math.min(1.2, strideRef.current / STEP_LENGTH);
+    joints.torso.rotation.y = -0.06 * pace * Math.cos(phase);
+    joints.torso.rotation.z = 0.02 * walk * Math.sin(phase);
     joints.torso.rotation.x = walk * 0.05 + think * 0.035 + talk * 0.015;
     joints.torso.position.y = BODY.waist + (1 - walk) * 0.003 * Math.sin(time * 1.6);
 
     // ── Tête : regarde le public quand il parle ou réfléchit ──
+    // En présentant une œuvre, il y jette un coup d'œil de temps en temps.
+    const glance = glanceRef.current;
+    let glancing = 0;
+    if (talk > 0.5 && point > 0.5 && !reduceMotion) {
+      glance.wait -= delta;
+      if (glance.t < 0 && glance.wait <= 0) {
+        glance.t = 0;
+        glance.wait = 3.5 + Math.random() * 3;
+      }
+    } else {
+      glance.t = -1;
+      glance.wait = 2.5;
+    }
+    if (glance.t >= 0) {
+      glance.t += delta;
+      // 0,35 s pour tourner la tête, un instant sur l'œuvre, 0,35 s pour revenir.
+      glancing = smooth(Math.min(glance.t / 0.35, (1.6 - glance.t) / 0.35));
+      if (glance.t > 1.6) glance.t = -1;
+    }
     const look = Math.max(talk, think);
     const idleYaw = (1 - walk) * Math.sin(time * 0.45) * 0.22;
     const yawLimit = HEAD_TURN - (HEAD_TURN - THINK_TURN) * think * (1 - talk);
-    joints.head.rotation.y = mix(
+    const towardVisitor = mix(
       idleYaw,
       Math.max(-yawLimit, Math.min(yawLimit, headYawRef.current)) +
         wave * 0.07 * Math.sin(time * 0.7),
       look,
     );
+    // L'œuvre est droit devant lui : il lui fait face pendant qu'il parle.
+    joints.head.rotation.y = mix(towardVisitor, 0, glancing);
     joints.head.rotation.x =
-      talk * wave * 0.045 * Math.sin(time * 2.6) + think * 0.1 + walk * 0.04;
+      talk * wave * 0.045 * Math.sin(time * 2.6) + think * 0.1 + walk * 0.04 - glancing * 0.06;
     joints.head.rotation.z = think * 0.06;
+
+    // ── Yeux : le visiteur, le chemin, l'œuvre ; saccades et clignements ──
+    lookAt.copy(state.camera.position);
+    joints.head.worldToLocal(lookAt);
+    lookAt.y -= EYE[1];
+    lookAt.z -= EYE[2];
+    let gazeYaw = Math.atan2(lookAt.x, lookAt.z);
+    let gazePitch = -Math.atan2(lookAt.y, Math.hypot(lookAt.x, lookAt.z));
+    if (Math.abs(gazeYaw) > 1.25) {
+      // Le visiteur est dans son dos : il regarde devant lui.
+      gazeYaw = 0;
+      gazePitch = 0.05;
+    }
+    gazeYaw = Math.max(-0.42, Math.min(0.42, gazeYaw));
+    gazePitch = Math.max(-0.28, Math.min(0.22, gazePitch));
+    // En marchant, il regarde le chemin ; sur l'œuvre, droit devant, un peu en haut.
+    gazeYaw = mix(mix(gazeYaw, 0, walk), 0, glancing);
+    gazePitch = mix(mix(gazePitch, 0.14, walk), -0.08, glancing);
+    // En réfléchissant, le regard s'évade en l'air, sur le côté, puis revient.
+    const dreamy = think * (1 - talk) * smooth(0.5 + 1.5 * Math.sin(time * 0.4));
+    gazeYaw = mix(gazeYaw, 0.3, dreamy);
+    gazePitch = mix(gazePitch, -0.2, dreamy);
+    // Saccades : le regard ne reste jamais parfaitement fixe.
+    const saccade = saccadeRef.current;
+    saccade.wait -= delta;
+    if (saccade.wait <= 0) {
+      saccade.wait = 0.4 + Math.random() * 2.2;
+      saccade.yaw = (Math.random() - 0.5) * (talk > 0.5 ? 0.08 : 0.16);
+      saccade.pitch = (Math.random() - 0.5) * 0.08;
+    }
+    eyeYawRef.current = approach(eyeYawRef.current, gazeYaw + saccade.yaw, 24, delta);
+    eyePitchRef.current = approach(eyePitchRef.current, gazePitch + saccade.pitch, 24, delta);
+
+    // Clignements : toutes les 2 à 6 secondes, parfois deux de suite.
+    const blink = blinkRef.current;
+    blink.wait -= delta;
+    if (blink.t < 0 && blink.wait <= 0) {
+      blink.t = 0;
+      blink.wait = Math.random() < 0.18 ? 0.35 : 2 + Math.random() * 4;
+    }
+    let closed = 0;
+    if (blink.t >= 0) {
+      blink.t += delta;
+      closed = blink.t < 0.06 ? blink.t / 0.06 : Math.max(0, 1 - (blink.t - 0.06) / 0.12);
+      if (blink.t > 0.18) blink.t = -1;
+    }
+    for (let i = 0; i < 2; i++) {
+      joints.eye[i].rotation.set(eyePitchRef.current, eyeYawRef.current, 0);
+      // La paupière suit le regard : plus basse quand il baisse les yeux.
+      joints.lid[i].rotation.x = mix(LID_OPEN + 0.6 * eyePitchRef.current, LID_CLOSED, closed);
+    }
 
     // ── Bouche : s'ouvre au rythme de la voix ──
     const sinceWord = signal ? (now - signal.wordAt) / 1000 : 9;
@@ -442,7 +593,8 @@ export default function VisitorAvatar({
     for (let i = 0; i < 2; i++) {
       const side = SIDES[i];
       const near = side > 0 ? plusNear : 1 - plusNear;
-      const swing = Math.sin(phase + i * Math.PI) * walk;
+      // Le bras recule quand la jambe du même côté avance.
+      const swing = Math.cos(phase + i * Math.PI) * pace;
       origin.set(side * BODY.shoulder[0], BODY.shoulder[1], BODY.shoulder[2]);
       target.set(side * 0.228, -0.165 + 0.04 * Math.abs(swing), 0.035 - 0.17 * swing);
       pole.set(side * 0.35, 0, -1);
@@ -503,6 +655,26 @@ export default function VisitorAvatar({
 
   return (
     <group ref={rootRef}>
+      {/* Ombre douce au sol : sous le corps, et sous chaque pied posé */}
+      <mesh
+        geometry={g.shadow}
+        material={m.shadow}
+        position={[0, 0.004, 0.02]}
+        scale={[0.62, 1, 0.48]}
+        renderOrder={-1}
+      />
+      {SIDES.map((side) => (
+        <mesh
+          key={side}
+          name={`footShadow${side}`}
+          geometry={g.shadow}
+          material={side < 0 ? m.footShadowRight : m.footShadowLeft}
+          position={[side * BODY.hipX, 0.005, 0.045]}
+          scale={[0.14, 1, 0.3]}
+          renderOrder={-1}
+        />
+      ))}
+
       {/* Halo au sol sous le guide */}
       <mesh name="ring" rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
         <ringGeometry args={[0.36, 0.52, 40]} />
@@ -580,8 +752,25 @@ export default function VisitorAvatar({
                     position={[side * 0.073, HEAD_CENTER[1] + 0.005, 0]}
                     rotation={[0, -side * 0.25, 0]}
                   />
-                  <mesh geometry={g.eyeWhite} material={m.eyeWhite} position={[side * 0.028, 0.087, 0.09]} />
-                  <mesh geometry={g.iris} material={m.iris} position={[side * 0.028, 0.087, 0.0985]} />
+                  {/* Œil : le globe tourne pour regarder ; la paupière du haut cligne */}
+                  <group name={`eye${side}`} position={[side * EYE[0], EYE[1], EYE[2]]}>
+                    <mesh geometry={g.eyeWhite} material={m.eyeWhite} />
+                    <mesh geometry={g.iris} material={m.iris} position={[0, 0, IRIS_DEPTH]} />
+                    <mesh geometry={g.pupil} material={m.pupil} position={[0, 0, PUPIL_DEPTH]} />
+                  </group>
+                  <mesh
+                    name={`lid${side}`}
+                    geometry={g.upperLid}
+                    material={m.eyelid}
+                    position={[side * EYE[0], EYE[1], EYE[2]]}
+                    rotation={[LID_OPEN, 0, 0]}
+                  />
+                  <mesh
+                    geometry={g.lowerLid}
+                    material={m.eyelid}
+                    position={[side * EYE[0], EYE[1], EYE[2]]}
+                    rotation={[LOWER_LID, 0, 0]}
+                  />
                   <mesh
                     geometry={g.brow}
                     material={m.brows}

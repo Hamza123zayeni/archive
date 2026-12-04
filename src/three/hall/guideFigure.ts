@@ -16,6 +16,7 @@ import {
   ExtrudeGeometry,
   Float32BufferAttribute,
   Matrix4,
+  MeshBasicMaterial,
   MeshStandardMaterial,
   PlaneGeometry,
   RepeatWrapping,
@@ -45,7 +46,10 @@ export const LOOK = {
   shoes: "#111216",
   lips: "#9b5f57",
   eyeWhite: "#e9e4dc",
-  iris: "#2b2420",
+  iris: "#4f3a2c",
+  pupil: "#0b0a09",
+  /** Paupières : la peau, un ton plus sombre. */
+  eyelid: "#d3a891",
 } as const;
 
 /** Mesures du personnage (mètres). */
@@ -72,6 +76,13 @@ export const BODY = {
 /** Centre de la tête dans son repère (le pivot est en haut du cou). */
 export const HEAD_CENTER = [0, 0.075, 0.012] as const;
 const HEAD_RADII = [0.074, 0.114, 0.098] as const;
+
+/** Centre de l'œil côté +x, dans le repère de la tête. */
+export const EYE = [0.028, 0.087, 0.0895] as const;
+const EYE_RADIUS = 0.0115;
+/** Iris et pupille, devant le centre de l'œil (m). */
+export const IRIS_DEPTH = 0.0105;
+export const PUPIL_DEPTH = 0.0121;
 
 // ── Formes ─────────────────────────────────────────────────────────────
 
@@ -533,6 +544,37 @@ function stripeTexture(repeat: number): CanvasTexture {
   return map;
 }
 
+/** Tache d'ombre douce : noire au centre, transparente au bord. */
+function softShadowTexture(): CanvasTexture {
+  const size = 128;
+  const { element, context } = canvas(size, size);
+  const half = size / 2;
+  const gradient = context.createRadialGradient(half, half, 0, half, half, half);
+  gradient.addColorStop(0, "rgba(0, 0, 0, 1)");
+  gradient.addColorStop(0.35, "rgba(0, 0, 0, 0.72)");
+  gradient.addColorStop(0.7, "rgba(0, 0, 0, 0.2)");
+  gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, size, size);
+  return new CanvasTexture(element);
+}
+
+/** Ombre posée au sol, sous le guide ou sous un pied. */
+function shadowMaterial(map: Texture, opacity: number): MeshBasicMaterial {
+  return new MeshBasicMaterial({
+    color: "#000000",
+    map,
+    transparent: true,
+    opacity,
+    depthWrite: false,
+    toneMapped: false,
+    // Toujours au-dessus du sol, sans scintiller.
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+  });
+}
+
 // ── Assemblage ─────────────────────────────────────────────────────────
 
 export type GuideKit = ReturnType<typeof createGuideKit>;
@@ -544,6 +586,7 @@ export function createGuideKit() {
     textures.push(map);
     return map;
   };
+  const shadowMap = keep(softShadowTexture());
 
   const material = {
     jacket: new MeshStandardMaterial({ map: keep(jacketTexture()), roughness: 0.66, metalness: 0.04 }),
@@ -558,6 +601,8 @@ export function createGuideKit() {
     lips: new MeshStandardMaterial({ color: LOOK.lips, roughness: 0.5 }),
     eyeWhite: new MeshStandardMaterial({ color: LOOK.eyeWhite, roughness: 0.3 }),
     iris: new MeshStandardMaterial({ color: LOOK.iris, roughness: 0.2 }),
+    pupil: new MeshStandardMaterial({ color: LOOK.pupil, roughness: 0.1 }),
+    eyelid: new MeshStandardMaterial({ color: LOOK.eyelid, roughness: 0.6 }),
     glasses: new MeshStandardMaterial({ color: LOOK.glasses, roughness: 0.28, metalness: 0.1 }),
     lens: new MeshStandardMaterial({
       color: LOOK.lens,
@@ -568,6 +613,10 @@ export function createGuideKit() {
       depthWrite: false,
     }),
     shoes: new MeshStandardMaterial({ color: LOOK.shoes, roughness: 0.32, metalness: 0.12 }),
+    // Ombres au sol : sous le corps, et sous chaque pied (s'efface quand il se lève).
+    shadow: shadowMaterial(shadowMap, 0.42),
+    footShadowRight: shadowMaterial(shadowMap, 0.6),
+    footShadowLeft: shadowMaterial(shadowMap, 0.6),
   };
 
   const geometry = {
@@ -605,14 +654,20 @@ export function createGuideKit() {
     hair: buildHair(),
     ear: ellipsoid(0.011, 0.029, 0.019, 10, 8),
     nose: ellipsoid(0.0125, 0.026, 0.017, 10, 8),
-    eyeWhite: ellipsoid(0.0105, 0.0105, 0.0105, 10, 8),
-    iris: ellipsoid(0.0056, 0.0056, 0.0056, 8, 6),
+    eyeWhite: ellipsoid(EYE_RADIUS, EYE_RADIUS, EYE_RADIUS, 16, 12),
+    // Iris et pupille : des disques bombés posés sur le globe de l'œil.
+    iris: ellipsoid(0.0048, 0.0048, 0.0018, 14, 8),
+    pupil: ellipsoid(0.002, 0.002, 0.0006, 10, 6),
+    // Paupières : deux demi-sphères autour du globe. Celle du haut cligne.
+    upperLid: new SphereGeometry(0.0132, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+    lowerLid: new SphereGeometry(0.013, 18, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
     brow: new CylinderGeometry(0.0035, 0.0035, 0.032, 6).rotateZ(Math.PI / 2),
     mouth: ellipsoid(0.02, 0.0035, 0.004, 10, 6),
     glassesFrame: buildGlassesFrame(),
     glassesBridge: new CylinderGeometry(0.0028, 0.0028, 0.016, 6).rotateZ(Math.PI / 2),
     glassesTemple: new CylinderGeometry(0.0025, 0.0025, 0.112, 6).rotateX(Math.PI / 2),
     lens: new PlaneGeometry(0.038, 0.024),
+    shadow: new PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
   };
 
   return { geometry, material, textures };
