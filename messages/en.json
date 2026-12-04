@@ -1,0 +1,45 @@
+{
+  "Meta": {
+    "title": "HUMANITY 2046",
+    "description": "The museum of humanity's achievements, from 2006 to 2046. Nuit de l'Info 2026."
+  },
+  "Layout": {
+    "skipLink": "Skip to content"
+  },
+  "Footer": {
+    "label": "Footer",
+    "tagline": "The museum of humanity's achievements, from 2006 to 2046.",
+    "navLabel": "Site map",
+    "home": "Home",
+    "hall": "The hall",
+    "about": "About",
+    "accessibility": "Accessibility",
+    "event": "Made during La Nuit de l'Info 2026."
+  },
+  "Language": {
+    "label": "Language",
+    "current": "Current language"
+  },
+  "About": {
+    "title": "About the museum",
+    "intro": "HUMANITY 2046 is an online museum of humanity's achievements from 2006 to 2046, imagined and built in one night for La Nuit de l'Info 2026.",
+    "honestyTitle": "What's real and what's imagined",
+    "honesty": "Exhibits from 2006 to 2026 are real, and each one cites its source. Exhibits from 2027 to 2046 are fiction: they always carry the \"Souvenir du futur\" stamp.",
+    "sourcesTitle": "Sources and credits",
+    "sources": "Every exhibit links to its source. Images come from Wikimedia Commons, with their author and licence shown under each image.",
+    "accessibilityTitle": "Accessibility statement",
+    "accessibility": "We aim for level AA of RGAA 4.1 and WCAG 2.1. The site works by keyboard, is available in French, English and Arabic, and has a version without 3D. This statement will be completed with our test results.",
+    "privacyTitle": "Privacy",
+    "privacy": "No tracking cookies and no analytics. The only cookie remembers your language. Your discoveries and preferences stay on your device.",
+    "teamTitle": "The team",
+    "team": "Cheikh, Oumar, Hamza and Dora."
+  },
+  "Exhibit": {
+    "back": "Back to the hall",
+    "room": "Room",
+    "why": "Why it matters",
+    "source": "Source",
+    "newTab": "(opens in a new tab)",
+    "imageCredit": "Image"
+  }
+}

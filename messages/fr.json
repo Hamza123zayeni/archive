@@ -1,0 +1,45 @@
+{
+  "Meta": {
+    "title": "HUMANITY 2046",
+    "description": "Le musée des réussites de l'humanité, de 2006 à 2046. Nuit de l'Info 2026."
+  },
+  "Layout": {
+    "skipLink": "Aller au contenu"
+  },
+  "Footer": {
+    "label": "Pied de page",
+    "tagline": "Le musée des réussites de l'humanité, de 2006 à 2046.",
+    "navLabel": "Plan du site",
+    "home": "Accueil",
+    "hall": "Le hall",
+    "about": "À propos",
+    "accessibility": "Accessibilité",
+    "event": "Réalisé pendant la Nuit de l'Info 2026."
+  },
+  "Language": {
+    "label": "Langue",
+    "current": "Langue actuelle"
+  },
+  "About": {
+    "title": "À propos du musée",
+    "intro": "HUMANITY 2046 est un musée en ligne des réussites de l'humanité, de 2006 à 2046, imaginé et construit en une nuit pour la Nuit de l'Info 2026.",
+    "honestyTitle": "Le vrai et l'imaginé",
+    "honesty": "Les expositions de 2006 à 2026 sont réelles et chacune cite sa source. Celles de 2027 à 2046 sont de la fiction : elles portent toujours le tampon « Souvenir du futur ».",
+    "sourcesTitle": "Sources et crédits",
+    "sources": "Chaque exposition renvoie à sa source. Les images viennent de Wikimedia Commons, avec leur auteur et leur licence indiqués sous chaque image.",
+    "accessibilityTitle": "Déclaration d'accessibilité",
+    "accessibility": "Nous visons le niveau AA du RGAA 4.1 et des WCAG 2.1. Le site se parcourt au clavier, existe en français, en anglais et en arabe, et propose une version sans 3D. Cette déclaration sera complétée avec les résultats de nos tests.",
+    "privacyTitle": "Vie privée",
+    "privacy": "Aucun cookie de suivi, aucune mesure d'audience. Le seul cookie retient votre langue. Vos découvertes et vos préférences restent sur votre appareil.",
+    "teamTitle": "L'équipe",
+    "team": "Cheikh, Oumar, Hamza et Dora."
+  },
+  "Exhibit": {
+    "back": "Retour au hall",
+    "room": "Salle",
+    "why": "Pourquoi c'est important",
+    "source": "Source",
+    "newTab": "(s'ouvre dans un nouvel onglet)",
+    "imageCredit": "Image"
+  }
+}

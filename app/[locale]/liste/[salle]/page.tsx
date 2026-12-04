@@ -18,13 +18,13 @@ export const instant = false;
 
 export async function generateMetadata({
   params,
-}: PageProps<"/liste/[salle]">): Promise<Metadata> {
+}: PageProps<"/[locale]/liste/[salle]">): Promise<Metadata> {
   const { salle } = await params;
   const room = getRoom(salle);
   return { title: room ? `${room.name} · HUMANITY 2046` : "HUMANITY 2046" };
 }
 
-export default async function SallePage({ params }: PageProps<"/liste/[salle]">) {
+export default async function SallePage({ params }: PageProps<"/[locale]/liste/[salle]">) {
   const { salle } = await params;
   if (!getRoom(salle)) notFound();
   return <RoomView roomId={salle} />;

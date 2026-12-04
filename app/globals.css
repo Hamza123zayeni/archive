@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-/* Design tokens HUMANITY 2046 */
-@theme inline {
+/* Design tokens HUMANITY 2046.
+   @theme (sans inline) : les classes lisent les variables CSS, ce qui permet
+   aux réglages d'accessibilité (contraste, langue arabe) de les remplacer. */
+@theme {
   --color-bg: #081421;
   --color-surface: #102a43;
   --color-accent: #00d9ff;
@@ -11,6 +13,50 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Arabe : polices adaptées à l'écriture arabe. */
+html[dir="rtl"] {
+  --font-sans: var(--font-noto-naskh), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-readex-pro), var(--font-space-grotesk), ui-sans-serif, sans-serif;
+}
+
+/* Contraste renforcé (réglage d'accessibilité). */
+html[data-contrast="high"] {
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-accent: #ffd400;
+  --color-accent2: #ffd400;
+  --color-text: #ffffff;
+  --color-muted: #ffffff;
+}
+
+/* Taille du texte (réglage d'accessibilité). */
+html[data-text-size="large"] {
+  font-size: 112.5%;
+}
+html[data-text-size="xlarge"] {
+  font-size: 125%;
+}
+
+/* Animations coupées : préférence système ou réglage du site. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="auto"] *,
+  html[data-motion="auto"] *::before,
+  html[data-motion="auto"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 @layer base {
@@ -29,5 +75,25 @@
   h5,
   h6 {
     @apply font-display;
+  }
+}
+
+@layer components {
+  /* Lien d'évitement : invisible jusqu'à ce qu'il reçoive le focus clavier. */
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    top: -100%;
+    z-index: 100;
+    border-radius: 0.375rem;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: 1rem;
+    outline: 3px solid var(--color-text);
+    outline-offset: 2px;
   }
 }
