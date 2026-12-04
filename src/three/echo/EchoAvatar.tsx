@@ -16,7 +16,6 @@
 import dynamic from "next/dynamic";
 import { Component, useEffect, useState, type ReactNode } from "react";
 import { useThreeSupport } from "../support";
-import EchoPortrait from "./EchoPortrait";
 
 const EchoScene = dynamic(() => import("./EchoScene"), {
   ssr: false,
@@ -32,6 +31,10 @@ type Props = {
   glitch: number;
   /** Afficher la 2D même si la 3D est possible (choix du visiteur). */
   force2D?: boolean;
+  /** Affichage de secours fourni par la page. */
+  fallback?: ReactNode;
+  /** Cadrage demandé par la page : conservé pour compatibilité. */
+  framing?: "bust" | "full";
   /** Appelé si la 3D n'a pas pu s'afficher. */
   onFallback?: () => void;
   className?: string;
@@ -80,6 +83,7 @@ export default function EchoAvatar({
   wordTick,
   glitch,
   force2D = false,
+  fallback,
   onFallback,
   className = "",
 }: Props) {
@@ -96,7 +100,13 @@ export default function EchoAvatar({
           show3D && ready ? "opacity-0" : "opacity-100"
         }`}
       >
-        <EchoPortrait speaking={speaking} />
+        {fallback ?? (
+          <div
+            className={`h-full w-full rounded-[inherit] bg-surface ${
+              speaking ? "opacity-90" : "opacity-70"
+            }`}
+          />
+        )}
       </div>
       {show3D && (
         <div className="absolute inset-0">

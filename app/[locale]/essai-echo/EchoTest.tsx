@@ -1,14 +1,14 @@
 "use client";
 // TEMPORAIRE : page d'essai du personnage d'Écho, à ne pas commiter.
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import EchoAvatar from "@/src/three/echo/EchoAvatar";
 import echoPortrait from "@/public/images/echo/echo-portrait.webp";
 
 export default function EchoTest() {
-  const [params, setParams] = useState<URLSearchParams | null>(null);
+  const params = useSearchParams();
   const [tick, setTick] = useState(0);
-  useEffect(() => setParams(new URLSearchParams(window.location.search)), []);
   const speaking = params?.get("speak") === "1";
   const glitch = Number(params?.get("glitch") ?? 0);
   useEffect(() => {
