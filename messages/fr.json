@@ -43,20 +43,52 @@
     "imageCredit": "Image"
   },
   "Nav": {
-    "label": "Navigation principale",
-    "menu": "Menu",
-    "homeLink": "accueil",
-    "home": "Accueil",
-    "map": "Plan du musée",
-    "timeline": "Chronologie",
-    "ripple": "Effet d'entraînement",
-    "future": "Futur non écrit",
-    "reflection": "Réflexion"
+    "label": "Index de l'institution",
+    "open": "Index",
+    "close": "Fermer",
+    "title": "Index de l'institution",
+    "institution": "Institution de la mémoire",
+    "homeLink": "entrée",
+    "about": "À propos et accessibilité",
+    "languages": "Langues",
+    "items": {
+      "entrance": {
+        "name": "L'entrée",
+        "note": "Le passé est sous nos pieds."
+      },
+      "collection": {
+        "name": "La collection",
+        "note": "Toutes les réussites, salle par salle."
+      },
+      "atlas": {
+        "name": "L'atlas",
+        "note": "Les sept salles et leurs domaines."
+      },
+      "strata": {
+        "name": "Les strates",
+        "note": "Quarante ans, couche par couche."
+      },
+      "traces": {
+        "name": "Les traces",
+        "note": "Ce que chaque découverte a changé."
+      },
+      "future": {
+        "name": "Le futur non écrit",
+        "note": "Recherches, projections, scénarios, fictions."
+      },
+      "tours": {
+        "name": "Les visites",
+        "note": "Trois parcours guidés par Écho."
+      },
+      "reflection": {
+        "name": "Retour en 2026",
+        "note": "Une dernière question."
+      }
+    }
   },
   "Echo": {
-    "title": "Écho vous accueille",
+    "title": "Note de l'archiviste",
     "role": "Gardienne de la mémoire humaine",
-    "portraitAlt": "Portrait illustré d'Écho, une gardienne aux cheveux clairs, dessinée à l'encre bleue, avec une étincelle dorée près de la tempe.",
     "intro": "Bonjour, je suis Écho, la gardienne de la mémoire humaine. Vous êtes en 2046. Ce musée garde ce que l'humanité a réussi depuis 2006, et ce qu'elle pourrait encore réussir. Chaque découverte en a changé d'autres, et certaines ont posé des questions difficiles. Je vous montre le chemin, ou je vous laisse explorer : c'est vous qui choisissez.",
     "listen": "Écouter Écho",
     "stop": "Arrêter la lecture",
@@ -65,32 +97,50 @@
     "noVoice": "Aucune voix n'est installée pour cette langue sur votre appareil. Le texte reste affiché ci-dessus."
   },
   "Home": {
-    "arrival": "Vous venez d'arriver en 2046.",
-    "lead": "Un musée des réussites de l'humanité, de 2006 à 2046 : ce qu'elles ont changé, pour qui, et à quel prix.",
-    "motto1": "Comprendre le passé.",
-    "motto2": "Questionner le présent.",
-    "motto3": "Imaginer l'avenir.",
-    "modesTitle": "Comment voulez-vous visiter ?",
-    "guided": "Visite guidée",
-    "guidedText": "Écho choisit un parcours et vous raconte chaque étape. Vous pouvez faire une pause ou sauter une étape.",
-    "free": "Exploration libre",
-    "freeText": "Parcourez les salles dans l'ordre que vous voulez, par thème ou par année.",
-    "switchAnytime": "Vous pouvez changer de mode à tout moment.",
-    "visit3d": "Ou entrez dans le musée en 3D.",
-    "roomsTitle": "Ce que garde l'archive",
-    "roomsIntro": "{real} réussites réelles de 2006 à 2026, chacune avec sa source, et {future} souvenirs du futur, imaginés pour 2027 à 2046 et toujours signalés comme de la fiction. Le tout réparti en {rooms} salles.",
-    "roomSoon": "Salle en préparation",
-    "mapLink": "Voir le plan du musée",
-    "timeAndLinks": "Le temps et les liens",
-    "timelineTitle": "Quarante ans de mémoire",
-    "timelineText": "Vingt ans de faits, jusqu'à aujourd'hui. Puis vingt ans de possibles, plus pâles, parce qu'ils ne sont pas encore écrits.",
-    "timelineLink": "Parcourir la chronologie",
-    "rippleTitle": "Une découverte n'arrive jamais seule",
-    "rippleText": "Chaque exposition montre ce qu'elle a changé ailleurs : d'autres découvertes, d'autres vies, d'autres questions. Suivez un lien, puis un autre.",
-    "rippleLink": "Explorer l'effet d'entraînement",
-    "questionLabel": "En rentrant en 2026, une dernière question",
+    "project": "Projet de mémoire numérique, fondé en 2046",
+    "statusLabel": "État de l'archive",
+    "statusValue": "accessible",
+    "titleLine1": "Le passé n'est pas derrière nous.",
+    "titleLine2": "Il est sous nos pieds.",
+    "lead": "Une collection qui grandit : des réussites, des lieux, des dates et des fragments, reliés à travers le temps.",
+    "enter": "Entrer dans la collection",
+    "guided": "Ou suivre une visite guidée",
+    "coreLabel": "Carotte",
+    "indexLabel": "Atlas et dernier enregistrement",
+    "atlasLabel": "Atlas, index général",
+    "atlasTitle": "Sept salles, un même relief.",
+    "atlasLink": "Ouvrir l'atlas",
+    "uncovered": "Récemment exhumé",
+    "recordTitle": "Chaque archive commence quelque part.",
+    "recordLead": "Parcourez la collection par lieux, par dates et par histoires reliées.",
+    "fieldRecord": "Pièce",
+    "fieldDate": "Date",
+    "fieldRoom": "Salle",
+    "openRecord": "Ouvrir le dossier",
+    "strataTitle": "Quarante ans, en couches.",
+    "strataLink": "Descendre dans les strates",
+    "strata": {
+      "one": {
+        "name": "Strate I"
+      },
+      "two": {
+        "name": "Strate II"
+      },
+      "three": {
+        "name": "Strate III",
+        "text": "La couche qui reste à déposer : recherches, projections, scénarios et souvenirs du futur, toujours signalés comme tels."
+      },
+      "realText": "{count, plural, one {# enregistrement documenté :} other {# enregistrements documentés :}}",
+      "possible": "Possible",
+      "documented": "Documenté"
+    },
+    "tracesLabel": "Moteur de traces",
+    "tracesTitle": "Rien n'arrive seul.",
+    "tracesText": "Chaque découverte en a rendu d'autres possibles, ou en a croisé d'autres sans lien de cause. Le musée retrace ces liens, et dit toujours de quel genre ils sont.",
+    "tracesLink": "Tracer les connexions",
+    "questionLabel": "Dernière feuille du dossier",
     "question": "Que diront les visiteurs de ce musée, en 2046, de ce que nous avons fait des chances que nous avions en 2026 ?",
-    "questionLink": "Laisser ma réponse"
+    "questionLink": "Laisser une trace"
   },
   "Rooms": {
     "life": {

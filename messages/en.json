@@ -43,20 +43,52 @@
     "imageCredit": "Image"
   },
   "Nav": {
-    "label": "Main navigation",
-    "menu": "Menu",
-    "homeLink": "home",
-    "home": "Home",
-    "map": "Museum map",
-    "timeline": "Timeline",
-    "ripple": "Ripple effect",
-    "future": "Unwritten future",
-    "reflection": "Reflection"
+    "label": "Institution index",
+    "open": "Index",
+    "close": "Close",
+    "title": "Institution index",
+    "institution": "Institution of memory",
+    "homeLink": "entrance",
+    "about": "About and accessibility",
+    "languages": "Languages",
+    "items": {
+      "entrance": {
+        "name": "The entrance",
+        "note": "The past is beneath us."
+      },
+      "collection": {
+        "name": "The collection",
+        "note": "Every achievement, room by room."
+      },
+      "atlas": {
+        "name": "The atlas",
+        "note": "The seven rooms and their fields."
+      },
+      "strata": {
+        "name": "The strata",
+        "note": "Forty years, layer by layer."
+      },
+      "traces": {
+        "name": "The traces",
+        "note": "What each discovery changed."
+      },
+      "future": {
+        "name": "The unwritten future",
+        "note": "Research, projections, scenarios, fiction."
+      },
+      "tours": {
+        "name": "Journeys",
+        "note": "Three routes guided by Écho."
+      },
+      "reflection": {
+        "name": "Back to 2026",
+        "note": "One last question."
+      }
+    }
   },
   "Echo": {
-    "title": "Écho welcomes you",
+    "title": "Archivist's note",
     "role": "Keeper of human memory",
-    "portraitAlt": "Illustrated portrait of Écho, a keeper with light hair, drawn in blue ink, with a golden spark near the temple.",
     "intro": "Hello, I'm Écho, the keeper of human memory. You are in 2046. This museum keeps what humanity achieved since 2006, and what it might still achieve. Every discovery changed others, and some raised hard questions. I can show you the way, or let you explore: you choose.",
     "listen": "Listen to Écho",
     "stop": "Stop reading",
@@ -65,32 +97,50 @@
     "noVoice": "No voice is installed for this language on your device. The text stays on screen above."
   },
   "Home": {
-    "arrival": "You have just arrived in 2046.",
-    "lead": "A museum of humanity's achievements from 2006 to 2046: what they changed, for whom, and at what cost.",
-    "motto1": "Understand the past.",
-    "motto2": "Question the present.",
-    "motto3": "Imagine the future.",
-    "modesTitle": "How would you like to visit?",
-    "guided": "Guided journey",
-    "guidedText": "Écho picks a route and tells you about each stop. You can pause or skip a stop.",
-    "free": "Free exploration",
-    "freeText": "Walk through the rooms in any order you like, by theme or by year.",
-    "switchAnytime": "You can switch modes at any time.",
-    "visit3d": "Or enter the museum in 3D.",
-    "roomsTitle": "What the archive keeps",
-    "roomsIntro": "{real} real achievements from 2006 to 2026, each with its source, and {future} souvenirs from the future, imagined for 2027 to 2046 and always marked as fiction. All of it across {rooms} rooms.",
-    "roomSoon": "Room in preparation",
-    "mapLink": "See the museum map",
-    "timeAndLinks": "Time and connections",
-    "timelineTitle": "Forty years of memory",
-    "timelineText": "Twenty years of facts, up to today. Then twenty years of possibilities, paler, because they aren't written yet.",
-    "timelineLink": "Browse the timeline",
-    "rippleTitle": "No discovery comes alone",
-    "rippleText": "Each exhibit shows what it changed elsewhere: other discoveries, other lives, other questions. Follow one link, then another.",
-    "rippleLink": "Explore the ripple effect",
-    "questionLabel": "Back in 2026, one last question",
+    "project": "Digital memory project, established 2046",
+    "statusLabel": "Archive status",
+    "statusValue": "accessible",
+    "titleLine1": "The past is not behind us.",
+    "titleLine2": "It is beneath us.",
+    "lead": "A growing collection of achievements, places, dates and fragments, connected through time.",
+    "enter": "Enter the collection",
+    "guided": "Or follow a guided journey",
+    "coreLabel": "Core sample",
+    "indexLabel": "Atlas and latest record",
+    "atlasLabel": "Atlas, global index",
+    "atlasTitle": "Seven rooms, one landscape.",
+    "atlasLink": "Open the atlas",
+    "uncovered": "Recently uncovered",
+    "recordTitle": "Every record begins somewhere.",
+    "recordLead": "Explore the collection through places, dates and connected histories.",
+    "fieldRecord": "Record",
+    "fieldDate": "Date",
+    "fieldRoom": "Room",
+    "openRecord": "Open the dossier",
+    "strataTitle": "Forty years, in layers.",
+    "strataLink": "Descend through the strata",
+    "strata": {
+      "one": {
+        "name": "Stratum I"
+      },
+      "two": {
+        "name": "Stratum II"
+      },
+      "three": {
+        "name": "Stratum III",
+        "text": "The layer still to be laid down: research, projections, scenarios and souvenirs from the future, always marked as such."
+      },
+      "realText": "{count, plural, one {# documented record:} other {# documented records:}}",
+      "possible": "Possible",
+      "documented": "Documented"
+    },
+    "tracesLabel": "Trace engine",
+    "tracesTitle": "Nothing happens alone.",
+    "tracesText": "Each discovery made others possible, or crossed paths with them without causing them. The museum retraces these links, and always says what kind they are.",
+    "tracesLink": "Trace connections",
+    "questionLabel": "Last page of the dossier",
     "question": "What will visitors to this museum in 2046 say we did with the opportunities we had in 2026?",
-    "questionLink": "Leave my answer"
+    "questionLink": "Leave a trace"
   },
   "Rooms": {
     "life": {
