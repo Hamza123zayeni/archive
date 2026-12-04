@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { getArchiveLabel, getExhibition, getExhibitions, getRoom } from "@/src/data";
 import { Link } from "@/src/i18n/navigation";
+import SiteHeader from "@/src/layout/SiteHeader";
 
 // Une page statique par exposition (et par langue, via le layout).
 export function generateStaticParams() {
@@ -15,7 +16,7 @@ export async function generateMetadata({
   const { id } = await params;
   const exhibition = getExhibition(id);
   if (!exhibition) return {};
-  return { title: `${exhibition.title} (${exhibition.year}) · HUMANITY 2046`, description: exhibition.summary };
+  return { title: `${exhibition.title} (${exhibition.year}) · Archive 2046`, description: exhibition.summary };
 }
 
 /**
@@ -33,7 +34,10 @@ export default async function ExhibitionPage({ params }: PageProps<"/[locale]/ex
   const hasSource = exhibition.source.startsWith("http");
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
+    <>
+    <SiteHeader />
+    <main className="theme-paper flex-1">
+      <div className="mx-auto w-full max-w-3xl px-6 py-12">
       <Link
         href="/liste"
         className="inline-flex min-h-11 items-center gap-2 text-base text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -84,6 +88,8 @@ export default async function ExhibitionPage({ params }: PageProps<"/[locale]/ex
           )}
         </p>
       </article>
+      </div>
     </main>
+    </>
   );
 }

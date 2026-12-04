@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Naskh_Arabic, Readex_Pro, Space_Grotesk } from "next/font/google";
+import { Atkinson_Hyperlegible, Gloock, Noto_Naskh_Arabic, Readex_Pro } from "next/font/google";
 import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
@@ -8,14 +8,18 @@ import { getDirection, isLocale, routing } from "@/src/i18n/routing";
 import SiteFooter from "@/src/layout/SiteFooter";
 import "../globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+// Texte et interface : conçue pour la lisibilité (malvoyance).
+const atkinson = Atkinson_Hyperlegible({
+  variable: "--font-atkinson",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "700"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
+// Titres (grandes tailles seulement) : sérif d'archive.
+const gloock = Gloock({
+  variable: "--font-gloock",
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
 });
 
 // Polices arabes : chargées seulement quand une page arabe les utilise.
@@ -55,7 +59,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
       data-contrast="normal"
       data-motion="auto"
       data-font="default"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${readexPro.variable} ${notoNaskh.variable} h-full antialiased`}
+      className={`${atkinson.variable} ${gloock.variable} ${readexPro.variable} ${notoNaskh.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a href="#contenu" className="skip-link">

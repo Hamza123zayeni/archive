@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import SiteHeader from "@/src/layout/SiteHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("About");
-  return { title: `${t("title")} · HUMANITY 2046` };
+  return { title: `${t("title")} · Archive 2046` };
 }
 
 const sections = [
@@ -19,6 +20,8 @@ export default async function AboutPage() {
   const t = await getTranslations("About");
 
   return (
+    <>
+    <SiteHeader />
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
       <h1 className="text-4xl font-bold tracking-tight md:text-5xl">{t("title")}</h1>
       <p className="mt-6 text-lg leading-relaxed text-muted">{t("intro")}</p>
@@ -32,5 +35,6 @@ export default async function AboutPage() {
         </section>
       ))}
     </main>
+    </>
   );
 }

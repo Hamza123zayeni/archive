@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "HUMANITY 2046",
-    "description": "Le musée des réussites de l'humanité, de 2006 à 2046. Nuit de l'Info 2026."
+    "title": "Archive 2046",
+    "description": "Le musée des réussites de l'humanité, de 2006 à 2046. Comprendre le passé, questionner le présent, imaginer l'avenir."
   },
   "Layout": {
     "skipLink": "Aller au contenu"
@@ -22,7 +22,7 @@
   },
   "About": {
     "title": "À propos du musée",
-    "intro": "HUMANITY 2046 est un musée en ligne des réussites de l'humanité, de 2006 à 2046, imaginé et construit en une nuit pour la Nuit de l'Info 2026.",
+    "intro": "Archive 2046 est un musée en ligne des réussites de l'humanité, de 2006 à 2046, imaginé et construit en une nuit pour la Nuit de l'Info 2026.",
     "honestyTitle": "Le vrai et l'imaginé",
     "honesty": "Les expositions de 2006 à 2026 sont réelles et chacune cite sa source. Celles de 2027 à 2046 sont de la fiction : elles portent toujours le tampon « Souvenir du futur ».",
     "sourcesTitle": "Sources et crédits",
@@ -41,5 +41,162 @@
     "source": "Source",
     "newTab": "(s'ouvre dans un nouvel onglet)",
     "imageCredit": "Image"
+  },
+  "Nav": {
+    "label": "Navigation principale",
+    "menu": "Menu",
+    "homeLink": "accueil",
+    "home": "Accueil",
+    "map": "Plan du musée",
+    "timeline": "Chronologie",
+    "ripple": "Effet d'entraînement",
+    "future": "Futur non écrit",
+    "reflection": "Réflexion"
+  },
+  "Echo": {
+    "title": "Écho vous accueille",
+    "role": "Gardienne de la mémoire humaine",
+    "portraitAlt": "Portrait illustré d'Écho, une gardienne aux cheveux clairs, dessinée à l'encre bleue, avec une étincelle dorée près de la tempe.",
+    "intro": "Bonjour, je suis Écho, la gardienne de la mémoire humaine. Vous êtes en 2046. Ce musée garde ce que l'humanité a réussi depuis 2006, et ce qu'elle pourrait encore réussir. Chaque découverte en a changé d'autres, et certaines ont posé des questions difficiles. Je vous montre le chemin, ou je vous laisse explorer : c'est vous qui choisissez.",
+    "listen": "Écouter Écho",
+    "stop": "Arrêter la lecture",
+    "escapeHint": "Échap arrête aussi la lecture.",
+    "unsupported": "La lecture à voix haute n'est pas disponible dans ce navigateur. Le texte reste affiché ci-dessus.",
+    "noVoice": "Aucune voix n'est installée pour cette langue sur votre appareil. Le texte reste affiché ci-dessus."
+  },
+  "Home": {
+    "arrival": "Vous venez d'arriver en 2046.",
+    "lead": "Un musée des réussites de l'humanité, de 2006 à 2046 : ce qu'elles ont changé, pour qui, et à quel prix.",
+    "motto1": "Comprendre le passé.",
+    "motto2": "Questionner le présent.",
+    "motto3": "Imaginer l'avenir.",
+    "modesTitle": "Comment voulez-vous visiter ?",
+    "guided": "Visite guidée",
+    "guidedText": "Écho choisit un parcours et vous raconte chaque étape. Vous pouvez faire une pause ou sauter une étape.",
+    "free": "Exploration libre",
+    "freeText": "Parcourez les salles dans l'ordre que vous voulez, par thème ou par année.",
+    "switchAnytime": "Vous pouvez changer de mode à tout moment.",
+    "visit3d": "Ou entrez dans le musée en 3D.",
+    "roomsTitle": "Ce que garde l'archive",
+    "roomsIntro": "{real} réussites réelles de 2006 à 2026, chacune avec sa source, et {future} souvenirs du futur, imaginés pour 2027 à 2046 et toujours signalés comme de la fiction. Le tout réparti en {rooms} salles.",
+    "roomSoon": "Salle en préparation",
+    "mapLink": "Voir le plan du musée",
+    "timeAndLinks": "Le temps et les liens",
+    "timelineTitle": "Quarante ans de mémoire",
+    "timelineText": "Vingt ans de faits, jusqu'à aujourd'hui. Puis vingt ans de possibles, plus pâles, parce qu'ils ne sont pas encore écrits.",
+    "timelineLink": "Parcourir la chronologie",
+    "rippleTitle": "Une découverte n'arrive jamais seule",
+    "rippleText": "Chaque exposition montre ce qu'elle a changé ailleurs : d'autres découvertes, d'autres vies, d'autres questions. Suivez un lien, puis un autre.",
+    "rippleLink": "Explorer l'effet d'entraînement",
+    "questionLabel": "En rentrant en 2026, une dernière question",
+    "question": "Que diront les visiteurs de ce musée, en 2046, de ce que nous avons fait des chances que nous avions en 2026 ?",
+    "questionLink": "Laisser ma réponse"
+  },
+  "Rooms": {
+    "life": {
+      "name": "La vie et au-delà",
+      "theme": "Médecine, génétique, biotechnologies, neurosciences."
+    },
+    "universe": {
+      "name": "L'Univers",
+      "theme": "Astronomie, physique et exploration spatiale."
+    },
+    "intelligence": {
+      "name": "L'intelligence réinventée",
+      "theme": "IA, informatique, robotique, communication."
+    },
+    "planet": {
+      "name": "Notre planète vivante",
+      "theme": "Climat, énergie, écologie, biodiversité."
+    },
+    "society": {
+      "name": "Société et liens",
+      "theme": "Finance, éducation, mobilité, culture."
+    },
+    "ingenuity": {
+      "name": "Hasards heureux et ingéniosité",
+      "theme": "Inventeurs amateurs, découvertes inattendues, idées hors des sentiers battus."
+    },
+    "future": {
+      "name": "Le futur non écrit",
+      "theme": "Recherches, projections, scénarios et souvenirs du futur."
+    }
+  },
+  "Map": {
+    "title": "Plan du musée",
+    "intro": "Sept salles, chacune autour d'un grand domaine. Entrez dans celle qui vous attire : il n'y a pas d'ordre imposé.",
+    "enter": "Entrer dans la salle",
+    "soon": "Salle en préparation",
+    "noThreeD": "Toutes les salles existent aussi sans 3D.",
+    "hallLink": "Aller au hall"
+  },
+  "Timeline": {
+    "title": "Chronologie",
+    "intro": "Les réussites du musée, année par année, de 2006 à aujourd'hui. Puis le futur, qui reste à écrire.",
+    "today": "aujourd'hui",
+    "todayNote": "Tout ce qui précède est réel et sourcé. Tout ce qui suit est possible, pas certain.",
+    "futureNote": "Des recherches, des projections, des scénarios et des souvenirs du futur. Chaque élément dit clairement ce qu'il est.",
+    "futureLink": "Entrer dans le futur non écrit"
+  },
+  "Future": {
+    "title": "Le futur non écrit",
+    "intro": "L'avenir n'est pas une prédiction. Il y a plusieurs futurs possibles, certains encourageants, d'autres inquiétants, et nos choix d'aujourd'hui pèsent sur celui qui arrivera.",
+    "labelsTitle": "Quatre étiquettes, pour ne jamais confondre",
+    "labelsIntro": "Chaque élément de cette galerie porte une de ces étiquettes, avec sa source, sa date et ses hypothèses quand il en a.",
+    "labels": {
+      "research": {
+        "name": "Recherche d'experts",
+        "text": "Des résultats publiés, avec leur source et leur date."
+      },
+      "projection": {
+        "name": "Projection d'experts",
+        "text": "Une prévision d'experts, avec ses hypothèses et sa marge d'incertitude."
+      },
+      "scenario": {
+        "name": "Scénario possible",
+        "text": "Une illustration plausible de ce qui pourrait arriver, pas une prévision."
+      },
+      "souvenir": {
+        "name": "Souvenir du futur",
+        "text": "Une exposition imaginée, entre 2027 et 2046. C'est de la fiction, construite à partir de tendances réelles."
+      }
+    },
+    "coming": "Les recherches, projections et douze souvenirs du futur arrivent bientôt dans cette galerie."
+  },
+  "Tours": {
+    "title": "Visites guidées",
+    "intro": "Trois parcours préparés par Écho. Chacun vous emmène d'exposition en exposition ; vous pouvez le quitter quand vous voulez.",
+    "start": "Commencer la visite",
+    "stops": "{count, plural, one {# étape disponible pour l'instant} other {# étapes disponibles pour l'instant}}",
+    "soon": "Ce parcours sera ouvert quand ses expositions seront prêtes.",
+    "switch": "Vous préférez aller où vous voulez ?",
+    "freeLink": "Passer à l'exploration libre",
+    "list": {
+      "essentiel": {
+        "name": "L'essentiel en 7 minutes",
+        "text": "Les grandes réussites du musée, du climat au trou noir."
+      },
+      "hasards": {
+        "name": "Hasards et bricoleurs",
+        "text": "Des découvertes faites par accident ou dans un garage."
+      },
+      "vers-2046": {
+        "name": "Vers 2046",
+        "text": "Les souvenirs du futur, de 2029 à 2044."
+      }
+    }
+  },
+  "Reflection": {
+    "title": "Retour en 2026",
+    "intro": "Votre visite se termine. Vous revenez quelques minutes avant aujourd'hui, avec ce que vous avez vu.",
+    "question": "Que diront les visiteurs de ce musée, en 2046, de ce que nous avons fait des chances que nous avions en 2026 ?",
+    "fieldLabel": "Votre réponse",
+    "fieldHint": "Facultatif. {max} caractères au plus.",
+    "submit": "Garder ma réponse",
+    "saved": "Réponse gardée sur cet appareil.",
+    "yours": "Votre réponse",
+    "clear": "Effacer ma réponse",
+    "cleared": "Réponse effacée.",
+    "privacy": "Votre réponse reste sur votre appareil. Elle n'est envoyée nulle part."
   }
 }

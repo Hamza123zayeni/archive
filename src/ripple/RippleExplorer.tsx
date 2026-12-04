@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 import { useId, useState, useSyncExternalStore } from "react";
 import { getExhibitionsByRoom, getRooms } from "@/src/data";
 import RippleEffect from "./RippleEffect";
@@ -63,7 +63,7 @@ export default function RippleExplorer() {
   }
 
   return (
-    <main id="contenu" className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pt-10 pb-24 sm:px-8">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pt-10 pb-24 sm:px-8">
       <header className="flex flex-col gap-5">
         <Link
           href="/liste"

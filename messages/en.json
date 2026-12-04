@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "HUMANITY 2046",
-    "description": "The museum of humanity's achievements, from 2006 to 2046. Nuit de l'Info 2026."
+    "title": "Archive 2046",
+    "description": "The museum of humanity's achievements, from 2006 to 2046. Understand the past, question the present, imagine the future."
   },
   "Layout": {
     "skipLink": "Skip to content"
@@ -22,7 +22,7 @@
   },
   "About": {
     "title": "About the museum",
-    "intro": "HUMANITY 2046 is an online museum of humanity's achievements from 2006 to 2046, imagined and built in one night for La Nuit de l'Info 2026.",
+    "intro": "Archive 2046 is an online museum of humanity's achievements from 2006 to 2046, imagined and built in one night for La Nuit de l'Info 2026.",
     "honestyTitle": "What's real and what's imagined",
     "honesty": "Exhibits from 2006 to 2026 are real, and each one cites its source. Exhibits from 2027 to 2046 are fiction: they always carry the \"Souvenir du futur\" stamp.",
     "sourcesTitle": "Sources and credits",
@@ -41,5 +41,162 @@
     "source": "Source",
     "newTab": "(opens in a new tab)",
     "imageCredit": "Image"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "menu": "Menu",
+    "homeLink": "home",
+    "home": "Home",
+    "map": "Museum map",
+    "timeline": "Timeline",
+    "ripple": "Ripple effect",
+    "future": "Unwritten future",
+    "reflection": "Reflection"
+  },
+  "Echo": {
+    "title": "Écho welcomes you",
+    "role": "Keeper of human memory",
+    "portraitAlt": "Illustrated portrait of Écho, a keeper with light hair, drawn in blue ink, with a golden spark near the temple.",
+    "intro": "Hello, I'm Écho, the keeper of human memory. You are in 2046. This museum keeps what humanity achieved since 2006, and what it might still achieve. Every discovery changed others, and some raised hard questions. I can show you the way, or let you explore: you choose.",
+    "listen": "Listen to Écho",
+    "stop": "Stop reading",
+    "escapeHint": "Escape also stops reading.",
+    "unsupported": "Reading aloud isn't available in this browser. The text stays on screen above.",
+    "noVoice": "No voice is installed for this language on your device. The text stays on screen above."
+  },
+  "Home": {
+    "arrival": "You have just arrived in 2046.",
+    "lead": "A museum of humanity's achievements from 2006 to 2046: what they changed, for whom, and at what cost.",
+    "motto1": "Understand the past.",
+    "motto2": "Question the present.",
+    "motto3": "Imagine the future.",
+    "modesTitle": "How would you like to visit?",
+    "guided": "Guided journey",
+    "guidedText": "Écho picks a route and tells you about each stop. You can pause or skip a stop.",
+    "free": "Free exploration",
+    "freeText": "Walk through the rooms in any order you like, by theme or by year.",
+    "switchAnytime": "You can switch modes at any time.",
+    "visit3d": "Or enter the museum in 3D.",
+    "roomsTitle": "What the archive keeps",
+    "roomsIntro": "{real} real achievements from 2006 to 2026, each with its source, and {future} souvenirs from the future, imagined for 2027 to 2046 and always marked as fiction. All of it across {rooms} rooms.",
+    "roomSoon": "Room in preparation",
+    "mapLink": "See the museum map",
+    "timeAndLinks": "Time and connections",
+    "timelineTitle": "Forty years of memory",
+    "timelineText": "Twenty years of facts, up to today. Then twenty years of possibilities, paler, because they aren't written yet.",
+    "timelineLink": "Browse the timeline",
+    "rippleTitle": "No discovery comes alone",
+    "rippleText": "Each exhibit shows what it changed elsewhere: other discoveries, other lives, other questions. Follow one link, then another.",
+    "rippleLink": "Explore the ripple effect",
+    "questionLabel": "Back in 2026, one last question",
+    "question": "What will visitors to this museum in 2046 say we did with the opportunities we had in 2026?",
+    "questionLink": "Leave my answer"
+  },
+  "Rooms": {
+    "life": {
+      "name": "Life & Beyond",
+      "theme": "Medicine, genetics, biotechnology, neuroscience."
+    },
+    "universe": {
+      "name": "The Universe",
+      "theme": "Astronomy, physics and space exploration."
+    },
+    "intelligence": {
+      "name": "Intelligence Reimagined",
+      "theme": "AI, computing, robotics, communication."
+    },
+    "planet": {
+      "name": "Our Living Planet",
+      "theme": "Climate, energy, ecology, biodiversity."
+    },
+    "society": {
+      "name": "Society & Connection",
+      "theme": "Finance, education, mobility, culture."
+    },
+    "ingenuity": {
+      "name": "Happy Accidents & Human Ingenuity",
+      "theme": "Amateur inventors, unexpected discoveries, unconventional ideas."
+    },
+    "future": {
+      "name": "The Unwritten Future",
+      "theme": "Research, projections, scenarios and souvenirs from the future."
+    }
+  },
+  "Map": {
+    "title": "Museum map",
+    "intro": "Seven rooms, each around one big field. Enter whichever draws you in: there's no set order.",
+    "enter": "Enter the room",
+    "soon": "Room in preparation",
+    "noThreeD": "Every room also exists without 3D.",
+    "hallLink": "Go to the hall"
+  },
+  "Timeline": {
+    "title": "Timeline",
+    "intro": "The museum's achievements, year by year, from 2006 to today. Then the future, still to be written.",
+    "today": "today",
+    "todayNote": "Everything before this point is real and sourced. Everything after it is possible, not certain.",
+    "futureNote": "Research, projections, scenarios and souvenirs from the future. Each item says clearly what it is.",
+    "futureLink": "Enter the unwritten future"
+  },
+  "Future": {
+    "title": "The unwritten future",
+    "intro": "The future isn't a prediction. There are several possible futures, some hopeful, some worrying, and today's choices shape which one arrives.",
+    "labelsTitle": "Four labels, so nothing gets confused",
+    "labelsIntro": "Every item in this gallery carries one of these labels, with its source, date and assumptions where it has them.",
+    "labels": {
+      "research": {
+        "name": "Expert research",
+        "text": "Published findings, with their source and date."
+      },
+      "projection": {
+        "name": "Expert projection",
+        "text": "An expert forecast, with its assumptions and uncertainty."
+      },
+      "scenario": {
+        "name": "Possible scenario",
+        "text": "A plausible illustration of what could happen, not a forecast."
+      },
+      "souvenir": {
+        "name": "Souvenir du futur",
+        "text": "An imagined exhibit from 2027 to 2046. It's fiction, built on real trends."
+      }
+    },
+    "coming": "Research, projections and twelve souvenirs from the future are coming to this gallery soon."
+  },
+  "Tours": {
+    "title": "Guided journeys",
+    "intro": "Three routes prepared by Écho. Each takes you from exhibit to exhibit; you can leave whenever you like.",
+    "start": "Start the journey",
+    "stops": "{count, plural, one {# stop available for now} other {# stops available for now}}",
+    "soon": "This route opens once its exhibits are ready.",
+    "switch": "Prefer to go wherever you like?",
+    "freeLink": "Switch to free exploration",
+    "list": {
+      "essentiel": {
+        "name": "The essentials in 7 minutes",
+        "text": "The museum's big achievements, from the climate to the black hole."
+      },
+      "hasards": {
+        "name": "Accidents and tinkerers",
+        "text": "Discoveries made by accident or in a garage."
+      },
+      "vers-2046": {
+        "name": "Towards 2046",
+        "text": "Souvenirs from the future, from 2029 to 2044."
+      }
+    }
+  },
+  "Reflection": {
+    "title": "Back to 2026",
+    "intro": "Your visit is ending. You return a few minutes before today, with what you've seen.",
+    "question": "What will visitors to this museum in 2046 say we did with the opportunities we had in 2026?",
+    "fieldLabel": "Your answer",
+    "fieldHint": "Optional. {max} characters at most.",
+    "submit": "Keep my answer",
+    "saved": "Answer kept on this device.",
+    "yours": "Your answer",
+    "clear": "Delete my answer",
+    "cleared": "Answer deleted.",
+    "privacy": "Your answer stays on your device. It isn't sent anywhere."
   }
 }

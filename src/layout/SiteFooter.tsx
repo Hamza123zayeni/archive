@@ -13,8 +13,8 @@ export default async function SiteFooter() {
     <footer aria-label={t("label")} className="border-t border-text/10 bg-surface/40">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
-          <p className="font-display text-lg font-bold tracking-[0.2em] text-text">
-            HUMANITY 2046
+          <p className="font-display text-2xl text-text">
+            Archive 2046
           </p>
           <p className="mt-2 text-base text-muted">{t("tagline")}</p>
           <p className="mt-4 text-sm text-muted">{t("event")}</p>
