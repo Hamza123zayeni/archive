@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getDirection, isLocale, routing } from "@/src/i18n/routing";
 import SiteFooter from "@/src/layout/SiteFooter";
+import EchoFloatingCopilot from "@/src/features/echo/EchoFloatingCopilot";
 import "../globals.css";
 
 // Texte et interface : conçue pour la lisibilité (malvoyance).
@@ -71,6 +72,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
             {children}
           </div>
           <SiteFooter />
+          {/* Copilote Écho : bouton flottant sur toutes les pages. */}
+          <EchoFloatingCopilot />
         </NextIntlClientProvider>
         {/* Zone d'annonce pour les lecteurs d'écran (voir src/lib/announce.ts). */}
         <div id="annonces" role="status" aria-live="polite" className="sr-only" />
