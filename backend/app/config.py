@@ -18,27 +18,26 @@ MAX_INPUT_CHARS = 300
 MAX_HISTORY_TURNS = 4
 MAX_CALLS_PER_WINDOW = 10
 WINDOW_MINUTES = 10
-MAX_OUTPUT_TOKENS = 320
+MAX_OUTPUT_TOKENS = 512
 
 
 def get_ai_runtime() -> dict[str, str | bool]:
-    api_key = (
-        os.getenv("AI_API_KEY", "").strip()
-        or os.getenv("GEMINI_API_KEY", "").strip()
-    )
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    generic_key = os.getenv("AI_API_KEY", "").strip()
+    api_key = gemini_key or generic_key
     enabled = os.getenv("ECHO_ENABLED", "true").strip().lower() != "false"
     provider = os.getenv("AI_PROVIDER", "").strip().lower()
 
     if not provider and api_key:
-        if api_key.startswith("sk-ant-"):
-            provider = "anthropic"
-        elif api_key.startswith("AIza"):
+        if gemini_key or api_key.startswith("AIza"):
             provider = "gemini"
+        elif api_key.startswith("sk-ant-"):
+            provider = "anthropic"
         else:
             provider = "openai"
 
     if provider == "gemini":
-        default_model = "gemini-2.5-flash"
+        default_model = os.getenv("GEMINI_MODEL", "").strip() or "gemini-2.5-flash"
     elif provider == "anthropic":
         default_model = "claude-haiku-4-5-20251001"
     else:
@@ -51,7 +50,7 @@ def get_ai_runtime() -> dict[str, str | bool]:
         "api_key": api_key,
         "enabled": enabled,
         "has_key": bool(api_key),
-        "provider": provider or "local",
+        "provider": provider or "gemini",
         "model": model if (api_key and enabled) else "Repli Python TF-IDF local",
         "base_url": base_url,
     }

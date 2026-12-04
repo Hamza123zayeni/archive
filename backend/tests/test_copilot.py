@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -9,6 +10,7 @@ BACKEND_ROOT = Path(__file__).resolve().parent.parent
 if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
 
+import app.ai_provider as ai_provider  # noqa: E402
 from main import app  # noqa: E402
 
 client = TestClient(app)
@@ -81,3 +83,57 @@ def test_exhibitions_endpoint():
     assert res.status_code == 200
     data = res.json()
     assert len(data["exhibitions"]) == 6
+
+
+def test_gemini_structured_output_sanitization_and_cache(monkeypatch, tmp_path):
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaFakeKeyForPytestOnly123456")
+    monkeypatch.setenv("ECHO_ENABLED", "true")
+
+    # Isole la base SQLite pour ce test.
+    from app.store import EchoSQLiteStore
+
+    isolated_store = EchoSQLiteStore(db_path=tmp_path / "test_echo.db")
+    monkeypatch.setattr(ai_provider, "EchoSQLiteStore", lambda: isolated_store)
+    monkeypatch.setattr("main.service.store", isolated_store)
+
+    def fake_gemini(api_key: str, model: str, user_prompt: str) -> str:
+        assert api_key == "AIzaFakeKeyForPytestOnly123456"
+        assert "gemini-2.5-flash" in model
+        return json.dumps(
+            {
+                "reply": "Le télescope James Webb observe en infrarouge depuis 2022.",
+                "certainty": "verified",
+                "limitNote": "Réponse basée uniquement sur la fiche James Webb.",
+                "exhibitIds": ["james-webb", "id-hallucine-inexistant"],
+            }
+        )
+
+    monkeypatch.setattr(ai_provider, "_call_gemini_sync", fake_gemini)
+
+    first = client.post(
+        "/api/echo/copilot",
+        json={
+            "message": "Parle-moi du télescope James Webb en 2022",
+            "sessionId": "pytest-gemini-session",
+        },
+    )
+    assert first.status_code == 200
+    d1 = first.json()
+    assert d1["mode"] == "ai"
+    assert d1["callsUsed"] == 1
+    assert "gemini-2.5-flash" in d1["model"]
+    # L'identifiant inexistant doit avoir été filtré côté serveur.
+    assert [c["id"] for c in d1["citations"]] == ["james-webb"]
+
+    # Deuxième appel identique : doit venir du cache SQLite (0 appel IA).
+    second = client.post(
+        "/api/echo/copilot",
+        json={
+            "message": "Parle-moi du télescope James Webb en 2022",
+            "sessionId": "pytest-gemini-session",
+        },
+    )
+    assert second.status_code == 200
+    d2 = second.json()
+    assert d2["mode"] == "cache"
+    assert d2["callsUsed"] == 0

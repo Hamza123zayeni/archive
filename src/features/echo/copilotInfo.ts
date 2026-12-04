@@ -38,7 +38,7 @@ export const COPILOT_LIMITS = {
   maxHistoryTurns: 4,
   maxCallsPerWindow: 10,
   windowMinutes: 10,
-  maxOutputTokens: 320,
+  maxOutputTokens: 512,
 } as const;
 
 export const JURY_SCENARIOS: JuryScenario[] = [

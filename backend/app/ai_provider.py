@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-from typing import Any
+import logging
+from typing import Any, Literal
 
 import anyio
 import httpx
+from pydantic import BaseModel
 
 from .config import (
     MAX_CALLS_PER_WINDOW,
@@ -17,6 +19,8 @@ from .fallback import build_fallback_response
 from .grounding import MuseumCatalog, normalize_text
 from .store import EchoSQLiteStore
 
+logger = logging.getLogger("echo.ai")
+
 SYSTEM_PROMPT = """You are Écho, the curator copilot of HUMANITY 2046, a virtual museum preserving verified human achievements from 2006 to 2026 (in a 2046 storytelling frame).
 You are NOT a general-purpose chatbot. Your sole concrete purpose is to help visitors locate, understand, and verify achievements in the museum archive, and guide them to the right room or timeline entry.
 
@@ -27,13 +31,20 @@ STRICT RULES:
    - If the user asks about something NOT in the provided <exhibit> blocks (e.g. events outside 2006–2026, unverified claims, personal/medical recipes, real-time news, stock prices, weather), state clearly what is missing or contradicted by the archive and mark certainty as "out_of_scope" or "partial".
    - Never pretend a fictional or false premise (like a crewed Mars landing in 2024) happened.
    - Never provide medical, biological, or dangerous DIY instructions.
-4. Output STRICT JSON with this exact shape and no extra text:
+4. Output STRICT JSON with this exact shape:
 {
   "reply": "Clear plain-text answer in French (max 120 words).",
   "certainty": "verified" | "partial" | "out_of_scope",
   "limitNote": "One short transparent sentence in French explaining the scope, source basis, or uncertainty.",
   "exhibitIds": ["valid-id-from-context"]
 }"""
+
+
+class CopilotModelOutput(BaseModel):
+    reply: str
+    certainty: Literal["verified", "partial", "out_of_scope"]
+    limitNote: str
+    exhibitIds: list[str]
 
 
 def _extract_json(raw: str) -> dict[str, Any] | None:
@@ -61,6 +72,8 @@ def _call_gemini_sync(api_key: str, model: str, user_prompt: str) -> str:
             max_output_tokens=MAX_OUTPUT_TOKENS,
             temperature=0.2,
             response_mime_type="application/json",
+            response_schema=CopilotModelOutput,
+            thinking_config=types.ThinkingConfig(thinking_budget=0),
         ),
     )
     return response.text or ""
@@ -134,7 +147,7 @@ async def _call_openai_compat(
 
 
 class EchoCopilotService:
-    """Service Python du copilote IA Écho : ancrage TF-IDF, SQLite et repli sûr."""
+    """Service Python du copilote IA Écho : ancrage TF-IDF, SQLite et Gemini."""
 
     def __init__(self, catalog: MuseumCatalog, store: EchoSQLiteStore) -> None:
         self.catalog = catalog
@@ -204,7 +217,7 @@ class EchoCopilotService:
             reason = (
                 "IA désactivée (ECHO_ENABLED=false)"
                 if not rt["enabled"]
-                else "Backend Python local sans clé API"
+                else "Aucune clé Gemini / IA configurée — mode dégradé Python"
             )
             return build_fallback_response(
                 self.catalog, message, remaining, reason, room_id
@@ -314,7 +327,8 @@ class EchoCopilotService:
                 self.store.set_cached(key, payload)
 
             return payload
-        except Exception:
+        except Exception as exc:
+            logger.warning("Appel LLM (%s) en échec (%s), bascule sur le repli TF-IDF.", provider, type(exc).__name__)
             return build_fallback_response(
                 self.catalog,
                 message,

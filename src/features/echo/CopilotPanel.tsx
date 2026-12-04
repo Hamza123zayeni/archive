@@ -229,7 +229,9 @@ export default function CopilotPanel({
               aria-hidden="true"
               className={`size-2 rounded-full ${aiReady ? "bg-accent" : "bg-muted"}`}
             />
-            {aiReady ? "IA serveur active" : "Mode dégradé local (sans IA)"}
+            {aiReady
+              ? `IA active · ${status?.modelLabel ?? "Gemini"}`
+              : "Mode dégradé local (sans IA)"}
           </span>
 
           <button

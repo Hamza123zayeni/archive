@@ -48,27 +48,59 @@ export type ServerAIStatus = {
   windowMinutes: number;
 };
 
-export function getServerAIStatus(): ServerAIStatus {
-  const apiKey = (process.env.AI_API_KEY ?? "").trim();
+function resolveRuntime() {
+  const geminiKey = (process.env.GEMINI_API_KEY ?? "").trim();
+  const genericKey = (process.env.AI_API_KEY ?? "").trim();
+  const apiKey = geminiKey || genericKey;
   const enabled = process.env.ECHO_ENABLED !== "false";
-  const hasKey = apiKey.length > 0;
-  const provider = (process.env.AI_PROVIDER ?? "").trim().toLowerCase();
-  const isAnthropic =
-    provider === "anthropic" || (!provider && apiKey.startsWith("sk-ant-"));
-  const defaultModel = isAnthropic ? "claude-haiku-4-5-20251001" : "gpt-4o-mini";
+  let provider = (process.env.AI_PROVIDER ?? "").trim().toLowerCase();
+
+  if (!provider && apiKey) {
+    if (geminiKey || apiKey.startsWith("AIza")) {
+      provider = "gemini";
+    } else if (apiKey.startsWith("sk-ant-")) {
+      provider = "anthropic";
+    } else {
+      provider = "openai";
+    }
+  }
+
+  const defaultModel =
+    provider === "gemini"
+      ? (process.env.GEMINI_MODEL ?? "").trim() || "gemini-2.5-flash"
+      : provider === "anthropic"
+        ? "claude-haiku-4-5-20251001"
+        : "gpt-4o-mini";
   const model = (process.env.AI_MODEL ?? "").trim() || defaultModel;
 
   return {
-    aiConfigured: hasKey,
+    apiKey,
+    hasKey: apiKey.length > 0,
     enabled,
-    providerLabel: !hasKey
-      ? "Mode archive locale (aucune clé API configurée)"
-      : isAnthropic
+    provider: provider || "gemini",
+    model,
+    baseUrl: (process.env.AI_BASE_URL ?? "").trim(),
+  };
+}
+
+export function getServerAIStatus(): ServerAIStatus {
+  const rt = resolveRuntime();
+
+  const providerLabel = !rt.hasKey
+    ? "Mode archive locale (aucune clé API configurée)"
+    : rt.provider === "gemini"
+      ? "Google Gemini (Next.js serveur)"
+      : rt.provider === "anthropic"
         ? "Anthropic Messages API (côté serveur)"
-        : process.env.AI_BASE_URL
+        : rt.baseUrl
           ? "API compatible OpenAI / Azure (côté serveur)"
-          : "OpenAI Chat Completions (côté serveur)",
-    modelLabel: hasKey && enabled ? model : "Repli déterministe local",
+          : "OpenAI Chat Completions (côté serveur)";
+
+  return {
+    aiConfigured: rt.hasKey,
+    enabled: rt.enabled,
+    providerLabel,
+    modelLabel: rt.hasKey && rt.enabled ? rt.model : "Repli déterministe local",
     backendStorage: getBackendStorageLabel(),
     totalExhibits: getExhibitions().length,
     totalRooms: getRooms().length,
@@ -100,28 +132,69 @@ async function callModel(
   exhibitsContext: string,
   roomLabel?: string,
 ): Promise<{ text: string; model: string }> {
-  const apiKey = (process.env.AI_API_KEY ?? "").trim();
-  const provider = (process.env.AI_PROVIDER ?? "").trim().toLowerCase();
-  const isAnthropic =
-    provider === "anthropic" || (!provider && apiKey.startsWith("sk-ant-"));
+  const rt = resolveRuntime();
   const systemPrompt = buildEchoSystemPrompt();
-  const locationHint = roomLabel ? `\nContexte de visite : le visiteur consulte la salle « ${roomLabel} ».` : "";
+  const locationHint = roomLabel
+    ? `\nContexte de visite : le visiteur consulte la salle « ${roomLabel} ».`
+    : "";
   const userMessage = `Archives disponibles (<exhibit> uniquement) :\n${exhibitsContext}${locationHint}\n\nQuestion du visiteur : ${query}`;
 
-  if (isAnthropic) {
-    const model =
-      (process.env.AI_MODEL ?? "").trim() || "claude-haiku-4-5-20251001";
-    const baseUrl =
-      (process.env.AI_BASE_URL ?? "").trim() || "https://api.anthropic.com";
+  if (rt.provider === "gemini") {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(rt.model)}:generateContent`;
+    const contents = [
+      ...history.map((turn) => ({
+        role: turn.role === "assistant" ? "model" : "user",
+        parts: [{ text: turn.content }],
+      })),
+      { role: "user", parts: [{ text: userMessage }] },
+    ];
+
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-goog-api-key": rt.apiKey,
+      },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: systemPrompt }] },
+        contents,
+        generationConfig: {
+          maxOutputTokens: COPILOT_LIMITS.maxOutputTokens,
+          temperature: 0.2,
+          responseMimeType: "application/json",
+          thinkingConfig: { thinkingBudget: 0 },
+        },
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (!res.ok) {
+      throw new Error(`Gemini HTTP ${res.status}`);
+    }
+
+    const data = (await res.json()) as {
+      candidates?: Array<{
+        content?: { parts?: Array<{ text?: string }> };
+      }>;
+    };
+    const text =
+      data.candidates?.[0]?.content?.parts
+        ?.map((p) => p.text ?? "")
+        .join("\n") ?? "";
+    return { text, model: rt.model };
+  }
+
+  if (rt.provider === "anthropic") {
+    const baseUrl = rt.baseUrl || "https://api.anthropic.com";
     const res = await fetch(`${baseUrl.replace(/\/$/, "")}/v1/messages`, {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "x-api-key": apiKey,
+        "x-api-key": rt.apiKey,
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model,
+        model: rt.model,
         max_tokens: COPILOT_LIMITS.maxOutputTokens,
         system: systemPrompt,
         messages: [
@@ -145,20 +218,18 @@ async function callModel(
         .map((block) => block.text)
         .join("\n") ?? "";
 
-    return { text, model };
+    return { text, model: rt.model };
   }
 
-  const model = (process.env.AI_MODEL ?? "").trim() || "gpt-4o-mini";
-  const baseUrl =
-    (process.env.AI_BASE_URL ?? "").trim() || "https://api.openai.com/v1";
+  const baseUrl = rt.baseUrl || "https://api.openai.com/v1";
   const res = await fetch(`${baseUrl.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      authorization: `Bearer ${apiKey}`,
+      authorization: `Bearer ${rt.apiKey}`,
     },
     body: JSON.stringify({
-      model,
+      model: rt.model,
       max_tokens: COPILOT_LIMITS.maxOutputTokens,
       temperature: 0.2,
       messages: [
@@ -178,7 +249,7 @@ async function callModel(
     choices?: Array<{ message?: { content?: string } }>;
   };
   const text = data.choices?.[0]?.message?.content ?? "";
-  return { text, model };
+  return { text, model: rt.model };
 }
 
 export async function runEchoCopilot(params: {
@@ -217,7 +288,7 @@ export async function runEchoCopilot(params: {
       remaining,
       !status.enabled
         ? "IA désactivée (ECHO_ENABLED=false)"
-        : "Backend local sans clé API",
+        : "Aucune clé Gemini / IA configurée",
       roomId,
     );
   }
