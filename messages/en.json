@@ -223,5 +223,117 @@
     "go": "Go",
     "jumpHeading": "Travelling to 2046",
     "jumping": "Time jump in progress"
+  },
+  "Journey": {
+    "label": "guided journey",
+    "stepsLabel": "Journey steps",
+    "stepOf": "Step {current} of {total}",
+    "start": "Follow Écho",
+    "prev": "Previous step",
+    "next": "Next step",
+    "restart": "Start the journey again",
+    "leave": "Leave the journey and visit without 3D",
+    "keysHint": "Left and right arrows: change step.",
+    "no3d": "The 3D view isn't available on this device. The journey continues in text, with nothing missing.",
+    "event": {
+      "name": "Nuit de l'Info 2026",
+      "edition": "20th edition",
+      "story": "Tonight, students code until morning. This museum was born on one of those nights.",
+      "countdown": "Projects due in {hours} h {minutes} min",
+      "over": "The night is over. Thank you, Nuitudiants!"
+    },
+    "arrival": {
+      "short": "Arrival",
+      "title": "Welcome to 2046",
+      "echo": [
+        "Oh… you're finally here. Welcome to 2046.",
+        "I'm Écho, the keeper of human memory. I'm the one who brought you here, a little by accident.",
+        "Follow me: I'll show you what the archive keeps."
+      ],
+      "body": "A museum of humanity's achievements, from 2006 to 2046: what they changed, for whom, and at what cost."
+    },
+    "memory": {
+      "short": "Memory",
+      "title": "Memories are fading",
+      "echo": [
+        "Here's the problem.",
+        "When nobody visits a memory, it fades. When someone cares for it, it comes back."
+      ],
+      "body": "Every exhibit has a legibility. It drops over time and rises when you look, listen or answer a question. Nothing is ever lost for good.",
+      "gauge": "Legibility of this memory: {value}%",
+      "restore": "Restore this memory",
+      "restored": "Memory restored, +{gain}%",
+      "full": "Memory fully restored",
+      "hint": "You can also click the memory in the scene."
+    },
+    "rooms": {
+      "short": "Rooms",
+      "title": "Seven rooms",
+      "echo": [
+        "The archive has seven rooms, one for each big question.",
+        "Pick one: I'll show you its entrance."
+      ],
+      "body": "Each room brings together real achievements and souvenirs from the future around one theme.",
+      "choose": "Pick a room to take a closer look.",
+      "enter": "Enter this room",
+      "soon": "Room in preparation"
+    },
+    "time": {
+      "short": "Time",
+      "title": "Forty years of memory",
+      "echo": [
+        "Slide through time.",
+        "Before 2026, everything is real and sourced. After, these are possibilities, paler."
+      ],
+      "slider": "Choose a year",
+      "count": "{count, plural, one {# exhibit} other {# exhibits}} in {year}:",
+      "none": "No exhibit that year. Try another year.",
+      "today": "2026, today: the border between what happened and what could happen.",
+      "future": "After 2026: souvenirs from the future. Fiction built on real trends, always labelled as such.",
+      "link": "Browse the whole timeline"
+    },
+    "ripple": {
+      "short": "Links",
+      "title": "A discovery never comes alone",
+      "echo": [
+        "Watch what happens when you touch a memory.",
+        "The ripple starts from it and reaches other fields."
+      ],
+      "body": "Take CRISPR-Cas9, a tool for editing DNA presented in 2012. It changed far more than genetics.",
+      "fieldsTitle": "What CRISPR touched",
+      "fields": [
+        "Medicine",
+        "Agriculture",
+        "Biology research",
+        "Debates about ethics"
+      ],
+      "launch": "Send the ripple",
+      "link": "Follow the ripple effect"
+    },
+    "future": {
+      "short": "Future",
+      "title": "Souvenirs from the future",
+      "echo": [
+        "After 2026, I won't show you the future. I'll show you futures.",
+        "Some are inspiring, others worrying. Our choices today decide which ones arrive."
+      ],
+      "body": "Every souvenir from the future is fiction, built on real trends. It always carries its stamp, so it's never mistaken for fact.",
+      "stamp": "Souvenir from the future",
+      "link": "Enter the unwritten future"
+    },
+    "depart": {
+      "short": "Departure",
+      "title": "Your choice",
+      "echo": [
+        "Now you know how the archive works.",
+        "I can guide you, or you can go alone. You can change your mind at any time."
+      ],
+      "guided": "Guided tour",
+      "guidedText": "Écho picks a route and tells you about each stop.",
+      "free": "Explore freely",
+      "freeText": "The rooms in any order, by theme or by year.",
+      "museum": "Enter the 3D museum",
+      "question": "And on your way back to 2026, one question: what will visitors in 2046 say we did with the chances we had?"
+    }
   }
 }

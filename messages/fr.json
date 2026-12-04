@@ -223,5 +223,117 @@
     "go": "Partir",
     "jumpHeading": "Voyage vers 2046",
     "jumping": "Saut dans le temps en cours"
+  },
+  "Journey": {
+    "label": "voyage guidé",
+    "stepsLabel": "Étapes du voyage",
+    "stepOf": "Étape {current} sur {total}",
+    "start": "Suivre Écho",
+    "prev": "Étape précédente",
+    "next": "Étape suivante",
+    "restart": "Recommencer le voyage",
+    "leave": "Quitter le voyage et visiter sans 3D",
+    "keysHint": "Flèches gauche et droite : changer d'étape.",
+    "no3d": "La vue 3D n'est pas disponible sur cet appareil. Le voyage continue en texte, sans rien perdre.",
+    "event": {
+      "name": "Nuit de l'Info 2026",
+      "edition": "20e édition",
+      "story": "Cette nuit, des étudiants codent jusqu'au matin. Ce musée est né de l'une de ces nuits.",
+      "countdown": "Rendu des projets dans {hours} h {minutes} min",
+      "over": "La nuit est finie. Merci, Nuitudiants !"
+    },
+    "arrival": {
+      "short": "Arrivée",
+      "title": "Bienvenue en 2046",
+      "echo": [
+        "Oh… vous voilà enfin. Bienvenue en 2046.",
+        "Je suis Écho, la gardienne de la mémoire humaine. C'est moi qui vous ai fait venir, un peu par accident.",
+        "Suivez-moi : je vais vous montrer ce que l'archive garde."
+      ],
+      "body": "Un musée des réussites de l'humanité, de 2006 à 2046 : ce qu'elles ont changé, pour qui, et à quel prix."
+    },
+    "memory": {
+      "short": "La mémoire",
+      "title": "Les souvenirs s'effacent",
+      "echo": [
+        "Voici le problème.",
+        "Quand personne ne visite un souvenir, il pâlit. Quand quelqu'un s'en occupe, il revient."
+      ],
+      "body": "Chaque exposition a une lisibilité. Elle baisse avec le temps et remonte quand vous regardez, écoutez ou répondez à une question. Rien n'est jamais perdu pour de bon.",
+      "gauge": "Lisibilité de ce souvenir : {value} %",
+      "restore": "Restaurer ce souvenir",
+      "restored": "Souvenir restauré, +{gain} %",
+      "full": "Souvenir entièrement restauré",
+      "hint": "Vous pouvez aussi cliquer sur le souvenir, dans la scène."
+    },
+    "rooms": {
+      "short": "Les salles",
+      "title": "Sept salles",
+      "echo": [
+        "L'archive a sept salles, une par grande question.",
+        "Choisissez-en une : je vous en montre l'entrée."
+      ],
+      "body": "Chaque salle regroupe des réussites réelles et des souvenirs du futur autour d'un même thème.",
+      "choose": "Choisissez une salle pour la regarder de plus près.",
+      "enter": "Entrer dans cette salle",
+      "soon": "Salle en préparation"
+    },
+    "time": {
+      "short": "Le temps",
+      "title": "Quarante ans de mémoire",
+      "echo": [
+        "Faites glisser le temps.",
+        "Avant 2026, tout est réel et sourcé. Après, ce sont des possibles, plus pâles."
+      ],
+      "slider": "Choisir une année",
+      "count": "{count, plural, one {# exposition} other {# expositions}} en {year} :",
+      "none": "Aucune exposition cette année-là. Essayez une autre année.",
+      "today": "2026, aujourd'hui : la frontière entre ce qui est arrivé et ce qui pourrait arriver.",
+      "future": "Après 2026 : des souvenirs du futur. De la fiction, construite sur des tendances réelles, et toujours signalée comme telle.",
+      "link": "Parcourir toute la chronologie"
+    },
+    "ripple": {
+      "short": "Les liens",
+      "title": "Une découverte n'arrive jamais seule",
+      "echo": [
+        "Regardez ce qui se passe quand on touche un souvenir.",
+        "L'onde part de lui et atteint d'autres domaines."
+      ],
+      "body": "Prenez CRISPR-Cas9, un outil pour modifier l'ADN présenté en 2012. Il a changé bien plus que la génétique.",
+      "fieldsTitle": "Ce que CRISPR a touché",
+      "fields": [
+        "La médecine",
+        "L'agriculture",
+        "La recherche en biologie",
+        "Les débats sur l'éthique"
+      ],
+      "launch": "Lancer l'onde",
+      "link": "Suivre l'effet d'entraînement"
+    },
+    "future": {
+      "short": "Le futur",
+      "title": "Souvenirs du futur",
+      "echo": [
+        "Après 2026, je ne vous montre pas l'avenir. Je vous montre des avenirs.",
+        "Certains donnent envie, d'autres inquiètent. Nos choix d'aujourd'hui décident lesquels arriveront."
+      ],
+      "body": "Chaque souvenir du futur est une fiction, construite sur des tendances réelles. Il porte toujours son tampon, pour ne jamais être pris pour un fait.",
+      "stamp": "Souvenir du futur",
+      "link": "Entrer dans le futur non écrit"
+    },
+    "depart": {
+      "short": "Départ",
+      "title": "À vous de choisir",
+      "echo": [
+        "Vous savez maintenant comment marche l'archive.",
+        "Je vous guide, ou vous partez seul. Vous pourrez changer d'avis à tout moment."
+      ],
+      "guided": "Visite guidée",
+      "guidedText": "Écho choisit un parcours et vous raconte chaque étape.",
+      "free": "Explorer librement",
+      "freeText": "Les salles dans l'ordre que vous voulez, par thème ou par année.",
+      "museum": "Entrer dans le musée en 3D",
+      "question": "Et en rentrant en 2026, une question : que diront les visiteurs de 2046 de ce que nous avons fait des chances que nous avions ?"
+    }
   }
 }
