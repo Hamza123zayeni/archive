@@ -76,6 +76,7 @@ const readWide = () => window.matchMedia("(min-width: 48rem)").matches;
 export default function Journey({ header, exhibits, museum3DReady }: Props) {
   const t = useTranslations("Journey");
   const te = useTranslations("Echo");
+  const tm = useTranslations("Memory");
   const locale = useLocale();
   const webglOk = useSyncExternalStore(noop, hasWebGL, () => false);
   const reduced = useSyncExternalStore(subscribeMotion, readReduced, () => true);
@@ -163,6 +164,7 @@ export default function Journey({ header, exhibits, museum3DReady }: Props) {
             restored={restored}
             rippleKey={rippleKey}
             yearCounts={yearCounts}
+            exhibits={exhibits}
             reduced={reduced}
             layout={wide ? "side" : "bottom"}
             onRestore={restore}
@@ -196,7 +198,7 @@ export default function Journey({ header, exhibits, museum3DReady }: Props) {
                 className="h-20 w-16 shrink-0 rounded-sm border border-text/25 object-cover"
               />
               <div className="min-w-0">
-                <p className="font-display text-lg leading-none">Écho</p>
+                <p className="font-display text-lg leading-none">{tm("echoName")}</p>
                 <p className="text-sm text-muted">{te("role")}</p>
                 <div key={station} className="dialogue mt-2 flex flex-col gap-1.5 text-base leading-snug md:text-lg">
                   {echoLines.map((line, i) => (

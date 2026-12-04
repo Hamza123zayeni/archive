@@ -335,5 +335,326 @@
       "museum": "Enter the 3D museum",
       "question": "And on your way back to 2026, one question: what will visitors in 2046 say we did with the chances we had?"
     }
+  },
+  "Memory": {
+    "restore": "Restore this memory",
+    "restored": "Memory restored, +{gain}%",
+    "full": "This memory is already fully restored.",
+    "legibility": "Legibility of this memory: {value}%",
+    "legibilityUnknown": "Legibility of this memory: calculating",
+    "fadeNote": "Only the image fades. The text always stays readable.",
+    "credit": "Credit",
+    "provenance": {
+      "photo": "Authentic photograph",
+      "science": "Scientific image",
+      "reconstruction": "Simplified reconstruction"
+    },
+    "newTab": "opens in a new tab",
+    "questionLabel": "A question for 2046",
+    "answer": "Leave my answer",
+    "sourcesKicker": "Sources",
+    "sourcesTitle": "Where this information comes from",
+    "backToRoom": "Back to the room: {room}",
+    "echoName": "Echo"
+  },
+  "Memories": {
+    "jwst": {
+      "title": "The James Webb Space Telescope",
+      "meta": [
+        "Launched on 25 December 2021",
+        "From Kourou, French Guiana, on an Ariane 5 rocket",
+        "NASA, the European Space Agency and the Canadian Space Agency"
+      ],
+      "echo": "Look closely at this image: these are stars being born. Nobody had seen them like this before 2022.",
+      "heroAlt": "The “Cosmic Cliffs” of the Carina Nebula seen by Webb: a landscape of orange and brown gas under a blue sky scattered with stars.",
+      "story": {
+        "kicker": "What happened",
+        "title": "A golden mirror folded inside a rocket",
+        "paragraphs": [
+          "On 25 December 2021, an Ariane 5 rocket lifts off from Kourou, in French Guiana. It carries the largest telescope ever sent into space, built by NASA, the European Space Agency and the Canadian Space Agency.",
+          "Its mirror is 6.5 metres across: too big for a rocket. So it travels folded, like origami, and unfolds in space during the journey. A month later, Webb arrives 1.5 million kilometres from Earth.",
+          "Webb observes in infrared: it picks up the heat of distant objects, even through dust. Its first colour images are released in July 2022."
+        ],
+        "launchCaption": "Ariane 5 lifts off with Webb on board, 25 December 2021, at the Guiana Space Centre in Kourou.",
+        "launchAlt": "An Ariane 5 rocket rises on a great white flame, under a cloudy sky, between the towers of the launch pad."
+      },
+      "explore": {
+        "kicker": "Explore",
+        "title": "Eighteen mirrors and a sunshield",
+        "modelLabel": "3D model of the James Webb telescope: the primary mirror made of 18 golden hexagons, the secondary mirror and the five-layer sunshield.",
+        "modelNote": "Simplified model, built in code. It dissolves as the memory fades: exploring it restores it.",
+        "facts": [
+          {
+            "value": "6.5 m",
+            "label": "Diameter of the primary mirror"
+          },
+          {
+            "value": "18",
+            "label": "Hexagonal beryllium segments, coated in gold"
+          },
+          {
+            "value": "5",
+            "label": "Sunshield layers, as big as a tennis court"
+          },
+          {
+            "value": "−220 °C",
+            "label": "The telescope works below this temperature"
+          }
+        ]
+      },
+      "map": {
+        "kicker": "Cartography",
+        "title": "The journey to L2",
+        "intro": "Webb does not orbit Earth. It orbits the L2 point, 1.5 million kilometres away, on the side facing away from the Sun. From there, the Sun, Earth and Moon stay on the same side: a single sunshield hides them all, and the telescope stays cold.",
+        "svgTitle": "Webb's journey from Earth to the L2 point",
+        "svgDesc": "Earth, the Moon's orbit at 384,400 km, and the L2 point at 1.5 million km, all to the same scale. The Sun, not to scale, is on the left. Webb's path leaves Earth and joins a large loop around L2.",
+        "sun": "Sun (not to scale, 150 million km away)",
+        "moon": "Moon",
+        "earth": "Earth",
+        "l2": "L2 point",
+        "distance": "1.5 million km",
+        "scaleNote": "Earth, Moon and L2 to the same scale; Sun not to scale; path simplified.",
+        "prev": "Previous step",
+        "next": "Next step",
+        "steps": {
+          "launch": {
+            "date": "25 December 2021",
+            "title": "Lift-off",
+            "text": "An Ariane 5 rocket lifts off from Kourou, French Guiana. Webb travels folded inside the nose cone."
+          },
+          "sunshield": {
+            "date": "4 January 2022",
+            "title": "The sunshield is tensioned",
+            "text": "Its five layers, as thin as a human hair, are unfolded and pulled taut. They protect the telescope from the Sun's heat."
+          },
+          "mirror": {
+            "date": "8 January 2022",
+            "title": "The mirror opens",
+            "text": "The two wings of the primary mirror unfold. The 18 segments finally form a single 6.5-metre mirror."
+          },
+          "l2": {
+            "date": "24 January 2022",
+            "title": "Arrival around L2",
+            "text": "After a month of travel, Webb settles into a large looping orbit around the L2 point."
+          },
+          "firstImages": {
+            "date": "12 July 2022",
+            "title": "First images",
+            "text": "After months of fine-tuning, the first colour images are released, including the first deep field."
+          },
+          "today": {
+            "date": "Today",
+            "title": "Still watching",
+            "text": "Webb circles L2 about every six months, and keeps observing, sheltered by its sunshield."
+          }
+        }
+      },
+      "seen": {
+        "kicker": "What Webb saw",
+        "title": "Further away, and further back",
+        "deepField": {
+          "text": "Webb's first deep field (galaxy cluster SMACS 0723), released on 12 July 2022: thousands of galaxies in a patch of sky the size of a grain of sand held at arm's length.",
+          "alt": "A black background covered with thousands of galaxies, small white, orange and golden specks; some are stretched into arcs around a central cluster."
+        },
+        "ring": {
+          "text": "The Southern Ring Nebula (NGC 3132), about 2,500 light-years away: layers of gas thrown off by a dying star.",
+          "alt": "A ring of pale blue gas surrounded by orange filaments, with a bright star at its centre, on a black background."
+        }
+      },
+      "ripple": {
+        "kicker": "Ripple effect",
+        "title": "What Webb changed",
+        "items": [
+          {
+            "kind": "Direct influence",
+            "title": "The first galaxies",
+            "text": "Webb sees galaxies as they were a few hundred million years after the Big Bang. Researchers are revising their models of how galaxies form."
+          },
+          {
+            "kind": "Direct influence",
+            "title": "The air of other worlds",
+            "text": "In 2022, Webb clearly detects carbon dioxide in the atmosphere of an exoplanet, WASP-39 b. We can now study the air of planets around other stars."
+          },
+          {
+            "kind": "Shared foundation",
+            "title": "Shared science",
+            "text": "Three space agencies and hundreds of organisations in 14 countries. Webb's data are later opened to researchers around the world."
+          },
+          {
+            "kind": "Path to the future",
+            "title": "Looking for life",
+            "text": "Analysing the atmospheres of rocky planets could one day help spot signs of life. It is a possibility, not a result."
+          }
+        ],
+        "link": "Follow Webb's ripple effect"
+      },
+      "limits": {
+        "kicker": "Limits and questions",
+        "title": "Twenty years and billions",
+        "paragraphs": [
+          "Webb cost about 10 billion dollars. Its launch, first planned for around 2007, was postponed many times, and a US congressional committee proposed cancelling it in 2011.",
+          "Its name was also debated: James Webb led NASA in the 1960s. After a historical investigation, NASA kept the name; some astronomers still ask for it to be changed."
+        ],
+        "question": "What is worth waiting twenty years and spending billions for?"
+      },
+      "sources": [
+        {
+          "label": "NASA: the Webb mission",
+          "url": "https://science.nasa.gov/mission/webb/"
+        },
+        {
+          "label": "ESA/Webb: images and releases",
+          "url": "https://esawebb.org/"
+        },
+        {
+          "label": "STScI: Webb's first deep field",
+          "url": "https://webbtelescope.org/contents/media/images/2022/038/01G7JGTH21B5GN9VCYAHBXKSD1"
+        },
+        {
+          "label": "NASA: carbon dioxide in the atmosphere of WASP-39 b",
+          "url": "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"
+        }
+      ]
+    },
+    "crispr": {
+      "title": "CRISPR-Cas9 genetic scissors",
+      "meta": [
+        "June 2012, paper published in the journal Science",
+        "Emmanuelle Charpentier, Jennifer Doudna and their colleagues",
+        "Nobel Prize in Chemistry 2020"
+      ],
+      "echo": "It started as a weapon bacteria use against viruses. In 2012, two researchers realised it could become a tool to edit DNA.",
+      "story": {
+        "kicker": "What happened",
+        "title": "A bacterial defence turned into a tool",
+        "paragraphs": [
+          "Some bacteria defend themselves against viruses with a system called CRISPR. They keep a piece of the virus's DNA in memory, and a protein, Cas9, cuts any DNA that matches it.",
+          "In June 2012, Emmanuelle Charpentier, Jennifer Doudna and their colleagues publish a paper in the journal Science. They show that Cas9 can be programmed with a guide RNA to cut DNA at a chosen place.",
+          "Editing a gene becomes much simpler, faster and cheaper. Laboratories around the world take it up. In 2020, the two researchers receive the Nobel Prize in Chemistry."
+        ],
+        "structureCaption": "Actual structure of a Cas9 protein (grey) with its guide RNA (orange), bound to the target DNA (yellow), based on laboratory measurements (Protein Data Bank entry 5AXW).",
+        "structureAlt": "A large, bumpy grey protein wraps around an orange strand of RNA and a yellow strand of DNA; English labels read “Guide RNA” and “Target DNA”.",
+        "timeline": [
+          {
+            "date": "2012",
+            "text": "Paper in Science: Cas9 can be programmed to cut DNA."
+          },
+          {
+            "date": "2013",
+            "text": "First edits of human cell genomes with CRISPR."
+          },
+          {
+            "date": "2020",
+            "text": "Nobel Prize in Chemistry for Emmanuelle Charpentier and Jennifer Doudna."
+          },
+          {
+            "date": "2023",
+            "text": "Casgevy, the first CRISPR-based treatment, is authorised in the United Kingdom on 16 November."
+          }
+        ]
+      },
+      "lab": {
+        "kicker": "Explore",
+        "title": "Search, recognise, cut, repair",
+        "note": "Simplified 3D reconstruction, not to scale: real molecules are far more complex.",
+        "fallbackAlt": "Structure of a grey Cas9 protein bound to an orange strand of RNA and a yellow strand of DNA.",
+        "prev": "Previous step",
+        "next": "Next step",
+        "steps": {
+          "search": {
+            "title": "Search",
+            "text": "Cas9 (the coral shell) carries a guide RNA (gold). It slides along the DNA, looking for the sequence that matches its guide."
+          },
+          "recognize": {
+            "title": "Recognise",
+            "text": "When it finds the right sequence, the DNA opens. The guide RNA pairs with one of the two strands, base by base."
+          },
+          "cut": {
+            "title": "Cut",
+            "text": "Cas9 cuts both strands of the DNA, at one precise spot."
+          },
+          "repair": {
+            "title": "Repair",
+            "text": "Cas9 leaves and the cell repairs the cut. While repairing, it can switch a gene off, or insert a piece of DNA supplied by the researchers (gold)."
+          }
+        }
+      },
+      "genome": {
+        "kicker": "Cartography",
+        "title": "Where the first treatment acts",
+        "intro": "Our genome holds about 3 billion base pairs, spread over 23 pairs of chromosomes. To treat sickle cell disease, a blood disorder, researchers had to find the right place to cut.",
+        "choose": "Show on the map",
+        "disease": {
+          "button": "Where is the disease?",
+          "title": "The mutation that causes the disease",
+          "text": "Sickle cell disease comes from a mutation in the HBB gene, which makes adult haemoglobin. Red blood cells become deformed and block blood vessels."
+        },
+        "therapy": {
+          "button": "Where does the treatment act?",
+          "title": "The switch that Casgevy cuts",
+          "text": "Casgevy does not repair HBB. In the patient's blood stem cells, it cuts a switch of the BCL11A gene. Fetal haemoglobin, the kind made before birth, starts working again and makes up for it."
+        },
+        "link": "The cells are edited in a laboratory, then given back to the patient. It is not an embryo edit: it is not passed on to children.",
+        "svgLabel": "The 24 human chromosomes (1 to 22, X and Y), drawn at their relative lengths. The chosen chromosome is highlighted, with the location of the gene.",
+        "pickLabel": "Choose a chromosome to see its size",
+        "chromosome": "Chromosome",
+        "gene": "gene",
+        "length": "About {length} million base pairs."
+      },
+      "ripple": {
+        "kicker": "Ripple effect",
+        "title": "What CRISPR changed",
+        "items": [
+          {
+            "kind": "Direct influence",
+            "title": "Medicine",
+            "text": "Treatments for sickle cell disease and beta thalassaemia are authorised in 2023. Other trials target eye and liver diseases, and cancers."
+          },
+          {
+            "kind": "Direct influence",
+            "title": "Agriculture",
+            "text": "Plants edited with CRISPR, for example to resist disease better, are being developed. The rules governing them vary from country to country."
+          },
+          {
+            "kind": "Direct influence",
+            "title": "Biology research",
+            "text": "Switching a gene off to understand what it does becomes a routine experiment in laboratories."
+          },
+          {
+            "kind": "Indirect influence",
+            "title": "Ethical debates",
+            "text": "In 2018, the birth in China of babies whose DNA had been edited is condemned by the scientific community, and reopens the debate on limits."
+          }
+        ],
+        "link": "Follow CRISPR's ripple effect"
+      },
+      "limits": {
+        "kicker": "Limits and questions",
+        "title": "Cutting, yes. But where, and for whom?",
+        "paragraphs": [
+          "Cas9 can sometimes cut in the wrong place. The tool is improving, but these errors are closely monitored in every trial.",
+          "Casgevy costs about 2.2 million dollars per patient in the United States. Yet most people with sickle cell disease live in Africa, where this treatment remains out of reach."
+        ],
+        "question": "Who will decide what we are allowed to edit in living things?"
+      },
+      "sources": [
+        {
+          "label": "Nobel Prize in Chemistry 2020: press release",
+          "url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/"
+        },
+        {
+          "label": "Jinek et al., Science, 2012",
+          "url": "https://doi.org/10.1126/science.1225829"
+        },
+        {
+          "label": "MHRA: Casgevy authorised in the United Kingdom (16 November 2023)",
+          "url": "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
+        },
+        {
+          "label": "FDA: first gene therapies for sickle cell disease (8 December 2023)",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease"
+        }
+      ]
+    }
   }
 }

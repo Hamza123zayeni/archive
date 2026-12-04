@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { getArchiveLabel, getExhibition, getExhibitions, getRoom } from "@/src/data";
 import { Link } from "@/src/i18n/navigation";
 import SiteHeader from "@/src/layout/SiteHeader";
+import { memoryExperiences, memoryMessageKeys } from "@/src/memories";
 
 // Une page statique par exposition (et par langue, via le layout).
 export function generateStaticParams() {
@@ -13,9 +14,14 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/expositions/[id]">): Promise<Metadata> {
-  const { id } = await params;
+  const { id, locale } = await params;
   const exhibition = getExhibition(id);
   if (!exhibition) return {};
+  const memoryKey = memoryMessageKeys[id];
+  if (memoryKey) {
+    const t = await getTranslations({ locale, namespace: "Memories" });
+    return { title: `${t(`${memoryKey}.title`)} (${exhibition.year}) · Archive 2046` };
+  }
   return { title: `${exhibition.title} (${exhibition.year}) · Archive 2046`, description: exhibition.summary };
 }
 
@@ -28,6 +34,17 @@ export default async function ExhibitionPage({ params }: PageProps<"/[locale]/ex
   const { id } = await params;
   const exhibition = getExhibition(id);
   if (!exhibition) notFound();
+
+  // Souvenir avec sa propre expérience (photos, 3D, cartographie).
+  const Experience = memoryExperiences[id];
+  if (Experience) {
+    return (
+      <>
+        <SiteHeader />
+        <Experience />
+      </>
+    );
+  }
 
   const room = getRoom(exhibition.roomId);
   const t = await getTranslations("Exhibit");

@@ -6,8 +6,11 @@
 // de l'étape (aria-hidden sur le canevas).
 
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { useTexture } from "@react-three/drei";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { museumRooms } from "@/src/site/rooms";
+import { roomThemes } from "@/src/site/roomThemes";
 import {
   FIRST_YEAR,
   FUTURE_CENTER,
@@ -40,6 +43,8 @@ export type JourneySceneProps = {
   rippleKey: number;
   /** Nombre d'expositions réelles par année. */
   yearCounts: Record<number, number>;
+  /** Les vraies expositions, pour leurs vignettes dans le couloir du temps. */
+  exhibits: { id: string; year: number }[];
   reduced: boolean;
   /** "side" : le texte est à gauche (grand écran). "bottom" : il est en bas (téléphone). */
   layout: "side" | "bottom";
@@ -68,7 +73,7 @@ export default function JourneyScene(props: JourneySceneProps) {
         reduced={props.reduced}
         onSelect={props.onSelectRoom}
       />
-      <TimeCorridor year={props.year} counts={props.yearCounts} reduced={props.reduced} />
+      <TimeCorridor year={props.year} counts={props.yearCounts} exhibits={props.exhibits} reduced={props.reduced} />
       <RippleNetwork rippleKey={props.rippleKey} reduced={props.reduced} />
       <FutureShapes reduced={props.reduced} />
     </Canvas>
@@ -190,39 +195,70 @@ function TimeGate({ reduced }: { reduced: boolean }) {
   );
 }
 
-/* Étape 2 : un souvenir éparpillé, qui se reforme quand on le restaure. */
+/* Étape 2 : un vrai souvenir, l'image du télescope Webb, éparpillée en
+   points. Elle se recompose quand on la restaure, et reprend ses couleurs. */
+const MEMORY_IMAGE = "/images/vignettes/james-webb.webp";
+const MEMORY_GRID = 56;
+const MEMORY_SIZE = 3.4;
+
 function MemoryCore({ restored, reduced, onRestore }: { restored: number; reduced: boolean; onRestore: () => void }) {
   const points = useRef<THREE.Points>(null);
   const material = useRef<THREE.PointsMaterial>(null);
-  const shell = useRef<THREE.MeshBasicMaterial>(null);
   const progress = useRef(restored);
   const flash = useRef(0);
   const last = useRef(restored);
 
   const { geometry, home, scatter } = useMemo(() => {
-    const count = 1500;
+    const count = MEMORY_GRID * MEMORY_GRID;
     const home = new Float32Array(count * 3);
     const scatter = new Float32Array(count * 3);
     const random = seeded(42);
-    const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < count; i++) {
-      const y = 1 - (i / (count - 1)) * 2;
-      const r = Math.sqrt(1 - y * y);
-      const theta = golden * i;
-      const x = Math.cos(theta) * r;
-      const z = Math.sin(theta) * r;
-      home.set([x * 1.6, y * 1.6, z * 1.6], i * 3);
-      const d = 1.5 + random() * 4.5;
-      scatter.set([x * d + (random() - 0.5) * 2, y * d + (random() - 0.5) * 2, z * d + (random() - 0.5) * 2], i * 3);
+      const col = i % MEMORY_GRID;
+      const row = Math.floor(i / MEMORY_GRID);
+      const x = (col / (MEMORY_GRID - 1) - 0.5) * MEMORY_SIZE;
+      const y = (0.5 - row / (MEMORY_GRID - 1)) * MEMORY_SIZE;
+      home.set([x, y, (random() - 0.5) * 0.05], i * 3);
+      const d = 2 + random() * 5;
+      const a = random() * Math.PI * 2;
+      const b = Math.acos(2 * random() - 1);
+      scatter.set([Math.sin(b) * Math.cos(a) * d, Math.cos(b) * d * 0.6, Math.sin(b) * Math.sin(a) * d], i * 3);
     }
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(home.slice(), 3));
+    geometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(count * 3).fill(0.8), 3));
     return { geometry, home, scatter };
   }, []);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
-  const pale = useMemo(() => new THREE.Color(WASH), []);
-  const full = useMemo(() => new THREE.Color(PAPER), []);
+  // Les couleurs des points viennent des pixels de la vraie image.
+  useEffect(() => {
+    let cancelled = false;
+    const image = new Image();
+    image.onload = () => {
+      if (cancelled) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = MEMORY_GRID;
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      context.drawImage(image, 0, 0, MEMORY_GRID, MEMORY_GRID);
+      const data = context.getImageData(0, 0, MEMORY_GRID, MEMORY_GRID).data;
+      const attr = geometry.getAttribute("color") as THREE.BufferAttribute;
+      const color = new THREE.Color();
+      for (let i = 0; i < MEMORY_GRID * MEMORY_GRID; i++) {
+        color.setRGB(data[i * 4] / 255, data[i * 4 + 1] / 255, data[i * 4 + 2] / 255, THREE.SRGBColorSpace);
+        attr.setXYZ(i, color.r, color.g, color.b);
+      }
+      attr.needsUpdate = true;
+    };
+    image.src = MEMORY_IMAGE;
+    return () => {
+      cancelled = true;
+    };
+  }, [geometry]);
+
+  const pale = useMemo(() => new THREE.Color(BLEACH), []);
+  const full = useMemo(() => new THREE.Color("#ffffff"), []);
   const gold = useMemo(() => new THREE.Color(GOLD), []);
 
   useFrame((state, delta) => {
@@ -232,19 +268,21 @@ function MemoryCore({ restored, reduced, onRestore }: { restored: number; reduce
     flash.current = reduced ? 0 : Math.max(0, flash.current - delta * 1.4);
 
     const p = progress.current;
-    const spread = 1 - p;
+    // Au carré : l'image redevient reconnaissable dès la moitié du chemin.
+    const spread = (1 - p) * (1 - p);
     const attr = geometry.getAttribute("position") as THREE.BufferAttribute;
     const array = attr.array as Float32Array;
     for (let i = 0; i < array.length; i++) {
       array[i] = home[i] + (scatter[i] - home[i]) * spread;
     }
     attr.needsUpdate = true;
-    if (points.current && !reduced) points.current.rotation.y = state.clock.elapsedTime * 0.12;
+    if (points.current && !reduced) points.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.3) * 0.3 * spread;
     if (material.current) {
-      material.current.color.copy(pale).lerp(full, p).lerp(gold, flash.current * 0.8);
+      // Pâle et délavée quand le souvenir s'efface, en couleurs quand il revient.
+      material.current.color.copy(pale).lerp(full, p).lerp(gold, flash.current * 0.6);
       material.current.opacity = 0.35 + p * 0.65;
+      material.current.size = 0.075 + spread * 0.035;
     }
-    if (shell.current) shell.current.opacity = 0.04 + p * 0.22;
   });
 
   function onClick(event: ThreeEvent<MouseEvent>) {
@@ -255,12 +293,8 @@ function MemoryCore({ restored, reduced, onRestore }: { restored: number; reduce
   return (
     <group position={MEMORY_CENTER}>
       <points ref={points} geometry={geometry}>
-        <pointsMaterial ref={material} size={0.07} sizeAttenuation transparent depthWrite={false} />
+        <pointsMaterial ref={material} size={0.075} sizeAttenuation vertexColors transparent depthWrite={false} toneMapped={false} />
       </points>
-      <mesh>
-        <icosahedronGeometry args={[1.75, 1]} />
-        <meshBasicMaterial ref={shell} color={PAPER} wireframe transparent />
-      </mesh>
       <mesh onClick={onClick} onPointerOver={pointer(true)} onPointerOut={pointer(false)} visible={false}>
         <sphereGeometry args={[2.4, 12, 12]} />
       </mesh>
@@ -268,7 +302,8 @@ function MemoryCore({ restored, reduced, onRestore }: { restored: number; reduce
   );
 }
 
-/* Étape 3 : les sept portails des salles. */
+/* Étape 3 : les sept portails des salles. Chacun montre une vraie
+   exposition de sa salle, dans les couleurs de la salle. */
 function Portals({
   count,
   selected,
@@ -310,30 +345,34 @@ function Portal({
   onSelect: (index: number) => void;
 }) {
   const inner = useRef<THREE.Group>(null);
-  const isFuture = index === 6;
-  const color = active ? GOLD : isFuture ? WASH : PAPER;
+  const theme = roomThemes[museumRooms[index]?.id ?? "future"];
   useFrame((state, delta) => {
     if (!inner.current) return;
-    if (!reduced) {
-      inner.current.rotation.y += delta * (active ? 0.9 : 0.3);
-      inner.current.position.y = Math.sin(state.clock.elapsedTime * 0.8 + index) * 0.08;
-    }
-    const s = THREE.MathUtils.damp(inner.current.scale.x, active ? 1.25 : 1, 6, delta);
+    if (!reduced) inner.current.position.y = Math.sin(state.clock.elapsedTime * 0.8 + index) * 0.08;
+    const s = THREE.MathUtils.damp(inner.current.scale.x, active ? 1.18 : 1, 6, delta);
     inner.current.scale.setScalar(s);
   });
   return (
     <group position={position}>
-      <mesh>
-        <torusGeometry args={[1.05, active ? 0.035 : 0.02, 10, 96]} />
-        <meshBasicMaterial color={color} transparent opacity={isFuture && !active ? 0.6 : 1} />
-      </mesh>
+      <group ref={inner}>
+        {/* Le cadre prend la lueur de la salle, et sa couleur vive quand on la choisit. */}
+        <mesh>
+          <torusGeometry args={[1.05, active ? 0.045 : 0.025, 10, 96]} />
+          <meshBasicMaterial color={active ? theme.accent : theme.glow} toneMapped={false} />
+        </mesh>
+        {theme.image ? (
+          <Suspense fallback={<RoomMist color={theme.glow} />}>
+            <RoomImage src={theme.image} active={active} />
+          </Suspense>
+        ) : (
+          // Le futur n'a pas encore d'image : une brume, rien d'inventé.
+          <RoomMist color={theme.glow} />
+        )}
+      </group>
       <mesh position={[0, -1.6, 0]}>
         <cylinderGeometry args={[0.6, 0.75, 0.08, 32]} />
-        <meshBasicMaterial color={WASH} transparent opacity={0.35} />
+        <meshBasicMaterial color={theme.glow} transparent opacity={0.3} />
       </mesh>
-      <group ref={inner}>
-        <RoomShape index={index} color={color} />
-      </group>
       <mesh
         visible={false}
         onClick={(event) => {
@@ -349,63 +388,66 @@ function Portal({
   );
 }
 
-/** Un motif par salle, pour les distinguer d'un coup d'œil. */
-function RoomShape({ index, color }: { index: number; color: string }) {
-  const material = <meshBasicMaterial color={color} wireframe transparent opacity={index === 6 ? 0.55 : 0.9} />;
-  switch (index) {
-    case 0: // La vie
-      return <mesh>{<torusKnotGeometry args={[0.34, 0.09, 90, 8]} />}{material}</mesh>;
-    case 1: // L'Univers
-      return (
-        <group>
-          <mesh>
-            <sphereGeometry args={[0.36, 14, 10]} />
-            {material}
-          </mesh>
-          <mesh rotation={[1.2, 0.3, 0]}>
-            <torusGeometry args={[0.62, 0.012, 6, 64]} />
-            <meshBasicMaterial color={color} />
-          </mesh>
-        </group>
-      );
-    case 2: // L'intelligence
-      return <mesh>{<octahedronGeometry args={[0.55, 0]} />}{material}</mesh>;
-    case 3: // La planète
-      return <mesh>{<icosahedronGeometry args={[0.52, 1]} />}{material}</mesh>;
-    case 4: // La société
-      return (
-        <group>
-          {[0, 1, 2].map((k) => (
-            <mesh key={k} position={[Math.cos((k * Math.PI * 2) / 3) * 0.32, Math.sin((k * Math.PI * 2) / 3) * 0.32, 0]}>
-              <sphereGeometry args={[0.17, 10, 8]} />
-              {material}
-            </mesh>
-          ))}
-        </group>
-      );
-    case 5: // L'ingéniosité
-      return (
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.45, 0.45, 0.2, 10]} />
-          {material}
-        </mesh>
-      );
-    default: // Le futur non écrit
-      return <mesh>{<dodecahedronGeometry args={[0.52, 0]} />}{material}</mesh>;
-  }
+/** La vraie image d'une exposition de la salle, vue par la fenêtre du portail. */
+function RoomImage({ src, active }: { src: string; active: boolean }) {
+  const texture = useMemoryTexture(src);
+  return (
+    <mesh>
+      <circleGeometry args={[1.02, 64]} />
+      <meshBasicMaterial map={texture} transparent opacity={active ? 1 : 0.7} toneMapped={false} />
+    </mesh>
+  );
 }
 
-/* Étape 4 : le couloir du temps, de 2006 à 2046. */
-function TimeCorridor({ year, counts, reduced }: { year: number; counts: Record<number, number>; reduced: boolean }) {
+function RoomMist({ color }: { color: string }) {
+  return (
+    <mesh>
+      <circleGeometry args={[1.02, 64]} />
+      <meshBasicMaterial color={color} transparent opacity={0.14} depthWrite={false} />
+    </mesh>
+  );
+}
+
+function useMemoryTexture(src: string) {
+  return useTexture(src, (loaded) => {
+    for (const t of Array.isArray(loaded) ? loaded : [loaded]) t.colorSpace = THREE.SRGBColorSpace;
+  });
+}
+
+/* Étape 4 : le couloir du temps, de 2006 à 2046. Chaque vraie
+   exposition y a sa vignette, empilée sur son année. */
+const THUMB = 0.72;
+const THUMB_STEP = 0.8;
+
+function TimeCorridor({
+  year,
+  counts,
+  exhibits,
+  reduced,
+}: {
+  year: number;
+  counts: Record<number, number>;
+  exhibits: { id: string; year: number }[];
+  reduced: boolean;
+}) {
   const marker = useRef<THREE.Mesh>(null);
   const years = useMemo(() => Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i), []);
   const length = yearToX(LAST_YEAR) - yearToX(FIRST_YEAR);
   const [, , z] = TIME_ORIGIN;
+  const stacks = useMemo(() => {
+    const seen: Record<number, number> = {};
+    return exhibits.map((e) => {
+      const k = seen[e.year] ?? 0;
+      seen[e.year] = k + 1;
+      return { ...e, k };
+    });
+  }, [exhibits]);
 
   function heightOf(y: number) {
     if (y === TODAY) return 2.6;
     if (y > TODAY) return 0.6;
-    return 0.25 + (counts[y] ?? 0) * 0.55;
+    const n = counts[y] ?? 0;
+    return n > 0 ? 0.3 + THUMB + (n - 1) * THUMB_STEP : 0.25;
   }
 
   useFrame((_, delta) => {
@@ -426,21 +468,35 @@ function TimeCorridor({ year, counts, reduced }: { year: number; counts: Record<
         <meshBasicMaterial color={BLEACH} />
       </mesh>
       {years.map((y) => {
-        const h = heightOf(y);
         const future = y > TODAY;
-        const color = y === TODAY ? GOLD : future ? WASH : (counts[y] ?? 0) > 0 ? PAPER : BLEACH;
+        const n = counts[y] ?? 0;
+        if (n > 0 && y !== TODAY) {
+          return (
+            <mesh key={y} position={[yearToX(y), 0.15, z]}>
+              <boxGeometry args={[0.04, 0.3, 0.04]} />
+              <meshBasicMaterial color={PAPER} />
+            </mesh>
+          );
+        }
+        const h = heightOf(y);
+        const color = y === TODAY ? GOLD : future ? WASH : BLEACH;
         return (
           <mesh key={y} position={[yearToX(y), h / 2, z]}>
-            <boxGeometry args={[y === TODAY ? 0.08 : 0.05, h, y === TODAY ? 0.08 : 0.05]} />
-            <meshBasicMaterial
-              color={color}
-              wireframe={future}
-              transparent
-              opacity={future ? 0.45 : (counts[y] ?? 0) > 0 || y === TODAY ? 1 : 0.4}
-            />
+            <boxGeometry args={[y === TODAY ? 0.08 : 0.04, h, y === TODAY ? 0.08 : 0.04]} />
+            <meshBasicMaterial color={color} wireframe={future} transparent opacity={future ? 0.45 : y === TODAY ? 1 : 0.4} />
           </mesh>
         );
       })}
+      <Suspense fallback={null}>
+        {stacks.map((e) => (
+          <Thumbnail
+            key={e.id}
+            src={`/images/vignettes/${e.id}.webp`}
+            position={[yearToX(e.year), 0.3 + THUMB / 2 + e.k * THUMB_STEP, z]}
+            active={e.year === year}
+          />
+        ))}
+      </Suspense>
       {/* Le futur : une lueur plus pâle, parce qu'il n'est pas encore écrit. */}
       <mesh position={[yearToX(TODAY) + (LAST_YEAR - TODAY) / 2, 1.2, z - 0.4]}>
         <planeGeometry args={[LAST_YEAR - TODAY, 2.4]} />
@@ -450,6 +506,24 @@ function TimeCorridor({ year, counts, reduced }: { year: number; counts: Record<
         <sphereGeometry args={[0.13, 16, 16]} />
         <meshBasicMaterial color={GOLD} />
       </mesh>
+    </group>
+  );
+}
+
+function Thumbnail({ src, position, active }: { src: string; position: Vec3; active: boolean }) {
+  const texture = useMemoryTexture(src);
+  return (
+    <group position={position}>
+      <mesh>
+        <planeGeometry args={[THUMB, THUMB]} />
+        <meshBasicMaterial map={texture} transparent opacity={active ? 1 : 0.55} toneMapped={false} />
+      </mesh>
+      {active && (
+        <mesh position={[0, 0, -0.01]}>
+          <planeGeometry args={[THUMB + 0.08, THUMB + 0.08]} />
+          <meshBasicMaterial color={GOLD} />
+        </mesh>
+      )}
     </group>
   );
 }
@@ -514,10 +588,14 @@ function RippleNetwork({ rippleKey, reduced }: { rippleKey: number; reduced: boo
 
   return (
     <group position={RIPPLE_CENTER}>
-      <mesh>
-        <sphereGeometry args={[0.28, 20, 20]} />
-        <meshBasicMaterial color={GOLD} />
+      {/* L'onde part d'un vrai souvenir : CRISPR-Cas9. */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
+        <ringGeometry args={[0.72, 0.8, 64]} />
+        <meshBasicMaterial color={GOLD} side={THREE.DoubleSide} />
       </mesh>
+      <Suspense fallback={null}>
+        <RippleSource />
+      </Suspense>
       <lineSegments geometry={lines}>
         <lineBasicMaterial color={WASH} transparent opacity={0.7} />
       </lineSegments>
@@ -540,37 +618,54 @@ function RippleNetwork({ rippleKey, reduced }: { rippleKey: number; reduced: boo
   );
 }
 
-/* Étape 6 : des formes pâles, en fil de fer : des avenirs possibles. */
+/** Le centre de l'onde : la vignette de CRISPR-Cas9. */
+function RippleSource() {
+  const texture = useMemoryTexture("/images/vignettes/crispr-cas9.webp");
+  return (
+    <mesh position={[0, 0.75, 0]}>
+      <circleGeometry args={[0.72, 64]} />
+      <meshBasicMaterial map={texture} toneMapped={false} side={THREE.DoubleSide} />
+    </mesh>
+  );
+}
+
+/* Étape 6 : des cadres vides, encore sans image. Le futur n'est pas
+   écrit : on n'invente pas ses photos. */
+const FUTURE_FRAMES: { position: Vec3; size: [number, number]; tilt: number }[] = [
+  { position: [-2.4, 0.5, 0], size: [1.5, 1.1], tilt: 0.3 },
+  { position: [0, 0.8, -1], size: [1.8, 1.3], tilt: 0 },
+  { position: [2.4, 0.4, 0.2], size: [1.3, 1.6], tilt: -0.3 },
+];
+
 function FutureShapes({ reduced }: { reduced: boolean }) {
   const group = useRef<THREE.Group>(null);
+  const edges = useMemo(
+    () => FUTURE_FRAMES.map(({ size: [w, h] }) => new THREE.EdgesGeometry(new THREE.PlaneGeometry(w, h))),
+    [],
+  );
+  useEffect(() => () => edges.forEach((g) => g.dispose()), [edges]);
   useFrame((state) => {
     if (reduced || !group.current) return;
     const t = state.clock.elapsedTime;
     group.current.children.forEach((child, i) => {
-      child.rotation.y = t * (0.15 + i * 0.05);
-      child.position.y = Math.sin(t * 0.6 + i * 2) * 0.25 + (i === 3 ? 0 : 0.4);
+      child.position.y = FUTURE_FRAMES[i].position[1] + Math.sin(t * 0.6 + i * 2) * 0.18;
     });
   });
+  const { glow, accent } = roomThemes.future;
   return (
     <group position={FUTURE_CENTER}>
       <group ref={group}>
-        <mesh position={[-2.2, 0.4, 0]}>
-          <icosahedronGeometry args={[0.8, 0]} />
-          <meshBasicMaterial color={WASH} wireframe transparent opacity={0.7} />
-        </mesh>
-        <mesh position={[0, 0.4, -1]}>
-          <torusGeometry args={[0.8, 0.22, 8, 24]} />
-          <meshBasicMaterial color={PAPER} wireframe transparent opacity={0.4} />
-        </mesh>
-        <mesh position={[2.2, 0.4, 0.2]}>
-          <coneGeometry args={[0.7, 1.4, 6]} />
-          <meshBasicMaterial color={WASH} wireframe transparent opacity={0.7} />
-        </mesh>
-        {/* Le tampon « Souvenir du futur », incliné de −8°. */}
-        <mesh position={[0, 0, 1.2]} rotation={[-Math.PI / 2.4, 0, THREE.MathUtils.degToRad(-8)]}>
-          <torusGeometry args={[2.6, 0.02, 6, 120]} />
-          <meshBasicMaterial color={GOLD} transparent opacity={0.6} />
-        </mesh>
+        {FUTURE_FRAMES.map((frame, i) => (
+          <group key={i} position={frame.position} rotation={[0, frame.tilt, 0]}>
+            <mesh>
+              <planeGeometry args={frame.size} />
+              <meshBasicMaterial color={glow} transparent opacity={0.08} depthWrite={false} side={THREE.DoubleSide} />
+            </mesh>
+            <lineSegments geometry={edges[i]}>
+              <lineBasicMaterial color={accent} transparent opacity={0.85} />
+            </lineSegments>
+          </group>
+        ))}
       </group>
     </group>
   );

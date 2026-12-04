@@ -335,5 +335,326 @@
       "museum": "Entrer dans le musée en 3D",
       "question": "Et en rentrant en 2026, une question : que diront les visiteurs de 2046 de ce que nous avons fait des chances que nous avions ?"
     }
+  },
+  "Memory": {
+    "restore": "Restaurer ce souvenir",
+    "restored": "Souvenir restauré, +{gain} %",
+    "full": "Ce souvenir est déjà entièrement restauré.",
+    "legibility": "Lisibilité de ce souvenir : {value} %",
+    "legibilityUnknown": "Lisibilité de ce souvenir : calcul en cours",
+    "fadeNote": "Seule l'image pâlit. Le texte reste toujours lisible.",
+    "credit": "Crédit",
+    "provenance": {
+      "photo": "Photographie authentique",
+      "science": "Image scientifique",
+      "reconstruction": "Reconstruction simplifiée"
+    },
+    "newTab": "s'ouvre dans un nouvel onglet",
+    "questionLabel": "Une question pour 2046",
+    "answer": "Laisser ma réponse",
+    "sourcesKicker": "Sources",
+    "sourcesTitle": "D'où viennent ces informations",
+    "backToRoom": "Retour à la salle : {room}",
+    "echoName": "Écho"
+  },
+  "Memories": {
+    "jwst": {
+      "title": "Le télescope spatial James Webb",
+      "meta": [
+        "Lancé le 25 décembre 2021",
+        "Depuis Kourou, en Guyane française, sur une fusée Ariane 5",
+        "NASA, Agence spatiale européenne et Agence spatiale canadienne"
+      ],
+      "echo": "Regardez bien cette image : ce sont des étoiles en train de naître. Personne ne les avait vues ainsi avant 2022.",
+      "heroAlt": "Les « Falaises cosmiques » de la nébuleuse de la Carène vues par Webb : un relief de gaz orange et brun sous un ciel bleu semé d'étoiles.",
+      "story": {
+        "kicker": "Ce qui s'est passé",
+        "title": "Un miroir d'or plié dans une fusée",
+        "paragraphs": [
+          "Le 25 décembre 2021, une fusée Ariane 5 décolle de Kourou, en Guyane française. Elle emporte le plus grand télescope jamais envoyé dans l'espace, construit par la NASA, l'Agence spatiale européenne et l'Agence spatiale canadienne.",
+          "Son miroir mesure 6,5 mètres : trop grand pour une fusée. Il voyage donc plié, comme un origami, et se déploie dans l'espace pendant le trajet. Un mois plus tard, Webb arrive à 1,5 million de kilomètres de la Terre.",
+          "Webb observe en infrarouge : il capte la chaleur des objets lointains, même à travers la poussière. Ses premières images en couleur sont publiées en juillet 2022."
+        ],
+        "launchCaption": "Décollage d'Ariane 5 avec Webb à bord, le 25 décembre 2021, au Centre spatial guyanais de Kourou.",
+        "launchAlt": "Une fusée Ariane 5 s'élève dans une grande flamme blanche, sous un ciel nuageux, entre les tours du pas de tir."
+      },
+      "explore": {
+        "kicker": "Explorer",
+        "title": "Dix-huit miroirs et un pare-soleil",
+        "modelLabel": "Maquette 3D du télescope James Webb : le miroir principal fait de 18 hexagones dorés, le miroir secondaire et le pare-soleil à cinq couches.",
+        "modelNote": "Maquette simplifiée, construite en code. Elle se dissout quand le souvenir pâlit : l'explorer le restaure.",
+        "facts": [
+          {
+            "value": "6,5 m",
+            "label": "Diamètre du miroir principal"
+          },
+          {
+            "value": "18",
+            "label": "Segments hexagonaux en béryllium, recouverts d'or"
+          },
+          {
+            "value": "5",
+            "label": "Couches du pare-soleil, grand comme un court de tennis"
+          },
+          {
+            "value": "−220 °C",
+            "label": "Le télescope travaille en dessous de cette température"
+          }
+        ]
+      },
+      "map": {
+        "kicker": "Cartographie",
+        "title": "Le voyage jusqu'au point L2",
+        "intro": "Webb ne tourne pas autour de la Terre. Il tourne autour du point L2, à 1,5 million de kilomètres, à l'opposé du Soleil. De là, le Soleil, la Terre et la Lune restent du même côté : un seul pare-soleil suffit à les cacher tous, et le télescope reste froid.",
+        "svgTitle": "Le trajet de Webb, de la Terre au point L2",
+        "svgDesc": "La Terre, l'orbite de la Lune à 384 400 km, et le point L2 à 1,5 million de km, à la même échelle. Le Soleil, hors échelle, est à gauche. Le trajet de Webb part de la Terre et rejoint une grande boucle autour de L2.",
+        "sun": "Soleil (hors échelle, à 150 millions de km)",
+        "moon": "Lune",
+        "earth": "Terre",
+        "l2": "Point L2",
+        "distance": "1,5 million de km",
+        "scaleNote": "Terre, Lune et L2 à la même échelle ; Soleil hors échelle ; trajet simplifié.",
+        "prev": "Étape précédente",
+        "next": "Étape suivante",
+        "steps": {
+          "launch": {
+            "date": "25 décembre 2021",
+            "title": "Décollage",
+            "text": "Une fusée Ariane 5 décolle de Kourou, en Guyane française. Webb voyage plié dans la coiffe."
+          },
+          "sunshield": {
+            "date": "4 janvier 2022",
+            "title": "Le pare-soleil est tendu",
+            "text": "Ses cinq couches, aussi fines qu'un cheveu, sont déployées et tendues. Elles protègent le télescope de la chaleur du Soleil."
+          },
+          "mirror": {
+            "date": "8 janvier 2022",
+            "title": "Le miroir s'ouvre",
+            "text": "Les deux ailes du miroir principal se déplient. Les 18 segments forment enfin un seul miroir de 6,5 mètres."
+          },
+          "l2": {
+            "date": "24 janvier 2022",
+            "title": "Arrivée autour de L2",
+            "text": "Après un mois de voyage, Webb se place sur une grande orbite en boucle autour du point L2."
+          },
+          "firstImages": {
+            "date": "12 juillet 2022",
+            "title": "Premières images",
+            "text": "Après des mois de réglages, les premières images en couleur sont publiées, dont le premier champ profond."
+          },
+          "today": {
+            "date": "Aujourd'hui",
+            "title": "Il observe toujours",
+            "text": "Webb fait le tour de L2 en six mois environ, et observe sans relâche, à l'abri de son pare-soleil."
+          }
+        }
+      },
+      "seen": {
+        "kicker": "Ce que Webb a vu",
+        "title": "Plus loin, et plus tôt",
+        "deepField": {
+          "text": "Le premier champ profond de Webb (amas SMACS 0723), publié le 12 juillet 2022 : des milliers de galaxies sur un morceau de ciel grand comme un grain de sable tenu à bout de bras.",
+          "alt": "Un fond noir couvert de milliers de galaxies, petites taches blanches, orange et dorées ; certaines sont étirées en arcs autour d'un amas central."
+        },
+        "ring": {
+          "text": "La nébuleuse de l'Anneau austral (NGC 3132), à environ 2 500 années-lumière : les couches de gaz rejetées par une étoile mourante.",
+          "alt": "Un anneau de gaz bleu clair entouré de filaments orange, avec une étoile brillante en son centre, sur fond noir."
+        }
+      },
+      "ripple": {
+        "kicker": "Effet d'entraînement",
+        "title": "Ce que Webb a changé",
+        "items": [
+          {
+            "kind": "Influence directe",
+            "title": "Les premières galaxies",
+            "text": "Webb observe des galaxies telles qu'elles étaient quelques centaines de millions d'années après le Big Bang. Les chercheurs revoient leurs modèles de formation des galaxies."
+          },
+          {
+            "kind": "Influence directe",
+            "title": "L'air d'autres mondes",
+            "text": "En 2022, Webb détecte clairement du dioxyde de carbone dans l'atmosphère d'une exoplanète, WASP-39 b. On peut désormais étudier l'air de planètes autour d'autres étoiles."
+          },
+          {
+            "kind": "Fondation commune",
+            "title": "Une science partagée",
+            "text": "Trois agences spatiales et des centaines d'organisations dans 14 pays. Les données de Webb sont ensuite ouvertes aux chercheurs du monde entier."
+          },
+          {
+            "kind": "Piste pour l'avenir",
+            "title": "Chercher la vie",
+            "text": "Analyser l'atmosphère de planètes rocheuses pourrait un jour aider à repérer des signes de vie. C'est une possibilité, pas un résultat."
+          }
+        ],
+        "link": "Suivre l'effet d'entraînement de Webb"
+      },
+      "limits": {
+        "kicker": "Limites et questions",
+        "title": "Vingt ans et des milliards",
+        "paragraphs": [
+          "Webb a coûté environ 10 milliards de dollars. Son lancement, prévu à l'origine vers 2007, a été repoussé de nombreuses fois, et une commission du Congrès américain a proposé de l'annuler en 2011.",
+          "Son nom a aussi fait débat : James Webb dirigeait la NASA dans les années 1960. Après une enquête historique, la NASA a gardé le nom ; des astronomes demandent toujours à le changer."
+        ],
+        "question": "Qu'est-ce qui vaut la peine d'attendre vingt ans et de coûter des milliards ?"
+      },
+      "sources": [
+        {
+          "label": "NASA : la mission Webb",
+          "url": "https://science.nasa.gov/mission/webb/"
+        },
+        {
+          "label": "ESA/Webb : images et communiqués",
+          "url": "https://esawebb.org/"
+        },
+        {
+          "label": "STScI : le premier champ profond de Webb",
+          "url": "https://webbtelescope.org/contents/media/images/2022/038/01G7JGTH21B5GN9VCYAHBXKSD1"
+        },
+        {
+          "label": "NASA : du dioxyde de carbone dans l'atmosphère de WASP-39 b",
+          "url": "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"
+        }
+      ]
+    },
+    "crispr": {
+      "title": "Les ciseaux génétiques CRISPR-Cas9",
+      "meta": [
+        "Juin 2012, article publié dans la revue Science",
+        "Emmanuelle Charpentier, Jennifer Doudna et leurs collègues",
+        "Prix Nobel de chimie 2020"
+      ],
+      "echo": "Au départ, c'est une arme des bactéries contre les virus. En 2012, deux chercheuses comprennent qu'on peut en faire un outil pour modifier l'ADN.",
+      "story": {
+        "kicker": "Ce qui s'est passé",
+        "title": "Une défense de bactérie devenue outil",
+        "paragraphs": [
+          "Des bactéries se défendent contre les virus avec un système appelé CRISPR. Elles gardent en mémoire un morceau de l'ADN du virus, et une protéine, Cas9, coupe tout ADN qui lui correspond.",
+          "En juin 2012, Emmanuelle Charpentier, Jennifer Doudna et leurs collègues publient un article dans la revue Science. Ils montrent qu'on peut programmer Cas9 avec un ARN guide pour couper l'ADN à l'endroit choisi.",
+          "Modifier un gène devient beaucoup plus simple, rapide et peu coûteux. Des laboratoires du monde entier s'en emparent. En 2020, les deux chercheuses reçoivent le prix Nobel de chimie."
+        ],
+        "structureCaption": "Structure réelle d'une protéine Cas9 (en gris) avec son ARN guide (en orange), accrochée à l'ADN cible (en jaune), d'après des mesures de laboratoire (entrée 5AXW de la Protein Data Bank).",
+        "structureAlt": "Une grosse protéine grise et bosselée enserre un brin d'ARN orange et un brin d'ADN jaune ; des étiquettes en anglais indiquent « Guide RNA » et « Target DNA ».",
+        "timeline": [
+          {
+            "date": "2012",
+            "text": "Article dans Science : Cas9 peut être programmée pour couper l'ADN."
+          },
+          {
+            "date": "2013",
+            "text": "Premières modifications de génomes de cellules humaines avec CRISPR."
+          },
+          {
+            "date": "2020",
+            "text": "Prix Nobel de chimie pour Emmanuelle Charpentier et Jennifer Doudna."
+          },
+          {
+            "date": "2023",
+            "text": "Casgevy, premier traitement issu de CRISPR, est autorisé au Royaume-Uni le 16 novembre."
+          }
+        ]
+      },
+      "lab": {
+        "kicker": "Explorer",
+        "title": "Chercher, reconnaître, couper, réparer",
+        "note": "Reconstruction simplifiée en 3D, pas à l'échelle : les vraies molécules sont bien plus complexes.",
+        "fallbackAlt": "Structure d'une protéine Cas9 grise accrochée à un brin d'ARN orange et à un brin d'ADN jaune.",
+        "prev": "Étape précédente",
+        "next": "Étape suivante",
+        "steps": {
+          "search": {
+            "title": "Chercher",
+            "text": "Cas9 (l'enveloppe corail) porte un ARN guide (en or). Elle glisse le long de l'ADN et cherche la séquence qui correspond à son guide."
+          },
+          "recognize": {
+            "title": "Reconnaître",
+            "text": "Quand elle trouve la bonne séquence, l'ADN s'ouvre. L'ARN guide s'apparie à l'un des deux brins, base par base."
+          },
+          "cut": {
+            "title": "Couper",
+            "text": "Cas9 coupe les deux brins de l'ADN, à un endroit précis."
+          },
+          "repair": {
+            "title": "Réparer",
+            "text": "Cas9 s'en va et la cellule répare la coupure. En réparant, elle peut éteindre un gène, ou intégrer un morceau d'ADN fourni par les chercheurs (en or)."
+          }
+        }
+      },
+      "genome": {
+        "kicker": "Cartographie",
+        "title": "Où agit le premier traitement",
+        "intro": "Notre génome compte environ 3 milliards de paires de bases, réparties sur 23 paires de chromosomes. Pour soigner la drépanocytose, une maladie du sang, il fallait trouver le bon endroit où couper.",
+        "choose": "Afficher sur la carte",
+        "disease": {
+          "button": "Où est la maladie ?",
+          "title": "La mutation qui cause la maladie",
+          "text": "La drépanocytose vient d'une mutation du gène HBB, qui fabrique l'hémoglobine des adultes. Les globules rouges se déforment et bloquent les vaisseaux."
+        },
+        "therapy": {
+          "button": "Où agit le traitement ?",
+          "title": "L'interrupteur que Casgevy coupe",
+          "text": "Casgevy ne répare pas HBB. Dans les cellules souches du sang du patient, il coupe un interrupteur du gène BCL11A. L'hémoglobine fœtale, celle d'avant la naissance, se remet à fonctionner et compense."
+        },
+        "link": "Les cellules sont modifiées en laboratoire, puis rendues au patient. Ce n'est pas une modification d'embryon : elle ne se transmet pas aux enfants.",
+        "svgLabel": "Les 24 chromosomes humains (1 à 22, X et Y), dessinés à leur longueur relative. Le chromosome choisi est mis en valeur, avec l'emplacement du gène.",
+        "pickLabel": "Choisir un chromosome pour voir sa taille",
+        "chromosome": "Chromosome",
+        "gene": "gène",
+        "length": "Environ {length} millions de paires de bases."
+      },
+      "ripple": {
+        "kicker": "Effet d'entraînement",
+        "title": "Ce que CRISPR a changé",
+        "items": [
+          {
+            "kind": "Influence directe",
+            "title": "La médecine",
+            "text": "Des traitements de la drépanocytose et de la bêta-thalassémie sont autorisés en 2023. D'autres essais visent des maladies des yeux, du foie ou des cancers."
+          },
+          {
+            "kind": "Influence directe",
+            "title": "L'agriculture",
+            "text": "Des plantes modifiées avec CRISPR, par exemple plus résistantes aux maladies, sont mises au point. Les règles qui les encadrent varient selon les pays."
+          },
+          {
+            "kind": "Influence directe",
+            "title": "La recherche en biologie",
+            "text": "Éteindre un gène pour comprendre à quoi il sert devient une expérience courante dans les laboratoires."
+          },
+          {
+            "kind": "Influence indirecte",
+            "title": "Les débats sur l'éthique",
+            "text": "En 2018, la naissance en Chine de bébés dont l'ADN avait été modifié est condamnée par la communauté scientifique, et relance le débat sur les limites."
+          }
+        ],
+        "link": "Suivre l'effet d'entraînement de CRISPR"
+      },
+      "limits": {
+        "kicker": "Limites et questions",
+        "title": "Couper, oui. Mais où, et pour qui ?",
+        "paragraphs": [
+          "Cas9 peut parfois couper au mauvais endroit. L'outil s'améliore, mais ces erreurs sont surveillées de près dans chaque essai.",
+          "Casgevy coûte environ 2,2 millions de dollars par patient aux États-Unis. Or la plupart des personnes atteintes de drépanocytose vivent en Afrique, où ce traitement reste hors de portée."
+        ],
+        "question": "Qui décidera de ce qu'on a le droit de modifier dans le vivant ?"
+      },
+      "sources": [
+        {
+          "label": "Prix Nobel de chimie 2020 : communiqué",
+          "url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/"
+        },
+        {
+          "label": "Jinek et al., Science, 2012",
+          "url": "https://doi.org/10.1126/science.1225829"
+        },
+        {
+          "label": "MHRA : autorisation de Casgevy au Royaume-Uni (16 novembre 2023)",
+          "url": "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
+        },
+        {
+          "label": "FDA : premières thérapies géniques contre la drépanocytose (8 décembre 2023)",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease"
+        }
+      ]
+    }
   }
 }
