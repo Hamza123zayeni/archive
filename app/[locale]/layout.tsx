@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Newsreader, Noto_Naskh_Arabic } from "next/font/google";
+import { Atkinson_Hyperlegible, Gloock, Noto_Naskh_Arabic, Readex_Pro } from "next/font/google";
 import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
@@ -8,32 +8,24 @@ import { getDirection, isLocale, routing } from "@/src/i18n/routing";
 import SiteFooter from "@/src/layout/SiteFooter";
 import "../globals.css";
 
-// Titres : serif éditorial, avec son italique littéraire.
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+// Texte et interface : conçue pour la lisibilité (malvoyance).
+const atkinson = Atkinson_Hyperlegible({
+  variable: "--font-atkinson",
   subsets: ["latin", "latin-ext"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+  weight: ["400", "700"],
 });
 
-// Interface et texte : sans-serif moderne et discrète.
-const geist = Geist({
-  variable: "--font-geist",
+// Titres (grandes tailles seulement) : sérif d'archive.
+const gloock = Gloock({
+  variable: "--font-gloock",
   subsets: ["latin", "latin-ext"],
+  weight: "400",
 });
 
-// Catalogage : cotes, dates, coordonnées, provenance.
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
-});
-
-// Arabe : chargées seulement quand une page arabe les utilise.
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-plex-arabic",
+// Polices arabes : chargées seulement quand une page arabe les utilise.
+const readexPro = Readex_Pro({
+  variable: "--font-readex-pro",
   subsets: ["arabic"],
-  weight: ["400", "500", "600"],
   preload: false,
 });
 
@@ -67,7 +59,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
       data-contrast="normal"
       data-motion="auto"
       data-font="default"
-      className={`${newsreader.variable} ${geist.variable} ${plexMono.variable} ${plexArabic.variable} ${notoNaskh.variable} h-full antialiased`}
+      className={`${atkinson.variable} ${gloock.variable} ${readexPro.variable} ${notoNaskh.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a href="#contenu" className="skip-link">

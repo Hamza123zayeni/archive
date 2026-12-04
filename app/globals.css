@@ -1,63 +1,51 @@
 @import "tailwindcss";
 
-/* Design tokens ARCHIVE 2046 : futurisme stratigraphique.
-   Une institution de 2046 qui reconstruit le passé couche par couche.
-   Palette « Sédiment » : encre, forêt, papier fossile, terre oxydée,
-   lichen, ambre. Contrastes vérifiés (WCAG AA) :
-   - texte os sur encre 13,4:1 ; papier fossile sur encre 8:1 ;
-     ambre sur encre 7:1 ;
-   - lichen et terre oxydée sont trop pâles pour du petit texte : ils
-     servent aux traits et aux repères, leurs versions claires au texte.
-   @theme (sans inline) : les classes lisent les variables CSS, ce qui
-   permet aux documents papier et aux réglages d'accessibilité de les
-   remplacer. Les noms (bg, surface, accent…) ne changent pas : tous les
-   composants existants suivent sans modification. */
+/* Design tokens ARCHIVE 2046 : cyanotype.
+   Un cyanotype est un tirage au soleil, bleu de Prusse sur papier, qui pâlit
+   à la lumière : comme les souvenirs du musée.
+   @theme (sans inline) : les classes lisent les variables CSS, ce qui permet
+   aux surfaces papier et aux réglages d'accessibilité de les remplacer.
+
+   Les noms (bg, surface, accent…) restent ceux d'avant : tous les composants
+   existants passent au cyanotype sans changement. */
 @theme {
-  --color-bg: #151916; /* 01 encre abyssale : le fond infini */
-  --color-surface: #29332c; /* 02 relique forestière : structures */
-  --color-text: #e6dfcf; /* os : texte principal */
-  --color-muted: #b8ad93; /* 03 papier fossile : texte secondaire */
-  --color-accent: #c49b63; /* 06 signal ambre : interaction, focus */
-  --color-accent2: #778270; /* 05 lichen : systèmes vivants (traits) */
+  /* Environnement sombre : arrivée, salles, découverte. */
+  --color-bg: #081a3d; /* encre profonde */
+  --color-surface: #0f2a5f; /* bleu de Prusse */
+  --color-accent: #f2b233; /* or : restauration et focus */
+  --color-accent2: #4c76b8; /* lavis : encre secondaire, le futur */
+  --color-text: #e9eff6; /* papier d'archive */
+  --color-muted: #b9c8db; /* blanchi */
 
-  /* Couleurs nommées : traits, repères, documents. */
-  --color-ink: #151916;
-  --color-forest: #29332c;
-  --color-fossil: #b8ad93;
-  --color-earth: #99664d; /* 04 terre oxydée : repères historiques (traits) */
-  --color-earth-light: #c48a6c; /* terre oxydée lisible sur encre (6:1) */
-  --color-lichen: #778270;
-  --color-lichen-light: #9faa96; /* lichen lisible sur encre (7,3:1) */
-  --color-amber: #c49b63;
+  /* Couleurs nommées, pour les illustrations et les surfaces de lecture. */
+  --color-ink: #0f2a5f;
+  --color-deep: #081a3d;
+  --color-wash: #4c76b8;
+  --color-paper: #e9eff6;
+  --color-bleach: #b9c8db;
+  --color-gold: #f2b233;
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-gloock), Georgia, "Times New Roman", serif;
 }
 
-/* Document : une feuille de papier fossile posée dans l'interface sombre.
+/* Surface de lecture claire : papier d'archive et encre bleue.
    Les mêmes classes (bg-bg, text-text, text-accent…) s'y inversent. */
 .theme-paper {
-  --color-bg: #b8ad93;
-  --color-surface: #ab9f84;
-  --color-text: #151916; /* 8:1 */
-  --color-muted: #3d3a2f; /* 5,1:1 */
-  --color-accent: #5a3422; /* terre oxydée foncée, 4,8:1 */
-  --color-accent2: #3f4838;
+  --color-bg: #e9eff6;
+  --color-surface: #dce5f0;
+  --color-accent: #8c5e00; /* or foncé : contraste AA sur papier */
+  --color-accent2: #4c76b8;
+  --color-text: #0f2a5f;
+  --color-muted: #3a5480;
   background-color: var(--color-bg);
   color: var(--color-text);
 }
 
-/* Arabe : Newsreader, Geist et Plex n'ont pas l'alphabet arabe. */
+/* Arabe : polices adaptées à l'écriture arabe. */
 html[dir="rtl"] {
-  --font-sans: var(--font-plex-arabic), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-noto-naskh), var(--font-newsreader), serif;
-  --font-mono: var(--font-plex-arabic), var(--font-plex-mono), ui-monospace, monospace;
-}
-
-/* L'écriture arabe n'a pas d'italique : pas d'inclinaison simulée. */
-html[dir="rtl"] :is(em, i, .italic) {
-  font-style: normal;
+  --font-sans: var(--font-noto-naskh), var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-readex-pro), var(--font-gloock), serif;
 }
 
 /* Contraste renforcé (réglage d'accessibilité), y compris sur papier. */
@@ -115,70 +103,21 @@ html[data-motion="reduce"] *::after {
   h5,
   h6 {
     @apply font-display;
-    font-weight: 400;
-    text-wrap: balance;
+  }
+
+  /* Gloock n'a qu'une graisse : ne pas simuler de gras. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
+    font-synthesis-weight: none;
   }
 }
 
 @layer components {
-  /* Terrain : lignes de niveau (scripts/generate-contours.mjs) sous un grain
-     très léger. À poser sur un conteneur en position relative. */
-  .terrain {
-    position: relative;
-    isolation: isolate;
-  }
-  .terrain::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: url("/textures/contours.svg") center / cover no-repeat;
-    opacity: var(--terrain-opacity, 0.7);
-  }
-
-  /* Grain de papier ou de pellicule, presque invisible. */
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.09;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* Feuille d'archive : papier fossile, bords légèrement brunis. */
-  .sheet {
-    position: relative;
-    background-image: radial-gradient(120% 90% at 50% 40%, transparent 55%, color-mix(in oklab, var(--color-earth) 22%, transparent));
-  }
-
-  /* Étiquette de catalogage : petite, en chasse fixe, espacée.
-     Le texte reste en minuscules dans le code (lecteurs d'écran, dyslexie) ;
-     les capitales ne sont qu'un effet visuel, sur des repères courts. */
-  .catalog {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    line-height: 1.4;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  html[dir="rtl"] .catalog {
-    letter-spacing: 0;
-    font-size: 0.9375rem;
-  }
-
-  /* Croix de repérage (comme sur un tirage ou une carte). */
-  .reg-cross {
-    display: inline-block;
-    width: 0.75rem;
-    height: 0.75rem;
-    background:
-      linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-      linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
-  }
-
   /* Lien d'évitement : invisible jusqu'à ce qu'il reçoive le focus clavier. */
   .skip-link {
     position: absolute;
