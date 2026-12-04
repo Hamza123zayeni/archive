@@ -1,0 +1,40 @@
+/* Souvenirs : l'image d'archive en plein écran, et des panneaux lisibles
+   par-dessus, quelle que soit l'image. Les couleurs viennent de la salle. */
+.memory-hero-veil {
+  background:
+    linear-gradient(to top, var(--color-bg) 4%, color-mix(in oklab, var(--color-bg) 70%, transparent) 38%, transparent 75%),
+    linear-gradient(to right, color-mix(in oklab, var(--color-bg) 65%, transparent), transparent 60%);
+}
+html[dir="rtl"] .memory-hero-veil {
+  background:
+    linear-gradient(to top, var(--color-bg) 4%, color-mix(in oklab, var(--color-bg) 70%, transparent) 38%, transparent 75%),
+    linear-gradient(to left, color-mix(in oklab, var(--color-bg) 65%, transparent), transparent 60%);
+}
+
+@layer components {
+  .memory-panel {
+    background: color-mix(in oklab, var(--color-bg) 86%, transparent);
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* Une lueur propre à chaque salle, derrière les chapitres. */
+.memory {
+  background-image: radial-gradient(60rem 40rem at 85% 0%, color-mix(in oklab, var(--room-glow) 14%, transparent), transparent 70%);
+}
+
+html[data-contrast="high"] .memory-panel {
+  background: #000;
+  backdrop-filter: none;
+}
+html[data-contrast="high"] .memory-hero-veil {
+  background: linear-gradient(to top, #000 45%, transparent 80%);
+}
+
+/* CRISPR : l'intérieur d'une cellule, avant que la 3D ne se charge. */
+.crispr-backdrop {
+  background:
+    radial-gradient(30rem 22rem at 70% 40%, color-mix(in oklab, #35cdb0 22%, transparent), transparent 70%),
+    radial-gradient(24rem 18rem at 25% 70%, color-mix(in oklab, #ff8a75 14%, transparent), transparent 70%),
+    #03171a;
+}

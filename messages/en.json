@@ -1,0 +1,660 @@
+{
+  "Meta": {
+    "title": "Archive 2046",
+    "description": "The museum of humanity's achievements, from 2006 to 2046. Understand the past, question the present, imagine the future."
+  },
+  "Layout": {
+    "skipLink": "Skip to content"
+  },
+  "Footer": {
+    "label": "Footer",
+    "tagline": "The museum of humanity's achievements, from 2006 to 2046.",
+    "navLabel": "Site map",
+    "home": "Home",
+    "hall": "The hall",
+    "about": "About",
+    "accessibility": "Accessibility",
+    "event": "Made during La Nuit de l'Info 2026."
+  },
+  "Language": {
+    "label": "Language",
+    "current": "Current language"
+  },
+  "About": {
+    "title": "About the museum",
+    "intro": "Archive 2046 is an online museum of humanity's achievements from 2006 to 2046, imagined and built in one night for La Nuit de l'Info 2026.",
+    "honestyTitle": "What's real and what's imagined",
+    "honesty": "Exhibits from 2006 to 2026 are real, and each one cites its source. Exhibits from 2027 to 2046 are fiction: they always carry the \"Souvenir du futur\" stamp.",
+    "sourcesTitle": "Sources and credits",
+    "sources": "Every exhibit links to its source. Images come from Wikimedia Commons, with their author and licence shown under each image.",
+    "accessibilityTitle": "Accessibility statement",
+    "accessibility": "We aim for level AA of RGAA 4.1 and WCAG 2.1. The site works by keyboard, is available in French, English and Arabic, and has a version without 3D. This statement will be completed with our test results.",
+    "privacyTitle": "Privacy",
+    "privacy": "No tracking cookies and no analytics. The only cookie remembers your language. Your discoveries and preferences stay on your device.",
+    "teamTitle": "The team",
+    "team": "Cheikh, Oumar, Hamza and Dora."
+  },
+  "Exhibit": {
+    "back": "Back to the hall",
+    "room": "Room",
+    "why": "Why it matters",
+    "source": "Source",
+    "newTab": "(opens in a new tab)",
+    "imageCredit": "Image"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "menu": "Menu",
+    "homeLink": "home",
+    "home": "Home",
+    "map": "Museum map",
+    "timeline": "Timeline",
+    "ripple": "Ripple effect",
+    "future": "Unwritten future",
+    "reflection": "Reflection"
+  },
+  "Echo": {
+    "title": "Écho welcomes you",
+    "role": "Keeper of human memory",
+    "portraitAlt": "Blue-ink illustrated portrait of Écho, an archivist with pinned-up blond hair and a warm smile, looking straight at you. She wears a high-collared coat with a gold thread and a brass badge, and a slim data band over her ear glows with a golden spark.",
+    "intro": "Hello, I'm Écho, the keeper of human memory. You are in 2046. This museum keeps what humanity achieved since 2006, and what it might still achieve. Every discovery changed others, and some raised hard questions. I can show you the way, or let you explore: you choose.",
+    "listen": "Listen to Écho",
+    "stop": "Stop reading",
+    "escapeHint": "Escape also stops reading.",
+    "unsupported": "Reading aloud isn't available in this browser. The text stays on screen above.",
+    "noVoice": "No voice is installed for this language on your device. The text stays on screen above.",
+    "dialogueLabel": "Écho speaks to you",
+    "arrival": [
+      "Oh… you're finally here.",
+      "Welcome to 2046.",
+      "Twenty years have passed since your time. Some things we once thought impossible are now part of everyday life.",
+      "Others never happened.",
+      "This is where we keep the memory of what humanity achieved, what it lost, and what it dared to imagine.",
+      "But there is a problem: the memories are fading.",
+      "Come with me. I have a lot to show you."
+    ]
+  },
+  "Home": {
+    "arrival": "You have just arrived in 2046.",
+    "lead": "A museum of humanity's achievements from 2006 to 2046: what they changed, for whom, and at what cost.",
+    "motto1": "Understand the past.",
+    "motto2": "Question the present.",
+    "motto3": "Imagine the future.",
+    "modesTitle": "How would you like to visit?",
+    "guided": "Guided journey",
+    "guidedText": "Écho picks a route and tells you about each stop. You can pause or skip a stop.",
+    "free": "Explore freely",
+    "freeText": "Walk through the rooms in any order you like, by theme or by year.",
+    "switchAnytime": "You can switch modes at any time.",
+    "visit3d": "Or enter the museum in 3D.",
+    "roomsTitle": "What the archive keeps",
+    "roomsIntro": "{real} real achievements from 2006 to 2026, each with its source, and {future} souvenirs from the future, imagined for 2027 to 2046 and always marked as fiction. All of it across {rooms} rooms.",
+    "roomSoon": "Room in preparation",
+    "mapLink": "See the museum map",
+    "timeAndLinks": "Time and connections",
+    "timelineTitle": "Forty years of memory",
+    "timelineText": "Twenty years of facts, up to today. Then twenty years of possibilities, paler, because they aren't written yet.",
+    "timelineLink": "Browse the timeline",
+    "rippleTitle": "No discovery comes alone",
+    "rippleText": "Each exhibit shows what it changed elsewhere: other discoveries, other lives, other questions. Follow one link, then another.",
+    "rippleLink": "Explore the ripple effect",
+    "questionLabel": "Back in 2026, one last question",
+    "question": "What will visitors to this museum in 2046 say we did with the opportunities we had in 2026?",
+    "questionLink": "Leave my answer",
+    "begin": "Begin our journey"
+  },
+  "Rooms": {
+    "life": {
+      "name": "Life & Beyond",
+      "theme": "Medicine, genetics, biotechnology, neuroscience."
+    },
+    "universe": {
+      "name": "The Universe",
+      "theme": "Astronomy, physics and space exploration."
+    },
+    "intelligence": {
+      "name": "Intelligence Reimagined",
+      "theme": "AI, computing, robotics, communication."
+    },
+    "planet": {
+      "name": "Our Living Planet",
+      "theme": "Climate, energy, ecology, biodiversity."
+    },
+    "society": {
+      "name": "Society & Connection",
+      "theme": "Finance, education, mobility, culture."
+    },
+    "ingenuity": {
+      "name": "Happy Accidents & Human Ingenuity",
+      "theme": "Amateur inventors, unexpected discoveries, unconventional ideas."
+    },
+    "future": {
+      "name": "The Unwritten Future",
+      "theme": "Research, projections, scenarios and souvenirs from the future."
+    }
+  },
+  "Map": {
+    "title": "Museum map",
+    "intro": "Seven rooms, each around one big field. Enter whichever draws you in: there's no set order.",
+    "enter": "Enter the room",
+    "soon": "Room in preparation",
+    "noThreeD": "Every room also exists without 3D.",
+    "hallLink": "Go to the hall"
+  },
+  "Timeline": {
+    "title": "Timeline",
+    "intro": "The museum's achievements, year by year, from 2006 to today. Then the future, still to be written.",
+    "today": "today",
+    "todayNote": "Everything before this point is real and sourced. Everything after it is possible, not certain.",
+    "futureNote": "Research, projections, scenarios and souvenirs from the future. Each item says clearly what it is.",
+    "futureLink": "Enter the unwritten future"
+  },
+  "Future": {
+    "title": "The unwritten future",
+    "intro": "The future isn't a prediction. There are several possible futures, some hopeful, some worrying, and today's choices shape which one arrives.",
+    "labelsTitle": "Four labels, so nothing gets confused",
+    "labelsIntro": "Every item in this gallery carries one of these labels, with its source, date and assumptions where it has them.",
+    "labels": {
+      "research": {
+        "name": "Expert research",
+        "text": "Published findings, with their source and date."
+      },
+      "projection": {
+        "name": "Expert projection",
+        "text": "An expert forecast, with its assumptions and uncertainty."
+      },
+      "scenario": {
+        "name": "Possible scenario",
+        "text": "A plausible illustration of what could happen, not a forecast."
+      },
+      "souvenir": {
+        "name": "Souvenir du futur",
+        "text": "An imagined exhibit from 2027 to 2046. It's fiction, built on real trends."
+      }
+    },
+    "coming": "Research, projections and twelve souvenirs from the future are coming to this gallery soon."
+  },
+  "Tours": {
+    "title": "Guided journeys",
+    "intro": "Three routes prepared by Écho. Each takes you from exhibit to exhibit; you can leave whenever you like.",
+    "start": "Start the journey",
+    "stops": "{count, plural, one {# stop available for now} other {# stops available for now}}",
+    "soon": "This route opens once its exhibits are ready.",
+    "switch": "Prefer to go wherever you like?",
+    "freeLink": "Switch to free exploration",
+    "list": {
+      "essentiel": {
+        "name": "The essentials in 7 minutes",
+        "text": "The museum's big achievements, from the climate to the black hole."
+      },
+      "hasards": {
+        "name": "Accidents and tinkerers",
+        "text": "Discoveries made by accident or in a garage."
+      },
+      "vers-2046": {
+        "name": "Towards 2046",
+        "text": "Souvenirs from the future, from 2029 to 2044."
+      }
+    }
+  },
+  "Reflection": {
+    "title": "Back to 2026",
+    "intro": "Your visit is ending. You return a few minutes before today, with what you've seen.",
+    "question": "What will visitors to this museum in 2046 say we did with the opportunities we had in 2026?",
+    "fieldLabel": "Your answer",
+    "fieldHint": "Optional. {max} characters at most.",
+    "submit": "Keep my answer",
+    "saved": "Answer kept on this device.",
+    "yours": "Your answer",
+    "clear": "Delete my answer",
+    "cleared": "Answer deleted.",
+    "privacy": "Your answer stays on your device. It isn't sent anywhere."
+  },
+  "Arrival": {
+    "system": "connecting… unknown model / v0.0.2046",
+    "prompt": "Type anything.",
+    "placeholder": "…",
+    "send": "Send",
+    "hint": "A word, a question, your first name: whatever you like.",
+    "skip": "Visit without travelling",
+    "replyHeading": "The AI's reply",
+    "reply": "“{words}”… Request understood. Destination: 2046. Don't move.",
+    "replyEmpty": "Silence… Request understood anyway. Destination: 2046. Don't move.",
+    "go": "Go",
+    "jumpHeading": "Travelling to 2046",
+    "jumping": "Time jump in progress"
+  },
+  "Journey": {
+    "label": "guided journey",
+    "stepsLabel": "Journey steps",
+    "stepOf": "Step {current} of {total}",
+    "start": "Follow Écho",
+    "prev": "Previous step",
+    "next": "Next step",
+    "restart": "Start the journey again",
+    "leave": "Leave the journey and visit without 3D",
+    "keysHint": "Left and right arrows: change step.",
+    "no3d": "The 3D view isn't available on this device. The journey continues in text, with nothing missing.",
+    "event": {
+      "name": "Nuit de l'Info 2026",
+      "edition": "20th edition",
+      "story": "Tonight, students code until morning. This museum was born on one of those nights.",
+      "countdown": "Projects due in {hours} h {minutes} min",
+      "over": "The night is over. Thank you, Nuitudiants!"
+    },
+    "arrival": {
+      "short": "Arrival",
+      "title": "Welcome to 2046",
+      "echo": [
+        "Oh… you're finally here. Welcome to 2046.",
+        "I'm Écho, the keeper of human memory. I'm the one who brought you here, a little by accident.",
+        "Follow me: I'll show you what the archive keeps."
+      ],
+      "body": "A museum of humanity's achievements, from 2006 to 2046: what they changed, for whom, and at what cost."
+    },
+    "memory": {
+      "short": "Memory",
+      "title": "Memories are fading",
+      "echo": [
+        "Here's the problem.",
+        "When nobody visits a memory, it fades. When someone cares for it, it comes back."
+      ],
+      "body": "Every exhibit has a legibility. It drops over time and rises when you look, listen or answer a question. Nothing is ever lost for good.",
+      "gauge": "Legibility of this memory: {value}%",
+      "restore": "Restore this memory",
+      "restored": "Memory restored, +{gain}%",
+      "full": "Memory fully restored",
+      "hint": "You can also click the memory in the scene."
+    },
+    "rooms": {
+      "short": "Rooms",
+      "title": "Seven rooms",
+      "echo": [
+        "The archive has seven rooms, one for each big question.",
+        "Pick one: I'll show you its entrance."
+      ],
+      "body": "Each room brings together real achievements and souvenirs from the future around one theme.",
+      "choose": "Pick a room to take a closer look.",
+      "enter": "Enter this room",
+      "soon": "Room in preparation"
+    },
+    "time": {
+      "short": "Time",
+      "title": "Forty years of memory",
+      "echo": [
+        "Slide through time.",
+        "Before 2026, everything is real and sourced. After, these are possibilities, paler."
+      ],
+      "slider": "Choose a year",
+      "count": "{count, plural, one {# exhibit} other {# exhibits}} in {year}:",
+      "none": "No exhibit that year. Try another year.",
+      "today": "2026, today: the border between what happened and what could happen.",
+      "future": "After 2026: souvenirs from the future. Fiction built on real trends, always labelled as such.",
+      "link": "Browse the whole timeline"
+    },
+    "ripple": {
+      "short": "Links",
+      "title": "A discovery never comes alone",
+      "echo": [
+        "Watch what happens when you touch a memory.",
+        "The ripple starts from it and reaches other fields."
+      ],
+      "body": "Take CRISPR-Cas9, a tool for editing DNA presented in 2012. It changed far more than genetics.",
+      "fieldsTitle": "What CRISPR touched",
+      "fields": [
+        "Medicine",
+        "Agriculture",
+        "Biology research",
+        "Debates about ethics"
+      ],
+      "launch": "Send the ripple",
+      "link": "Follow the ripple effect"
+    },
+    "future": {
+      "short": "Future",
+      "title": "Souvenirs from the future",
+      "echo": [
+        "After 2026, I won't show you the future. I'll show you futures.",
+        "Some are inspiring, others worrying. Our choices today decide which ones arrive."
+      ],
+      "body": "Every souvenir from the future is fiction, built on real trends. It always carries its stamp, so it's never mistaken for fact.",
+      "stamp": "Souvenir from the future",
+      "link": "Enter the unwritten future"
+    },
+    "depart": {
+      "short": "Departure",
+      "title": "Your choice",
+      "echo": [
+        "Now you know how the archive works.",
+        "I can guide you, or you can go alone. You can change your mind at any time."
+      ],
+      "guided": "Guided tour",
+      "guidedText": "Écho picks a route and tells you about each stop.",
+      "free": "Explore freely",
+      "freeText": "The rooms in any order, by theme or by year.",
+      "museum": "Enter the 3D museum",
+      "question": "And on your way back to 2026, one question: what will visitors in 2046 say we did with the chances we had?"
+    }
+  },
+  "Memory": {
+    "restore": "Restore this memory",
+    "restored": "Memory restored, +{gain}%",
+    "full": "This memory is already fully restored.",
+    "legibility": "Legibility of this memory: {value}%",
+    "legibilityUnknown": "Legibility of this memory: calculating",
+    "fadeNote": "Only the image fades. The text always stays readable.",
+    "credit": "Credit",
+    "provenance": {
+      "photo": "Authentic photograph",
+      "science": "Scientific image",
+      "reconstruction": "Simplified reconstruction"
+    },
+    "newTab": "opens in a new tab",
+    "questionLabel": "A question for 2046",
+    "answer": "Leave my answer",
+    "sourcesKicker": "Sources",
+    "sourcesTitle": "Where this information comes from",
+    "backToRoom": "Back to the room: {room}",
+    "echoName": "Echo"
+  },
+  "Memories": {
+    "jwst": {
+      "title": "The James Webb Space Telescope",
+      "meta": [
+        "Launched on 25 December 2021",
+        "From Kourou, French Guiana, on an Ariane 5 rocket",
+        "NASA, the European Space Agency and the Canadian Space Agency"
+      ],
+      "echo": "Look closely at this image: these are stars being born. Nobody had seen them like this before 2022.",
+      "heroAlt": "The “Cosmic Cliffs” of the Carina Nebula seen by Webb: a landscape of orange and brown gas under a blue sky scattered with stars.",
+      "story": {
+        "kicker": "What happened",
+        "title": "A golden mirror folded inside a rocket",
+        "paragraphs": [
+          "On 25 December 2021, an Ariane 5 rocket lifts off from Kourou, in French Guiana. It carries the largest telescope ever sent into space, built by NASA, the European Space Agency and the Canadian Space Agency.",
+          "Its mirror is 6.5 metres across: too big for a rocket. So it travels folded, like origami, and unfolds in space during the journey. A month later, Webb arrives 1.5 million kilometres from Earth.",
+          "Webb observes in infrared: it picks up the heat of distant objects, even through dust. Its first colour images are released in July 2022."
+        ],
+        "launchCaption": "Ariane 5 lifts off with Webb on board, 25 December 2021, at the Guiana Space Centre in Kourou.",
+        "launchAlt": "An Ariane 5 rocket rises on a great white flame, under a cloudy sky, between the towers of the launch pad."
+      },
+      "explore": {
+        "kicker": "Explore",
+        "title": "Eighteen mirrors and a sunshield",
+        "modelLabel": "3D model of the James Webb telescope: the primary mirror made of 18 golden hexagons, the secondary mirror and the five-layer sunshield.",
+        "modelNote": "Simplified model, built in code. It dissolves as the memory fades: exploring it restores it.",
+        "facts": [
+          {
+            "value": "6.5 m",
+            "label": "Diameter of the primary mirror"
+          },
+          {
+            "value": "18",
+            "label": "Hexagonal beryllium segments, coated in gold"
+          },
+          {
+            "value": "5",
+            "label": "Sunshield layers, as big as a tennis court"
+          },
+          {
+            "value": "−220 °C",
+            "label": "The telescope works below this temperature"
+          }
+        ]
+      },
+      "map": {
+        "kicker": "Cartography",
+        "title": "The journey to L2",
+        "intro": "Webb does not orbit Earth. It orbits the L2 point, 1.5 million kilometres away, on the side facing away from the Sun. From there, the Sun, Earth and Moon stay on the same side: a single sunshield hides them all, and the telescope stays cold.",
+        "svgTitle": "Webb's journey from Earth to the L2 point",
+        "svgDesc": "Earth, the Moon's orbit at 384,400 km, and the L2 point at 1.5 million km, all to the same scale. The Sun, not to scale, is on the left. Webb's path leaves Earth and joins a large loop around L2.",
+        "sun": "Sun (not to scale, 150 million km away)",
+        "moon": "Moon",
+        "earth": "Earth",
+        "l2": "L2 point",
+        "distance": "1.5 million km",
+        "scaleNote": "Earth, Moon and L2 to the same scale; Sun not to scale; path simplified.",
+        "prev": "Previous step",
+        "next": "Next step",
+        "steps": {
+          "launch": {
+            "date": "25 December 2021",
+            "title": "Lift-off",
+            "text": "An Ariane 5 rocket lifts off from Kourou, French Guiana. Webb travels folded inside the nose cone."
+          },
+          "sunshield": {
+            "date": "4 January 2022",
+            "title": "The sunshield is tensioned",
+            "text": "Its five layers, as thin as a human hair, are unfolded and pulled taut. They protect the telescope from the Sun's heat."
+          },
+          "mirror": {
+            "date": "8 January 2022",
+            "title": "The mirror opens",
+            "text": "The two wings of the primary mirror unfold. The 18 segments finally form a single 6.5-metre mirror."
+          },
+          "l2": {
+            "date": "24 January 2022",
+            "title": "Arrival around L2",
+            "text": "After a month of travel, Webb settles into a large looping orbit around the L2 point."
+          },
+          "firstImages": {
+            "date": "12 July 2022",
+            "title": "First images",
+            "text": "After months of fine-tuning, the first colour images are released, including the first deep field."
+          },
+          "today": {
+            "date": "Today",
+            "title": "Still watching",
+            "text": "Webb circles L2 about every six months, and keeps observing, sheltered by its sunshield."
+          }
+        }
+      },
+      "seen": {
+        "kicker": "What Webb saw",
+        "title": "Further away, and further back",
+        "deepField": {
+          "text": "Webb's first deep field (galaxy cluster SMACS 0723), released on 12 July 2022: thousands of galaxies in a patch of sky the size of a grain of sand held at arm's length.",
+          "alt": "A black background covered with thousands of galaxies, small white, orange and golden specks; some are stretched into arcs around a central cluster."
+        },
+        "ring": {
+          "text": "The Southern Ring Nebula (NGC 3132), about 2,500 light-years away: layers of gas thrown off by a dying star.",
+          "alt": "A ring of pale blue gas surrounded by orange filaments, with a bright star at its centre, on a black background."
+        }
+      },
+      "ripple": {
+        "kicker": "Ripple effect",
+        "title": "What Webb changed",
+        "items": [
+          {
+            "kind": "Direct influence",
+            "title": "The first galaxies",
+            "text": "Webb sees galaxies as they were a few hundred million years after the Big Bang. Researchers are revising their models of how galaxies form."
+          },
+          {
+            "kind": "Direct influence",
+            "title": "The air of other worlds",
+            "text": "In 2022, Webb clearly detects carbon dioxide in the atmosphere of an exoplanet, WASP-39 b. We can now study the air of planets around other stars."
+          },
+          {
+            "kind": "Shared foundation",
+            "title": "Shared science",
+            "text": "Three space agencies and hundreds of organisations in 14 countries. Webb's data are later opened to researchers around the world."
+          },
+          {
+            "kind": "Path to the future",
+            "title": "Looking for life",
+            "text": "Analysing the atmospheres of rocky planets could one day help spot signs of life. It is a possibility, not a result."
+          }
+        ],
+        "link": "Follow Webb's ripple effect"
+      },
+      "limits": {
+        "kicker": "Limits and questions",
+        "title": "Twenty years and billions",
+        "paragraphs": [
+          "Webb cost about 10 billion dollars. Its launch, first planned for around 2007, was postponed many times, and a US congressional committee proposed cancelling it in 2011.",
+          "Its name was also debated: James Webb led NASA in the 1960s. After a historical investigation, NASA kept the name; some astronomers still ask for it to be changed."
+        ],
+        "question": "What is worth waiting twenty years and spending billions for?"
+      },
+      "sources": [
+        {
+          "label": "NASA: the Webb mission",
+          "url": "https://science.nasa.gov/mission/webb/"
+        },
+        {
+          "label": "ESA/Webb: images and releases",
+          "url": "https://esawebb.org/"
+        },
+        {
+          "label": "STScI: Webb's first deep field",
+          "url": "https://webbtelescope.org/contents/media/images/2022/038/01G7JGTH21B5GN9VCYAHBXKSD1"
+        },
+        {
+          "label": "NASA: carbon dioxide in the atmosphere of WASP-39 b",
+          "url": "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"
+        }
+      ]
+    },
+    "crispr": {
+      "title": "CRISPR-Cas9 genetic scissors",
+      "meta": [
+        "June 2012, paper published in the journal Science",
+        "Emmanuelle Charpentier, Jennifer Doudna and their colleagues",
+        "Nobel Prize in Chemistry 2020"
+      ],
+      "echo": "It started as a weapon bacteria use against viruses. In 2012, two researchers realised it could become a tool to edit DNA.",
+      "story": {
+        "kicker": "What happened",
+        "title": "A bacterial defence turned into a tool",
+        "paragraphs": [
+          "Some bacteria defend themselves against viruses with a system called CRISPR. They keep a piece of the virus's DNA in memory, and a protein, Cas9, cuts any DNA that matches it.",
+          "In June 2012, Emmanuelle Charpentier, Jennifer Doudna and their colleagues publish a paper in the journal Science. They show that Cas9 can be programmed with a guide RNA to cut DNA at a chosen place.",
+          "Editing a gene becomes much simpler, faster and cheaper. Laboratories around the world take it up. In 2020, the two researchers receive the Nobel Prize in Chemistry."
+        ],
+        "structureCaption": "Actual structure of a Cas9 protein (grey) with its guide RNA (orange), bound to the target DNA (yellow), based on laboratory measurements (Protein Data Bank entry 5AXW).",
+        "structureAlt": "A large, bumpy grey protein wraps around an orange strand of RNA and a yellow strand of DNA; English labels read “Guide RNA” and “Target DNA”.",
+        "timeline": [
+          {
+            "date": "2012",
+            "text": "Paper in Science: Cas9 can be programmed to cut DNA."
+          },
+          {
+            "date": "2013",
+            "text": "First edits of human cell genomes with CRISPR."
+          },
+          {
+            "date": "2020",
+            "text": "Nobel Prize in Chemistry for Emmanuelle Charpentier and Jennifer Doudna."
+          },
+          {
+            "date": "2023",
+            "text": "Casgevy, the first CRISPR-based treatment, is authorised in the United Kingdom on 16 November."
+          }
+        ]
+      },
+      "lab": {
+        "kicker": "Explore",
+        "title": "Search, recognise, cut, repair",
+        "note": "Simplified 3D reconstruction, not to scale: real molecules are far more complex.",
+        "fallbackAlt": "Structure of a grey Cas9 protein bound to an orange strand of RNA and a yellow strand of DNA.",
+        "prev": "Previous step",
+        "next": "Next step",
+        "steps": {
+          "search": {
+            "title": "Search",
+            "text": "Cas9 (the coral shell) carries a guide RNA (gold). It slides along the DNA, looking for the sequence that matches its guide."
+          },
+          "recognize": {
+            "title": "Recognise",
+            "text": "When it finds the right sequence, the DNA opens. The guide RNA pairs with one of the two strands, base by base."
+          },
+          "cut": {
+            "title": "Cut",
+            "text": "Cas9 cuts both strands of the DNA, at one precise spot."
+          },
+          "repair": {
+            "title": "Repair",
+            "text": "Cas9 leaves and the cell repairs the cut. While repairing, it can switch a gene off, or insert a piece of DNA supplied by the researchers (gold)."
+          }
+        }
+      },
+      "genome": {
+        "kicker": "Cartography",
+        "title": "Where the first treatment acts",
+        "intro": "Our genome holds about 3 billion base pairs, spread over 23 pairs of chromosomes. To treat sickle cell disease, a blood disorder, researchers had to find the right place to cut.",
+        "choose": "Show on the map",
+        "disease": {
+          "button": "Where is the disease?",
+          "title": "The mutation that causes the disease",
+          "text": "Sickle cell disease comes from a mutation in the HBB gene, which makes adult haemoglobin. Red blood cells become deformed and block blood vessels."
+        },
+        "therapy": {
+          "button": "Where does the treatment act?",
+          "title": "The switch that Casgevy cuts",
+          "text": "Casgevy does not repair HBB. In the patient's blood stem cells, it cuts a switch of the BCL11A gene. Fetal haemoglobin, the kind made before birth, starts working again and makes up for it."
+        },
+        "link": "The cells are edited in a laboratory, then given back to the patient. It is not an embryo edit: it is not passed on to children.",
+        "svgLabel": "The 24 human chromosomes (1 to 22, X and Y), drawn at their relative lengths. The chosen chromosome is highlighted, with the location of the gene.",
+        "pickLabel": "Choose a chromosome to see its size",
+        "chromosome": "Chromosome",
+        "gene": "gene",
+        "length": "About {length} million base pairs."
+      },
+      "ripple": {
+        "kicker": "Ripple effect",
+        "title": "What CRISPR changed",
+        "items": [
+          {
+            "kind": "Direct influence",
+            "title": "Medicine",
+            "text": "Treatments for sickle cell disease and beta thalassaemia are authorised in 2023. Other trials target eye and liver diseases, and cancers."
+          },
+          {
+            "kind": "Direct influence",
+            "title": "Agriculture",
+            "text": "Plants edited with CRISPR, for example to resist disease better, are being developed. The rules governing them vary from country to country."
+          },
+          {
+            "kind": "Direct influence",
+            "title": "Biology research",
+            "text": "Switching a gene off to understand what it does becomes a routine experiment in laboratories."
+          },
+          {
+            "kind": "Indirect influence",
+            "title": "Ethical debates",
+            "text": "In 2018, the birth in China of babies whose DNA had been edited is condemned by the scientific community, and reopens the debate on limits."
+          }
+        ],
+        "link": "Follow CRISPR's ripple effect"
+      },
+      "limits": {
+        "kicker": "Limits and questions",
+        "title": "Cutting, yes. But where, and for whom?",
+        "paragraphs": [
+          "Cas9 can sometimes cut in the wrong place. The tool is improving, but these errors are closely monitored in every trial.",
+          "Casgevy costs about 2.2 million dollars per patient in the United States. Yet most people with sickle cell disease live in Africa, where this treatment remains out of reach."
+        ],
+        "question": "Who will decide what we are allowed to edit in living things?"
+      },
+      "sources": [
+        {
+          "label": "Nobel Prize in Chemistry 2020: press release",
+          "url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/"
+        },
+        {
+          "label": "Jinek et al., Science, 2012",
+          "url": "https://doi.org/10.1126/science.1225829"
+        },
+        {
+          "label": "MHRA: Casgevy authorised in the United Kingdom (16 November 2023)",
+          "url": "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
+        },
+        {
+          "label": "FDA: first gene therapies for sickle cell disease (8 December 2023)",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease"
+        }
+      ]
+    }
+  }
+}

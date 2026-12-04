@@ -43,6 +43,18 @@ Modifications de `alphafold.webp` : seul le panneau d de la figure a été conse
 | `espace.webp` | Premier champ profond du télescope James Webb | NASA, ESA, CSA, STScI | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg) |
 | `technologie.webp` | Tunnel du LHC, CERN | Maximilien Brice, CERN | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Views_of_the_LHC_tunnel_sector_3-4,_tirage_2.jpg) |
 
+## Souvenirs (`memoires/`)
+
+| Fichier | Sujet | Auteur | Licence | Source |
+|---|---|---|---|---|
+| `james-webb/lancement.webp` | Décollage d'Ariane 5 avec Webb, Kourou, 25 décembre 2021 | NASA, Chris Gunn | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Launch_(NHQ202112250022).jpg) |
+| `james-webb/premier-champ-profond.webp` | Premier champ profond de Webb, amas SMACS 0723 | NASA, ESA, CSA, STScI | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg) |
+| `james-webb/nebuleuse-anneau-sud.webp` | Nébuleuse de l'Anneau austral (NGC 3132) | NASA, ESA, CSA, STScI | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Southern_Ring_Nebula_by_Webb_Telescope_(2022).jpg) |
+
+## Vignettes (`vignettes/`)
+
+Carrés de 384 px recadrés au centre à partir des images ci-dessus (`expositions/` et `memoires/`). Chaque vignette garde l'auteur et la licence de son image d'origine.
+
 ## Ambiance (`ambiance/`)
 
 | Fichier | Sujet | Auteur | Licence | Source |
