@@ -3,6 +3,7 @@
 import { Canvas } from "@react-three/fiber";
 import { useEffect, useState, type MutableRefObject } from "react";
 import type { HallLayout } from "./hallLayout";
+import { HALL_THEME } from "./hallTheme";
 import MuseumExterior from "./MuseumExterior";
 import MuseumHallScene from "./MuseumHallScene";
 import VisitorAvatar, { type VisitorPose, type WalkTarget } from "./VisitorAvatar";
@@ -58,15 +59,17 @@ export default function MuseumHallCanvas({
       gl={{ antialias: true }}
       camera={{ fov: 46, near: 0.2, far: 140, position: [0, 5.2, 35] }}
       role="img"
-      aria-label="Musée virtuel en 3D HUMANITY 2046 : façade extérieure, grand hall avec rotonde, cadres des réalisations et visiteur animé."
+      aria-label="Musée virtuel en 3D HUMANITY 2046 : façade en pierre claire, grand hall lumineux avec rotonde, cadres des réalisations et visiteur animé."
     >
-      <color attach="background" args={["#081421"]} />
-      <fog attach="fog" args={["#081421", 28, 72]} />
+      {/* Lumière de jour douce, comme sous la verrière d'un musée moderne */}
+      <color attach="background" args={[HALL_THEME.sky]} />
+      <fog attach="fog" args={[HALL_THEME.sky, 45, 110]} />
 
-      <ambientLight intensity={0.75} />
-      <directionalLight position={[12, 22, 18]} intensity={1.15} color="#f2f6fa" />
-      <pointLight position={[0, 7.5, 0]} intensity={35} distance={28} color="#00d9ff" />
-      <pointLight position={[0, 6.5, 25]} intensity={28} distance={26} color="#8b5cf6" />
+      <hemisphereLight args={["#ffffff", "#cbbfae", 1.25]} />
+      <ambientLight intensity={0.25} />
+      <directionalLight position={[14, 30, 20]} intensity={1.5} color="#fff3e0" />
+      <directionalLight position={[-16, 18, -10]} intensity={0.45} color="#e6efff" />
+      <pointLight position={[0, 7.5, 0]} intensity={30} distance={22} color="#fff8ec" />
 
       <MuseumExterior
         phase={phase === "hall" ? "entering" : phase}

@@ -19,6 +19,7 @@ import {
 import DissolvingObject, { type Palette } from "../DissolvingObject";
 import { buildObject } from "../objects/builders";
 import type { FramePlacement, HeritagePlacement, WingPlacement } from "./hallLayout";
+import { HALL_THEME } from "./hallTheme";
 
 function useImageTexture(src?: string): Texture | null {
   const [texture, setTexture] = useState<Texture | null>(null);
@@ -67,39 +68,38 @@ function makePlaqueTexture(
   canvas.height = 180;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    ctx.fillStyle = "#0b1a2b";
+    // Cartel de musée : carton blanc, texte sombre, liseré de la couleur de salle.
+    ctx.fillStyle = HALL_THEME.mat;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.strokeStyle = discovered ? roomColor : "#274463";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(4, 4, canvas.width - 8, canvas.height - 8);
-
     ctx.fillStyle = roomColor;
-    ctx.font = "bold 24px sans-serif";
-    ctx.fillText(`${year} · ${roomName.toUpperCase()}`, 24, 44);
+    ctx.fillRect(0, 0, 10, canvas.height);
 
-    ctx.fillStyle = discovered ? "#00d9ff" : "#9fb3c8";
+    ctx.fillStyle = HALL_THEME.muted;
+    ctx.font = "600 22px sans-serif";
+    ctx.fillText(`${year} · ${roomName.toUpperCase()}`, 30, 44);
+
+    ctx.fillStyle = discovered ? HALL_THEME.accent : HALL_THEME.muted;
     ctx.font = "600 20px sans-serif";
     const status = `${eraLabel} · ${discovered ? "✓ Restauré" : "Effacé"}`;
     const statusWidth = ctx.measureText(status).width;
     ctx.fillText(status, canvas.width - statusWidth - 24, 44);
 
-    ctx.fillStyle = "#f2f6fa";
+    ctx.fillStyle = HALL_THEME.text;
     ctx.font = "bold 28px sans-serif";
     const words = title.split(" ");
     let line = "";
     let y = 94;
     for (const word of words) {
       const test = line ? `${line} ${word}` : word;
-      if (ctx.measureText(test).width > canvas.width - 48 && line) {
-        ctx.fillText(line, 24, y);
+      if (ctx.measureText(test).width > canvas.width - 54 && line) {
+        ctx.fillText(line, 30, y);
         line = word;
         y += 36;
       } else {
         line = test;
       }
     }
-    if (line) ctx.fillText(line, 24, y);
+    if (line) ctx.fillText(line, 30, y);
   }
   const tex = new CanvasTexture(canvas);
   tex.colorSpace = SRGBColorSpace;
@@ -113,29 +113,29 @@ function makeHallMapTexture(wings: WingPlacement[]): CanvasTexture {
   canvas.height = 420;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    ctx.fillStyle = "#081421";
+    ctx.fillStyle = HALL_THEME.mat;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = "#00d9ff";
+    ctx.strokeStyle = HALL_THEME.stoneDark;
     ctx.lineWidth = 4;
     ctx.strokeRect(6, 6, canvas.width - 12, canvas.height - 12);
 
-    ctx.fillStyle = "#00d9ff";
+    ctx.fillStyle = HALL_THEME.text;
     ctx.font = "bold 28px sans-serif";
     ctx.fillText("CARTE DU HALL · HUMANITY 2046", 28, 48);
 
-    ctx.fillStyle = "#9fb3c8";
+    ctx.fillStyle = HALL_THEME.muted;
     ctx.font = "20px sans-serif";
     ctx.fillText("Réalisations anciennes (2006–2015) & modernes (2019–2026)", 28, 82);
 
     // Schéma des 4 ailes autour de la rotonde
     const cx = canvas.width / 2;
     const cy = 245;
-    ctx.strokeStyle = "#2b4b6e";
+    ctx.strokeStyle = HALL_THEME.floorInlay;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(cx, cy, 38, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.fillStyle = "#00d9ff";
+    ctx.fillStyle = HALL_THEME.accent;
     ctx.font = "bold 16px sans-serif";
     ctx.fillText("ROTONDE", cx - 38, cy + 5);
 
@@ -148,20 +148,22 @@ function makeHallMapTexture(wings: WingPlacement[]): CanvasTexture {
 
     for (const wing of wings) {
       const [bx, by] = coords[wing.room.id] ?? [48, 128];
-      ctx.fillStyle = "#102a43";
+      ctx.fillStyle = "#ffffff";
       ctx.fillRect(bx, by, 212, 92);
-      ctx.strokeStyle = wing.room.color;
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = HALL_THEME.stoneDark;
+      ctx.lineWidth = 2;
       ctx.strokeRect(bx, by, 212, 92);
-
       ctx.fillStyle = wing.room.color;
+      ctx.fillRect(bx, by, 8, 92);
+
+      ctx.fillStyle = HALL_THEME.text;
       ctx.font = "bold 22px sans-serif";
       ctx.fillText(wing.room.name, bx + 16, by + 36);
 
-      ctx.fillStyle = "#f2f6fa";
+      ctx.fillStyle = HALL_THEME.text;
       ctx.font = "18px sans-serif";
       ctx.fillText(`${wing.room.exhibitionIds.length} cadres · Cliquer pour`, bx + 16, by + 62);
-      ctx.fillStyle = "#9fb3c8";
+      ctx.fillStyle = HALL_THEME.muted;
       ctx.font = "16px sans-serif";
       ctx.fillText("ouvrir la chronologie", bx + 16, by + 82);
     }
@@ -218,7 +220,7 @@ export function ExhibitFrame({
   }, [hovered]);
 
   const active = hovered || highlighted;
-  const frameColor = active ? "#00d9ff" : discovered ? placement.room.color : "#345270";
+  const frameColor = active ? HALL_THEME.accent : HALL_THEME.frame;
 
   return (
     <group
@@ -234,27 +236,26 @@ export function ExhibitFrame({
       }}
       onPointerOut={() => setHovered(false)}
     >
-      {/* Socle / colonne murale sous le cadre */}
-      <mesh position={[0, -1.65, -0.1]}>
-        <boxGeometry args={[0.9, 1.4, 0.45]} />
-        <meshStandardMaterial color="#0d2238" roughness={0.5} metalness={0.4} />
-      </mesh>
-
-      {/* Cadre lumineux */}
+      {/* Cadre noir fin (bleu au survol) */}
       <mesh position={[0, 0.2, 0]}>
-        <boxGeometry args={[2.52, 1.68, 0.14]} />
+        <boxGeometry args={[2.62, 1.78, 0.08]} />
         <meshStandardMaterial
-          color="#102a43"
-          emissive={frameColor}
-          emissiveIntensity={active ? 0.9 : discovered ? 0.45 : 0.14}
-          roughness={0.35}
-          metalness={0.5}
+          color={frameColor}
+          emissive={active ? HALL_THEME.accent : "#000000"}
+          emissiveIntensity={active ? 0.35 : 0}
+          roughness={0.45}
+          metalness={0.2}
         />
+      </mesh>
+      {/* Passe-partout blanc */}
+      <mesh position={[0, 0.2, 0.042]}>
+        <planeGeometry args={[2.46, 1.62]} />
+        <meshStandardMaterial color={HALL_THEME.mat} roughness={0.95} />
       </mesh>
 
       {/* Tableau / Image de l'exposition */}
-      <mesh position={[0, 0.2, 0.08]}>
-        <planeGeometry args={[2.28, 1.44]} />
+      <mesh position={[0, 0.2, 0.046]}>
+        <planeGeometry args={[2.2, 1.38]} />
         {/* La clé force three.js à recompiler le matériau quand l'image arrive :
             sans elle, le matériau créé sans `map` reste sans image (cadre noir). */}
         <meshBasicMaterial
@@ -273,19 +274,13 @@ export function ExhibitFrame({
       </mesh>
 
       {/* Cartel lisible sous le cadre */}
-      <mesh position={[0, -0.96, 0.09]}>
-        <planeGeometry args={[2.28, 0.72]} />
-        <meshBasicMaterial map={plaqueTexture} />
+      <mesh position={[0, -1.02, 0.012]}>
+        <boxGeometry args={[2.0, 0.66, 0.02]} />
+        <meshStandardMaterial color={HALL_THEME.wallShadow} roughness={0.9} />
       </mesh>
-
-      {/* Pastille d'ère (ancien vs moderne) */}
-      <mesh position={[1.05, 0.96, 0.1]}>
-        <sphereGeometry args={[0.09, 14, 14]} />
-        <meshStandardMaterial
-          color={placement.era === "ancien" ? "#a5b4fc" : "#00d9ff"}
-          emissive={placement.era === "ancien" ? "#a5b4fc" : "#00d9ff"}
-          emissiveIntensity={1.2}
-        />
+      <mesh position={[0, -1.02, 0.024]}>
+        <planeGeometry args={[1.96, 0.62]} />
+        <meshBasicMaterial map={plaqueTexture} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -509,7 +504,7 @@ export function HeritagePedestal({
   const webbPalette: Palette = useMemo(
     () => ({
       domain: placement.room.color,
-      accent: "#00d9ff",
+      accent: HALL_THEME.accent,
       accent2: "#8b5cf6",
       text: "#f2f6fa",
       muted: "#9fb3c8",
@@ -544,22 +539,44 @@ export function HeritagePedestal({
       }}
       onPointerOut={() => setHovered(false)}
     >
-      {/* Socle cylindrique */}
-      <mesh position={[0, 0.55, 0]}>
-        <cylinderGeometry args={[1.05, 1.25, 1.1, 24]} />
-        <meshStandardMaterial color="#102a43" roughness={0.4} metalness={0.5} />
+      {/* Socle de pierre et vitrine en verre */}
+      <mesh position={[0, 0.06, 0]}>
+        <boxGeometry args={[1.5, 0.12, 1.5]} />
+        <meshStandardMaterial color={HALL_THEME.skirting} roughness={0.6} />
       </mesh>
-      <mesh position={[0, 1.12, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[1.02, 0.045, 12, 48]} />
+      <mesh position={[0, 0.62, 0]}>
+        <boxGeometry args={[1.36, 1.0, 1.36]} />
+        <meshStandardMaterial color={HALL_THEME.stone} roughness={0.4} />
+      </mesh>
+      <mesh position={[0, 1.15, 0]}>
+        <boxGeometry args={[1.46, 0.06, 1.46]} />
         <meshStandardMaterial
-          color={hovered ? "#00d9ff" : placement.room.color}
-          emissive={hovered ? "#00d9ff" : placement.room.color}
-          emissiveIntensity={hovered ? 1.8 : 1.0}
+          color={hovered ? HALL_THEME.accent : HALL_THEME.metal}
+          emissive={hovered ? HALL_THEME.accent : "#000000"}
+          emissiveIntensity={hovered ? 0.5 : 0}
+          roughness={0.3}
+          metalness={0.7}
         />
+      </mesh>
+      <mesh position={[0, 2.18, 0]}>
+        <boxGeometry args={[1.4, 2.0, 1.4]} />
+        <meshStandardMaterial
+          color={HALL_THEME.glass}
+          transparent
+          opacity={0.14}
+          roughness={0.05}
+          metalness={0.1}
+          depthWrite={false}
+        />
+      </mesh>
+      {/* Petit cartel en laiton sur la face avant du socle */}
+      <mesh position={[0, 0.82, 0.685]}>
+        <boxGeometry args={[0.7, 0.16, 0.01]} />
+        <meshStandardMaterial color="#b08d57" roughness={0.35} metalness={0.8} />
       </mesh>
 
       {/* Sculpture spécifique au domaine */}
-      <group ref={spinRef} position={[0, 2.25, 0]}>
+      <group ref={spinRef} position={[0, 2.15, 0]}>
         {placement.room.id === "espace" && webbObject ? (
           <group scale={0.18}>
             <DissolvingObject
@@ -574,7 +591,9 @@ export function HeritagePedestal({
         ) : placement.room.id === "sante" ? (
           <DnaHelix />
         ) : (
-          <AtomModel reduceMotion={reduceMotion} />
+          <group scale={0.8}>
+            <AtomModel reduceMotion={reduceMotion} />
+          </group>
         )}
       </group>
     </group>
@@ -618,20 +637,22 @@ export function HallMapKiosk({
     >
       <mesh position={[0, 0.65, 0]}>
         <boxGeometry args={[2.2, 1.3, 0.6]} />
-        <meshStandardMaterial color="#102a43" roughness={0.4} metalness={0.5} />
+        <meshStandardMaterial color={HALL_THEME.stone} roughness={0.45} />
       </mesh>
-      <group position={[0, 1.38, 0.05]} rotation={[-0.45, 0, 0]}>
+      <group position={[0, 2.0, 0.1]} rotation={[-0.45, 0, 0]}>
         <mesh>
           <boxGeometry args={[2.5, 1.65, 0.08]} />
           <meshStandardMaterial
-            color="#0b1d30"
-            emissive={hovered ? "#00d9ff" : "#102a43"}
-            emissiveIntensity={hovered ? 0.6 : 0.2}
+            color={hovered ? HALL_THEME.accent : HALL_THEME.bronze}
+            emissive={hovered ? HALL_THEME.accent : "#000000"}
+            emissiveIntensity={hovered ? 0.4 : 0}
+            roughness={0.4}
+            metalness={0.6}
           />
         </mesh>
         <mesh position={[0, 0, 0.05]}>
           <planeGeometry args={[2.32, 1.5]} />
-          <meshBasicMaterial map={mapTexture} />
+          <meshBasicMaterial map={mapTexture} toneMapped={false} />
         </mesh>
       </group>
     </group>

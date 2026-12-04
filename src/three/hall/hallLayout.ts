@@ -49,8 +49,8 @@ export type HallBounds = {
 };
 
 export const HALL_BOUNDS: HallBounds = {
-  minX: -19,
-  maxX: 19,
+  minX: -15.9,
+  maxX: 15.9,
   minZ: -20,
   maxZ: 18,
   sphereExclusionRadius: 3.1,
@@ -162,7 +162,7 @@ export function buildHallLayout(): HallLayout {
     const cfg = WING_CONFIGS[room.id];
     if (!cfg) continue;
 
-    const wallX = cfg.side * 16.5;
+    const wallX = cfg.side * 16.7; // cadres accrochés au mur de galerie
     const facingYaw = cfg.side === -1 ? Math.PI / 2 : -Math.PI / 2;
     const viewX = cfg.side * 12.8;
 

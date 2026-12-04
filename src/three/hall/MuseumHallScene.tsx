@@ -13,6 +13,7 @@ import {
 import {
   AdditiveBlending,
   BackSide,
+  DoubleSide,
   SRGBColorSpace,
   TextureLoader,
   type Group,
@@ -22,7 +23,9 @@ import { ExhibitFrame, HallMapKiosk, HeritagePedestal } from "./HallExhibits";
 import {
   HALL_SPAWN,
   type HallLayout,
+  type WingPlacement,
 } from "./hallLayout";
+import { HALL_THEME, makeDoorSignTexture, makeStoneTexture } from "./hallTheme";
 import type { VisitorPose, WalkTarget } from "./VisitorAvatar";
 
 type Props = {
@@ -40,11 +43,73 @@ type Props = {
 
 /**
  * Grand Hall du musée 3D HUMANITY 2046 :
- * - rotonde centrale avec la sphère Terre et le faisceau de lumière,
- * - axe chronologique 2006 → 2026 → 2046 au sol,
- * - 4 ailes thématiques avec arches lumineuses, 20 cadres et 4 patrimoines 3D,
+ * - style musée moderne : dallage de pierre claire, murs de galerie blancs, spots sur rail,
+ * - rotonde centrale avec la Terre sur un socle de pierre,
+ * - 4 ailes thématiques avec de vrais encadrements de porte, 20 cadres et 4 patrimoines 3D,
  * - caméra à la 3e personne qui suit le visiteur tout en laissant orbiter.
  */
+/** Encadrement de porte d'une aile : piédroits et linteau en pierre, panneau du nom de salle. */
+function Doorway({ wing }: { wing: WingPlacement }) {
+  const sign = useMemo(
+    () => makeDoorSignTexture(wing.room.name, wing.room.color),
+    [wing.room.name, wing.room.color],
+  );
+  useEffect(() => () => sign.dispose(), [sign]);
+
+  return (
+    <group position={wing.archPosition} rotation={[0, wing.archRotationY, 0]}>
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          <mesh position={[side * 2.15, 2.45, 0]}>
+            <boxGeometry args={[0.7, 4.9, 0.9]} />
+            <meshStandardMaterial color={HALL_THEME.wall} roughness={0.9} />
+          </mesh>
+          <mesh position={[side * 2.15, 0.14, 0]}>
+            <boxGeometry args={[0.76, 0.28, 0.96]} />
+            <meshStandardMaterial color={HALL_THEME.skirting} roughness={0.6} />
+          </mesh>
+        </group>
+      ))}
+      {/* Linteau */}
+      <mesh position={[0, 5.3, 0]}>
+        <boxGeometry args={[5.0, 0.8, 0.9]} />
+        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.9} />
+      </mesh>
+      {/* Tableau de la baie en pierre, fin listel de bronze sur les deux faces */}
+      {[-1, 1].map((side) => (
+        <mesh key={`c${side}`} position={[side * 1.79, 2.45, 0]}>
+          <boxGeometry args={[0.02, 4.9, 0.9]} />
+          <meshStandardMaterial color={HALL_THEME.stoneDark} roughness={0.6} />
+        </mesh>
+      ))}
+      {[1, -1].map((face) =>
+        [-1, 1].map((side) => (
+          <mesh key={`l${face}${side}`} position={[side * 1.82, 2.45, face * 0.455]}>
+            <boxGeometry args={[0.06, 4.9, 0.02]} />
+            <meshStandardMaterial color={HALL_THEME.bronze} roughness={0.4} metalness={0.6} />
+          </mesh>
+        )),
+      )}
+      {/* Seuil */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.008, 0]}>
+        <planeGeometry args={[3.6, 0.9]} />
+        <meshStandardMaterial color={HALL_THEME.stoneDark} roughness={0.5} />
+      </mesh>
+      {/* Panneau du nom de salle, des deux côtés */}
+      {[1, -1].map((face) => (
+        <mesh
+          key={`s${face}`}
+          position={[0, 5.3, face * 0.456]}
+          rotation={[0, face === 1 ? 0 : Math.PI, 0]}
+        >
+          <planeGeometry args={[4.4, 0.69]} />
+          <meshStandardMaterial map={sign} roughness={0.85} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 export default function MuseumHallScene({
   layout,
   poseRef,
@@ -90,6 +155,8 @@ export default function MuseumHallScene({
   }, []);
 
   const seenSet = useMemo(() => new Set(seenIds), [seenIds]);
+  const floorTexture = useMemo(() => makeStoneTexture(10.5, 11), []);
+  useEffect(() => () => floorTexture.dispose(), [floorTexture]);
 
   // Positionne la caméra derrière le visiteur dès l'entrée dans le hall.
   useEffect(() => {
@@ -165,40 +232,30 @@ export default function MuseumHallScene({
         maxPolarAngle={Math.PI / 2 - 0.06}
       />
 
-      {/* Sol cliquable du grand hall */}
+      {/* Sol cliquable du grand hall : dallage de pierre claire */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, 0, -1]}
         onClick={handleFloorClick}
       >
         <planeGeometry args={[42, 44]} />
-        <meshStandardMaterial color="#081421" roughness={0.62} metalness={0.38} />
+        <meshStandardMaterial map={floorTexture} roughness={0.32} metalness={0.05} />
       </mesh>
 
-      {/* Anneaux lumineux de la rotonde au sol */}
-      {[3.4, 6.2, 9.2].map((radius, idx) => (
-        <mesh
-          key={radius}
-          rotation={[-Math.PI / 2, 0, 0]}
-          position={[0, 0.015, 0]}
-        >
-          <ringGeometry args={[radius - 0.05, radius + 0.05, 64]} />
-          <meshBasicMaterial
-            color={idx === 1 ? "#8b5cf6" : "#00d9ff"}
-            transparent
-            opacity={0.35}
-          />
+      {/* Incrustations de pierre plus sombre : cercle de la rotonde et allée centrale */}
+      {[3.3, 3.55].map((radius) => (
+        <mesh key={radius} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]}>
+          <ringGeometry args={[radius - 0.05, radius + 0.05, 96]} />
+          <meshStandardMaterial color={HALL_THEME.floorInlay} roughness={0.4} />
         </mesh>
       ))}
-
-      {/* Axe chronologique central au sol (2006 → 2026 → 2046) */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, -1.5]}>
-        <planeGeometry args={[1.3, 38]} />
-        <meshBasicMaterial color="#00d9ff" transparent opacity={0.16} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 11.6]}>
+        <planeGeometry args={[2.4, 16]} />
+        <meshStandardMaterial color={HALL_THEME.runner} roughness={0.45} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.016, -15.5]}>
-        <planeGeometry args={[1.3, 10]} />
-        <meshBasicMaterial color="#8b5cf6" transparent opacity={0.22} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, -12.2]}>
+        <planeGeometry args={[2.4, 17.6]} />
+        <meshStandardMaterial color={HALL_THEME.runner} roughness={0.45} />
       </mesh>
 
       {/* Indicateur au sol de la destination du visiteur */}
@@ -206,46 +263,77 @@ export default function MuseumHallScene({
         <group ref={markerRef} position={[markerPos[0], 0.03, markerPos[1]]} rotation={[-Math.PI / 2, 0, 0]}>
           <mesh>
             <ringGeometry args={[0.35, 0.5, 24]} />
-            <meshBasicMaterial color="#00d9ff" transparent opacity={0.85} />
+            <meshBasicMaterial color={HALL_THEME.accent} transparent opacity={0.8} />
           </mesh>
         </group>
       )}
 
-      {/* Murs latéraux et mur du fond */}
-      <mesh position={[-19.8, 5, -1]}>
-        <boxGeometry args={[0.8, 10, 44]} />
-        <meshStandardMaterial color="#0a1929" roughness={0.7} />
+      {/* Murs de galerie blanc cassé, plinthes sombres et corniche */}
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          <mesh position={[side * 17.2, 4, -1]}>
+            <boxGeometry args={[0.8, 8, 44]} />
+            <meshStandardMaterial color={HALL_THEME.wall} roughness={0.92} />
+          </mesh>
+          <mesh position={[side * 16.77, 0.14, -1]}>
+            <boxGeometry args={[0.06, 0.28, 44]} />
+            <meshStandardMaterial color={HALL_THEME.skirting} roughness={0.6} />
+          </mesh>
+          <mesh position={[side * 16.7, 7.9, -1]}>
+            <boxGeometry args={[0.3, 0.2, 44]} />
+            <meshStandardMaterial color={HALL_THEME.wallShadow} roughness={0.9} />
+          </mesh>
+          {/* Rail d'éclairage le long du mur */}
+          <mesh position={[side * 15.9, 6.4, -1]}>
+            <boxGeometry args={[0.06, 0.06, 42]} />
+            <meshStandardMaterial color={HALL_THEME.bronze} roughness={0.5} metalness={0.6} />
+          </mesh>
+        </group>
+      ))}
+      <mesh position={[0, 4, -21.4]}>
+        <boxGeometry args={[35.2, 8, 0.8]} />
+        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.92} />
       </mesh>
-      <mesh position={[19.8, 5, -1]}>
-        <boxGeometry args={[0.8, 10, 44]} />
-        <meshStandardMaterial color="#0a1929" roughness={0.7} />
-      </mesh>
-      <mesh position={[0, 5, -22.5]}>
-        <boxGeometry args={[40.4, 10, 0.8]} />
-        <meshStandardMaterial color="#0a1929" roughness={0.7} />
+      <mesh position={[0, 0.14, -20.97]}>
+        <boxGeometry args={[33.6, 0.28, 0.06]} />
+        <meshStandardMaterial color={HALL_THEME.skirting} roughness={0.6} />
       </mesh>
 
-      {/* Lignes architecturales lumineuses le long du plafond */}
-      {[-12, 0, 12].map((x) => (
-        <mesh key={x} position={[x, 9.6, -1]}>
-          <boxGeometry args={[0.14, 0.14, 42]} />
-          <meshStandardMaterial
-            color={x === 0 ? "#00d9ff" : "#8b5cf6"}
-            emissive={x === 0 ? "#00d9ff" : "#8b5cf6"}
-            emissiveIntensity={0.8}
-          />
-        </mesh>
-      ))}
+      {/* Spots sur rail au-dessus de chaque cadre */}
+      {layout.frames.map((frame) => {
+        const side = frame.position[0] < 0 ? -1 : 1;
+        return (
+          <group
+            key={`spot-${frame.exhibition.id}`}
+            position={[side * 15.9, 6.4, frame.position[2]]}
+            rotation={[0, 0, side * 0.75]}
+          >
+            <mesh position={[0, -0.18, 0]}>
+              <cylinderGeometry args={[0.09, 0.07, 0.34, 14]} />
+              <meshStandardMaterial color={HALL_THEME.frame} roughness={0.45} metalness={0.5} />
+            </mesh>
+            <mesh position={[0, -0.355, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <circleGeometry args={[0.07, 14]} />
+              <meshBasicMaterial color="#fff6e0" side={DoubleSide} />
+            </mesh>
+          </group>
+        );
+      })}
 
       {/* Rotonde centrale : socle, faisceau et sphère Terre */}
       <group position={[0, 0, 0]}>
-        <mesh position={[0, 0.35, 0]}>
-          <cylinderGeometry args={[2.1, 2.5, 0.7, 36]} />
-          <meshStandardMaterial color="#102a43" roughness={0.45} metalness={0.5} />
+        {/* Socle en pierre à deux gradins, bague en acier brossé */}
+        <mesh position={[0, 0.12, 0]}>
+          <cylinderGeometry args={[2.55, 2.6, 0.24, 64]} />
+          <meshStandardMaterial color={HALL_THEME.stoneDark} roughness={0.5} />
         </mesh>
-        <mesh position={[0, 5.4, 0]}>
-          <cylinderGeometry args={[0.55, 2.1, 9.4, 24, 1, true]} />
-          <meshBasicMaterial color="#00d9ff" transparent opacity={0.07} />
+        <mesh position={[0, 0.5, 0]}>
+          <cylinderGeometry args={[2.1, 2.15, 0.56, 64]} />
+          <meshStandardMaterial color={HALL_THEME.stone} roughness={0.35} />
+        </mesh>
+        <mesh position={[0, 0.8, 0]}>
+          <cylinderGeometry args={[2.12, 2.12, 0.05, 64]} />
+          <meshStandardMaterial color={HALL_THEME.metal} roughness={0.3} metalness={0.8} />
         </mesh>
         <group position={[0, 2.55, 0]}>
           <group ref={sphereRef}>
@@ -290,38 +378,9 @@ export default function MuseumHallScene({
         </group>
       </group>
 
-      {/* Arches d'entrée des 4 domaines */}
+      {/* Portes d'entrée des 4 domaines : vrais encadrements avec panneau de salle */}
       {layout.wings.map((wing) => (
-        <group
-          key={wing.room.id}
-          position={wing.archPosition}
-          rotation={[0, wing.archRotationY, 0]}
-        >
-          <mesh position={[-1.9, 2.4, 0]}>
-            <boxGeometry args={[0.2, 4.8, 0.28]} />
-            <meshStandardMaterial
-              color="#102a43"
-              emissive={wing.room.color}
-              emissiveIntensity={0.9}
-            />
-          </mesh>
-          <mesh position={[1.9, 2.4, 0]}>
-            <boxGeometry args={[0.2, 4.8, 0.28]} />
-            <meshStandardMaterial
-              color="#102a43"
-              emissive={wing.room.color}
-              emissiveIntensity={0.9}
-            />
-          </mesh>
-          <mesh position={[0, 4.8, 0]}>
-            <boxGeometry args={[4.0, 0.24, 0.3]} />
-            <meshStandardMaterial
-              color="#102a43"
-              emissive={wing.room.color}
-              emissiveIntensity={1.1}
-            />
-          </mesh>
-        </group>
+        <Doorway key={wing.room.id} wing={wing} />
       ))}
 
       {/* Pupitre de carte d'orientation du hall */}
