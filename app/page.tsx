@@ -7,6 +7,7 @@ import {
   getRooms,
   isMuseum3DReady,
 } from "@/src/data";
+import CopilotPanel from "@/src/features/echo/CopilotPanel";
 import PassportBadge from "@/src/features/passport/PassportBadge";
 import Starfield from "@/src/features/ui/Starfield";
 
@@ -79,6 +80,12 @@ export default function Home() {
             {home.enter.label}
             <span aria-hidden="true">→</span>
           </Link>
+          <Link
+            href="/musee/visite"
+            className="inline-flex min-h-11 items-center rounded-full border border-accent/60 bg-bg/75 px-5 text-base font-medium text-accent transition-colors hover:bg-accent hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Visite virtuelle 3D
+          </Link>
           {museum3DReady && (
             <Link
               href={home.noThreeD.href}
@@ -87,6 +94,18 @@ export default function Home() {
               {home.noThreeD.label}
             </Link>
           )}
+          <a
+            href="#copilote"
+            className="inline-flex min-h-11 items-center rounded-full border border-accent2/70 bg-surface/80 px-5 text-base font-medium text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Copilote Écho
+          </a>
+          <Link
+            href="/copilote"
+            className="inline-flex min-h-11 items-center text-base text-muted underline underline-offset-4 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Comment marche notre copilote ?
+          </Link>
         </div>
 
         {/* Le contexte « 2046 », en second plan sous l'appel principal. */}
@@ -133,6 +152,11 @@ export default function Home() {
           </a>{" "}
           — {ambiance.imageCredit.author}, {ambiance.imageCredit.license}
         </p>
+
+        {/* Copilote IA ciblé : accessible dès l'accueil + lien vers la documentation */}
+        <div id="copilote" className="mt-8 scroll-mt-8">
+          <CopilotPanel />
+        </div>
       </div>
 
       <PassportBadge />

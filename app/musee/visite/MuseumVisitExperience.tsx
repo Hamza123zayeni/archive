@@ -328,6 +328,12 @@ export default function MuseumVisitExperience() {
             >
               Version sans 3D
             </Link>
+            <Link
+              href="/copilote"
+              className={`inline-flex min-h-11 items-center rounded-full border border-text/20 bg-surface/90 px-4 text-sm text-muted backdrop-blur-sm transition-colors hover:border-accent hover:text-text ${focusRing}`}
+            >
+              Copilote
+            </Link>
             <button
               type="button"
               aria-pressed={autoTour}

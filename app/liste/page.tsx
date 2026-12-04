@@ -79,16 +79,22 @@ export default function HallPage() {
         </div>
 
         <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-28 pb-12 sm:px-8 sm:pb-16">
-          {/* Caché tant que la visite 3D n'est pas prête (src/data/site.ts). */}
-          {isMuseum3DReady() && (
+          {/* Accès cohérent vers la visite 3D et la documentation du copilote. */}
+          <div className="flex flex-wrap gap-3">
             <Link
-              href={text.back3d.href}
-              className={`inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-text/25 bg-bg/85 px-5 text-base text-text transition-colors hover:border-accent hover:text-accent ${focusRing}`}
+              href={isMuseum3DReady() ? text.back3d.href : "/musee/visite"}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-text/25 bg-bg/85 px-5 text-base text-text transition-colors hover:border-accent hover:text-accent ${focusRing}`}
             >
               <span aria-hidden="true">←</span>
-              {text.back3d.label}
+              {isMuseum3DReady() ? text.back3d.label : "Visite virtuelle 3D"}
             </Link>
-          )}
+            <Link
+              href="/copilote"
+              className={`inline-flex min-h-11 items-center rounded-full border border-accent/50 bg-bg/85 px-5 text-base text-accent transition-colors hover:bg-accent hover:text-bg ${focusRing}`}
+            >
+              Comment marche notre copilote ?
+            </Link>
+          </div>
 
           <p className="font-display text-base tracking-[0.3em] text-muted uppercase">
             {text.eyebrow}
