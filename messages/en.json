@@ -56,7 +56,7 @@
   "Echo": {
     "title": "Écho welcomes you",
     "role": "Keeper of human memory",
-    "portraitAlt": "Illustrated portrait of Écho, a keeper with light hair, drawn in blue ink, with a golden spark near the temple.",
+    "portraitAlt": "Blue-ink illustrated portrait of Écho, an archivist with pinned-up blond hair and a warm smile, looking straight at you. She wears a high-collared coat with a gold thread and a brass badge, and a slim data band over her ear glows with a golden spark.",
     "intro": "Hello, I'm Écho, the keeper of human memory. You are in 2046. This museum keeps what humanity achieved since 2006, and what it might still achieve. Every discovery changed others, and some raised hard questions. I can show you the way, or let you explore: you choose.",
     "listen": "Listen to Écho",
     "stop": "Stop reading",

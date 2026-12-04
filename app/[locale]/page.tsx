@@ -3,7 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { getExhibitions, isMuseum3DReady } from "@/src/data";
 import { Link } from "@/src/i18n/navigation";
 import SiteHeader from "@/src/layout/SiteHeader";
-import EchoPortrait from "@/src/home/EchoPortrait";
+import Image from "next/image";
+import echoPortrait from "@/public/images/echo/echo-portrait.webp";
 import EchoVoice from "@/src/home/EchoVoice";
 import ArrivalGate from "@/src/home/ArrivalGate";
 import RoomGlyph from "@/src/site/RoomGlyph";
@@ -33,7 +34,14 @@ export default async function Home() {
         {/* Arrivée en 2046 : Écho parle la première. */}
         <section aria-labelledby="titre-accueil" className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pt-10 pb-24 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:pt-16">
           <figure className="mx-auto w-full max-w-xs md:max-w-sm">
-            <EchoPortrait label={te("portraitAlt")} className="develop h-auto w-full" />
+            <Image
+              src={echoPortrait}
+              alt={te("portraitAlt")}
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 768px) 24rem, 20rem"
+              className="develop h-auto w-full rounded-sm"
+            />
             <figcaption className="mt-4 border-t border-text/20 pt-3">
               <span className="block font-display text-2xl">Écho</span>
               <span className="block text-base text-muted">{te("role")}</span>
