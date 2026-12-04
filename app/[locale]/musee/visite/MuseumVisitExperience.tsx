@@ -487,8 +487,9 @@ export default function MuseumVisitExperience() {
             </div>
           </aside>
 
-          {/* Invite contextuelle & raccourcis en bas au centre */}
-          <div className="pointer-events-none fixed inset-x-4 bottom-4 z-30 flex flex-col items-center gap-2 md:inset-x-72">
+          {/* Invite contextuelle & raccourcis en bas au centre.
+              Sur petit écran, au-dessus des boutons flottants « Parler à Écho » et « ? ». */}
+          <div className="pointer-events-none fixed inset-x-4 bottom-36 z-30 flex flex-col items-center gap-2 md:inset-x-72 md:bottom-4">
             {guideLine && (
               <GuideSubtitles
                 line={guideLine}
