@@ -7,9 +7,16 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // L'ancien « Atelier 3D » (/musee) est remplacé par la visite 3D du hall.
+  // Le site s'ouvre directement sur la visite 3D du hall ; l'ancien
+  // « Atelier 3D » (/musee) y mène aussi.
   async redirects() {
     return [
+      { source: "/", destination: "/musee/visite", permanent: false },
+      {
+        source: "/:locale(fr|en|ar)",
+        destination: "/:locale/musee/visite",
+        permanent: false,
+      },
       { source: "/musee", destination: "/musee/visite", permanent: false },
       {
         source: "/:locale(fr|en|ar)/musee",

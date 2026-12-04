@@ -259,12 +259,6 @@ export default function MuseumVisitExperience() {
           >
             Visiter la version sans 3D →
           </Link>
-          <Link
-            href="/"
-            className={`inline-flex min-h-12 items-center rounded-full border border-text/25 px-5 text-base text-text hover:border-accent hover:text-accent ${focusRing}`}
-          >
-            Retour à l&apos;accueil
-          </Link>
         </div>
       </main>
     );
@@ -308,13 +302,6 @@ export default function MuseumVisitExperience() {
           }`}
         >
           <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-3">
-            <Link
-              href="/"
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-text/25 bg-bg/85 px-5 text-base text-text backdrop-blur-sm transition-colors hover:border-accent hover:text-accent ${focusRing}`}
-            >
-              <span aria-hidden="true">←</span>
-              Accueil
-            </Link>
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/liste"
@@ -357,13 +344,6 @@ export default function MuseumVisitExperience() {
             aria-label="Navigation du hall 3D"
             className="pointer-events-auto fixed top-4 start-4 z-30 flex flex-wrap items-center gap-2 pr-36 sm:pr-0"
           >
-            <Link
-              href="/"
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-text/20 bg-surface/90 px-4 text-sm text-text backdrop-blur-sm transition-colors hover:border-accent hover:text-accent ${focusRing}`}
-            >
-              <span aria-hidden="true">←</span>
-              Accueil
-            </Link>
             <Link
               href="/liste"
               className={`inline-flex min-h-11 items-center rounded-full border border-text/20 bg-surface/90 px-4 text-sm text-muted backdrop-blur-sm transition-colors hover:border-accent hover:text-text ${focusRing}`}

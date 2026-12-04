@@ -56,7 +56,7 @@ export default function CopilotDocView() {
         <header className="flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
-              href="/"
+              href="/musee/visite"
               className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-text/25 bg-bg/85 px-5 text-base text-text transition-colors hover:border-accent hover:text-accent ${focusRing}`}
             >
               <span aria-hidden="true">←</span>
