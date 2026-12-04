@@ -14,7 +14,7 @@ export default async function SiteHeader() {
     <header className="relative z-20 border-b border-text/10">
       <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-4 px-6 py-4 md:items-center">
         <Link
-          href="/"
+          href="/musee/visite"
           className="inline-flex min-h-11 items-center gap-3 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <ArchiveSeal />

@@ -9,6 +9,6 @@ export const home: HomeContent = {
   // Le contexte, en second plan.
   story:
     "Nous sommes en 2046. Ce musée garde la mémoire des grandes réussites de 2006 à 2026, mais ces souvenirs pâlissent peu à peu. Chaque exposition que vous ouvrez retrouve ses couleurs.",
-  enter: { label: "Entrer dans le musée", href: "/musee" },
+  enter: { label: "Entrer dans le musée", href: "/musee/visite" },
   noThreeD: { label: "Version sans 3D", href: "/liste" },
 };

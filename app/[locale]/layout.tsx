@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible, Gloock, Noto_Naskh_Arabic, Readex_Pro } from "next/font/google";
+import { Atkinson_Hyperlegible, Space_Grotesk, Noto_Naskh_Arabic, Readex_Pro } from "next/font/google";
 import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getDirection, isLocale, routing } from "@/src/i18n/routing";
 import SiteFooter from "@/src/layout/SiteFooter";
+import FooterGate from "@/src/layout/FooterGate";
+import EchoFloatingCopilot from "@/src/features/echo/EchoFloatingCopilot";
 import "../globals.css";
 
 // Texte et interface : conçue pour la lisibilité (malvoyance).
@@ -15,11 +17,11 @@ const atkinson = Atkinson_Hyperlegible({
   weight: ["400", "700"],
 });
 
-// Titres (grandes tailles seulement) : sérif d'archive.
-const gloock = Gloock({
-  variable: "--font-gloock",
+// Titres : grotesque géométrique, signalétique d'un musée du futur.
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin", "latin-ext"],
-  weight: "400",
+  weight: ["500", "600", "700"],
 });
 
 // Polices arabes : chargées seulement quand une page arabe les utilise.
@@ -59,7 +61,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
       data-contrast="normal"
       data-motion="auto"
       data-font="default"
-      className={`${atkinson.variable} ${gloock.variable} ${readexPro.variable} ${notoNaskh.variable} h-full antialiased`}
+      className={`${atkinson.variable} ${spaceGrotesk.variable} ${readexPro.variable} ${notoNaskh.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a href="#contenu" className="skip-link">
@@ -70,7 +72,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           <div id="contenu" tabIndex={-1} className="flex flex-1 flex-col outline-none">
             {children}
           </div>
-          <SiteFooter />
+          {/* Pas de pied de page sous la visite 3D en plein écran. */}
+          <FooterGate>
+            <SiteFooter />
+          </FooterGate>
+          {/* Copilote Écho : bouton flottant sur toutes les pages. */}
+          <EchoFloatingCopilot />
         </NextIntlClientProvider>
         {/* Zone d'annonce pour les lecteurs d'écran (voir src/lib/announce.ts). */}
         <div id="annonces" role="status" aria-live="polite" className="sr-only" />

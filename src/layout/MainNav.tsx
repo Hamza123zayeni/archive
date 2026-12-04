@@ -6,7 +6,7 @@ import { Link, usePathname } from "@/src/i18n/navigation";
 
 /** Les entrées de la navigation principale (direction créative, section 2). */
 export const mainNavItems = [
-  { href: "/", key: "home" },
+  { href: "/musee/visite", key: "home" },
   { href: "/plan", key: "map" },
   { href: "/chronologie", key: "timeline" },
   { href: "/ripple", key: "ripple" },

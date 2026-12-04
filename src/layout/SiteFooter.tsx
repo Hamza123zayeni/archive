@@ -23,7 +23,7 @@ export default async function SiteFooter() {
         <nav aria-label={t("navLabel")}>
           <ul className="flex flex-col gap-1">
             <li>
-              <Link href="/" className={linkClass}>
+              <Link href="/musee/visite" className={linkClass}>
                 {t("home")}
               </Link>
             </li>
