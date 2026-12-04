@@ -19,8 +19,11 @@ import {
   type FramePlacement,
 } from "@/src/three/hall/hallLayout";
 import MuseumHallCanvas from "@/src/three/hall/MuseumHallCanvas";
-import type { VisitorPose, WalkTarget } from "@/src/three/hall/VisitorAvatar";
+import type { GuideStop, VisitorPose, WalkTarget } from "@/src/three/hall/VisitorAvatar";
+import GuideSubtitles from "./GuideSubtitles";
+import { narrateStop, tourIntro } from "./guideScript";
 import TimelineModal from "./TimelineModal";
+import { useGuideNarration } from "./useGuideNarration";
 
 type Phase = "exterior" | "entering" | "hall";
 type EnvSupport = "pending" | "ok" | "no-webgl";
@@ -104,21 +107,42 @@ export default function MuseumVisitExperience() {
 
   const layout = useMemo(() => buildHallLayout(), []);
   const waypoints = useMemo<WalkTarget[]>(() => {
-    // Parcours autonome : visite des 4 ailes et de leurs cadres clés.
+    // Parcours autonome : visite des 4 ailes et de leurs cadres clés,
+    // chaque étape commentée par le guide.
     const points: WalkTarget[] = [];
     for (const heritage of layout.heritages) {
-      points.push({ x: heritage.viewPosition[0], z: heritage.viewPosition[1] });
+      points.push({
+        x: heritage.viewPosition[0],
+        z: heritage.viewPosition[1],
+        lookYaw: heritage.viewYaw,
+        stop: { kind: "heritage", id: heritage.id },
+      });
       const wingFrames = layout.frames.filter((f) => f.room.id === heritage.room.id);
       for (const frame of wingFrames) {
         points.push({
           x: frame.viewPosition[0],
           z: frame.viewPosition[1],
           lookYaw: frame.viewYaw,
+          stop: { kind: "frame", id: frame.exhibition.id },
         });
       }
     }
     return points;
   }, [layout]);
+
+  // Le guide : voix, sous-titres, et signal lu par l'avatar.
+  const {
+    signal: guideSignal,
+    line: guideLine,
+    muted: guideMuted,
+    blocked: guideBlocked,
+    voice: guideVoice,
+    voiceSupported,
+    say: guideSay,
+    stop: guideStop,
+    toggleMute: guideToggleMute,
+  } = useGuideNarration();
+  const tourStartedRef = useRef(false);
 
   const [phase, setPhase] = useState<Phase>("exterior");
   const [autoTour, setAutoTour] = useState(false);
@@ -147,6 +171,34 @@ export default function MuseumVisitExperience() {
     setPhase("hall");
   }, []);
 
+  // À chaque étape atteinte, le guide présente le patrimoine ou l'œuvre.
+  const handleArriveAtStop = useCallback(
+    (stop: GuideStop, via: "tour" | "target") => {
+      const narration = narrateStop(layout, stop, via === "tour");
+      if (narration) guideSay(narration);
+    },
+    [layout, guideSay],
+  );
+
+  /** Ouvre la chronologie ; le guide se tait (la scène est en pause). */
+  function openTimeline(id: string | null) {
+    guideStop();
+    setSelectedId(id);
+  }
+
+  function toggleAutoTour() {
+    targetRef.current = null;
+    const next = !autoTour;
+    setAutoTour(next);
+    if (next) {
+      // Dit pendant le clic : certains navigateurs n'autorisent la voix qu'ainsi.
+      guideSay(tourIntro(layout, tourStartedRef.current));
+      tourStartedRef.current = true;
+    } else {
+      guideStop();
+    }
+  }
+
   function startVisit() {
     if (reduceMotion) {
       setPhase("hall");
@@ -159,17 +211,25 @@ export default function MuseumVisitExperience() {
     const heritage = layout.heritages.find((h) => h.room.id === roomId);
     if (!heritage) return;
     setAutoTour(false);
-    targetRef.current = { x: heritage.viewPosition[0], z: heritage.viewPosition[1] };
+    guideStop();
+    targetRef.current = {
+      x: heritage.viewPosition[0],
+      z: heritage.viewPosition[1],
+      lookYaw: heritage.viewYaw,
+      stop: { kind: "heritage", id: heritage.id },
+    };
   }
 
   function walkToExhibition(exhibitionId: string) {
     const frame = layout.frames.find((f) => f.exhibition.id === exhibitionId);
     if (!frame) return;
     setAutoTour(false);
+    guideStop();
     targetRef.current = {
       x: frame.viewPosition[0],
       z: frame.viewPosition[1],
       lookYaw: frame.viewYaw,
+      stop: { kind: "frame", id: frame.exhibition.id },
     };
   }
 
@@ -185,12 +245,13 @@ export default function MuseumVisitExperience() {
       }
       if (event.key.toLowerCase() === "e" && nearbyFrame) {
         event.preventDefault();
+        guideStop();
         setSelectedId(nearbyFrame.exhibition.id);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [phase, selectedId, nearbyFrame]);
+  }, [phase, selectedId, nearbyFrame, guideStop]);
 
   if (support === "no-webgl") {
     return (
@@ -242,11 +303,14 @@ export default function MuseumVisitExperience() {
             paused={selectedId !== null}
             reduceMotion={reduceMotion}
             onEntered={handleEntered}
-            onSelectExhibition={(id) => setSelectedId(id)}
+            onSelectExhibition={(id) => openTimeline(id)}
             onOpenTimeline={() =>
-              setSelectedId(nearbyFrame?.exhibition.id ?? layout.frames[0]?.exhibition.id ?? null)
+              openTimeline(nearbyFrame?.exhibition.id ?? layout.frames[0]?.exhibition.id ?? null)
             }
             onPoseSample={setLivePose}
+            guide={guideSignal}
+            onArriveAtStop={handleArriveAtStop}
+            onLeaveStop={guideStop}
           />
         )}
       </div>
@@ -331,10 +395,7 @@ export default function MuseumVisitExperience() {
             <button
               type="button"
               aria-pressed={autoTour}
-              onClick={() => {
-                targetRef.current = null;
-                setAutoTour((prev) => !prev);
-              }}
+              onClick={toggleAutoTour}
               className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium backdrop-blur-sm transition-colors ${
                 autoTour
                   ? "border-accent bg-accent text-bg"
@@ -346,7 +407,7 @@ export default function MuseumVisitExperience() {
             <button
               type="button"
               onClick={() =>
-                setSelectedId(
+                openTimeline(
                   nearbyFrame?.exhibition.id ?? layout.frames[0]?.exhibition.id ?? null,
                 )
               }
@@ -428,10 +489,23 @@ export default function MuseumVisitExperience() {
 
           {/* Invite contextuelle & raccourcis en bas au centre */}
           <div className="pointer-events-none fixed inset-x-4 bottom-4 z-30 flex flex-col items-center gap-2 md:inset-x-72">
+            {guideLine && (
+              <GuideSubtitles
+                line={guideLine}
+                muted={guideMuted}
+                voiceSupported={voiceSupported}
+                blocked={guideBlocked}
+                voiceName={guideVoice}
+                reduceMotion={reduceMotion}
+                onToggleMute={guideToggleMute}
+                onSkip={guideStop}
+              />
+            )}
+
             {nearbyFrame && (
               <button
                 type="button"
-                onClick={() => setSelectedId(nearbyFrame.exhibition.id)}
+                onClick={() => openTimeline(nearbyFrame.exhibition.id)}
                 className={`pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-accent bg-bg/90 px-5 text-sm font-medium text-text shadow-lg backdrop-blur-md transition-colors hover:bg-accent hover:text-bg ${focusRing}`}
               >
                 <span
@@ -446,10 +520,13 @@ export default function MuseumVisitExperience() {
               </button>
             )}
 
-            <p className="rounded-full border border-text/15 bg-bg/80 px-4 py-1.5 text-center text-xs text-muted backdrop-blur-sm">
-              ZQSD ou flèches pour marcher · Clic au sol pour déplacer le visiteur ·
-              Clic sur un cadre ou patrimoine pour ouvrir la chronologie
-            </p>
+            {/* Pendant le commentaire, les sous-titres prennent la place de l'aide. */}
+            {!guideLine && (
+              <p className="rounded-full border border-text/15 bg-bg/80 px-4 py-1.5 text-center text-xs text-muted backdrop-blur-sm">
+                ZQSD ou flèches pour marcher · Clic au sol pour déplacer le visiteur ·
+                Clic sur un cadre ou patrimoine pour ouvrir la chronologie
+              </p>
+            )}
           </div>
         </>
       )}
