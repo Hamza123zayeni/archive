@@ -29,6 +29,8 @@ export type HeritagePlacement = {
   featuredExhibitionId: string;
   position: [number, number, number];
   viewPosition: [number, number];
+  /** Orientation Y du visiteur face au patrimoine. */
+  viewYaw: number;
 };
 
 export type WingPlacement = {
@@ -167,6 +169,7 @@ export function buildHallLayout(): HallLayout {
     });
 
     const heritageX = cfg.side * 10.2;
+    const heritageView: [number, number] = [cfg.side * 7.2, cfg.heritageZ + 1.5];
     heritages.push({
       id: `heritage-${room.id}`,
       title: cfg.heritageTitle,
@@ -174,7 +177,8 @@ export function buildHallLayout(): HallLayout {
       room,
       featuredExhibitionId: cfg.featuredId,
       position: [heritageX, 0, cfg.heritageZ],
-      viewPosition: [cfg.side * 7.2, cfg.heritageZ + 1.5],
+      viewPosition: heritageView,
+      viewYaw: Math.atan2(heritageX - heritageView[0], cfg.heritageZ - heritageView[1]),
     });
   }
 
