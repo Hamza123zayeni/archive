@@ -43,13 +43,22 @@ export default function AtelierPreview() {
 
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 pt-24 sm:px-8">
         <header className="flex flex-col gap-5">
-          <Link
-            href="/"
-            className={`inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-text/25 bg-bg/85 px-5 text-base text-text transition-colors hover:border-accent hover:text-accent ${focusRing}`}
-          >
-            <span aria-hidden="true">←</span>
-            Retour à l&apos;accueil
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/"
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-text/25 bg-bg/85 px-5 text-base text-text transition-colors hover:border-accent hover:text-accent ${focusRing}`}
+            >
+              <span aria-hidden="true">←</span>
+              Retour à l&apos;accueil
+            </Link>
+            <Link
+              href="/musee/visite"
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-display text-base font-semibold text-bg transition-colors hover:bg-accent/85 ${focusRing}`}
+            >
+              Visite virtuelle du hall 3D
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
           <h1 className="font-display text-[clamp(2.5rem,8vw,4.5rem)] leading-[0.95] font-bold tracking-tight">
             Le musée en 3D
           </h1>
