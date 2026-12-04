@@ -5,7 +5,12 @@ import { useEffect, useState, type MutableRefObject } from "react";
 import type { HallLayout } from "./hallLayout";
 import MuseumExterior from "./MuseumExterior";
 import MuseumHallScene from "./MuseumHallScene";
-import VisitorAvatar, { type VisitorPose, type WalkTarget } from "./VisitorAvatar";
+import VisitorAvatar, {
+  type GuideSignal,
+  type GuideStop,
+  type VisitorPose,
+  type WalkTarget,
+} from "./VisitorAvatar";
 
 type Props = {
   phase: "exterior" | "entering" | "hall";
@@ -22,6 +27,10 @@ type Props = {
   onSelectExhibition: (id: string) => void;
   onOpenTimeline: () => void;
   onPoseSample: (pose: VisitorPose) => void;
+  /** Commentaire du guide en cours, lu par l'avatar à chaque image. */
+  guide: GuideSignal;
+  onArriveAtStop: (stop: GuideStop, via: "tour" | "target") => void;
+  onLeaveStop: () => void;
 };
 
 export default function MuseumHallCanvas({
@@ -39,6 +48,9 @@ export default function MuseumHallCanvas({
   onSelectExhibition,
   onOpenTimeline,
   onPoseSample,
+  guide,
+  onArriveAtStop,
+  onLeaveStop,
 }: Props) {
   const [hidden, setHidden] = useState(false);
 
@@ -96,6 +108,9 @@ export default function MuseumHallCanvas({
         controlsEnabled={inHall && !paused}
         reduceMotion={reduceMotion}
         onPoseSample={onPoseSample}
+        guide={guide}
+        onArrive={onArriveAtStop}
+        onLeave={onLeaveStop}
       />
     </Canvas>
   );
