@@ -10,7 +10,14 @@ import {
   type ComponentRef,
   type MutableRefObject,
 } from "react";
-import { SRGBColorSpace, TextureLoader, type Group, type Texture } from "three";
+import {
+  AdditiveBlending,
+  BackSide,
+  SRGBColorSpace,
+  TextureLoader,
+  type Group,
+  type Texture,
+} from "three";
 import { ExhibitFrame, HallMapKiosk, HeritagePedestal } from "./HallExhibits";
 import {
   HALL_SPAWN,
@@ -63,7 +70,7 @@ export default function MuseumHallScene({
     let active = true;
     let loaded: Texture | null = null;
     new TextureLoader().load(
-      "/images/salles/environnement.webp",
+      "/images/textures/terre-blue-marble.webp",
       (tex) => {
         if (!active) {
           tex.dispose();
@@ -240,20 +247,46 @@ export default function MuseumHallScene({
           <cylinderGeometry args={[0.55, 2.1, 9.4, 24, 1, true]} />
           <meshBasicMaterial color="#00d9ff" transparent opacity={0.07} />
         </mesh>
-        <group ref={sphereRef} position={[0, 2.55, 0]}>
-          <mesh>
-            <sphereGeometry args={[1.45, 36, 36]} />
-            <meshStandardMaterial
-              map={earthTexture ?? undefined}
-              color={earthTexture ? "#ffffff" : "#34D399"}
-              roughness={0.45}
-              metalness={0.2}
-            />
-          </mesh>
-          <mesh rotation={[Math.PI / 2 - 0.25, 0, 0]}>
-            <torusGeometry args={[2.05, 0.035, 12, 64]} />
-            <meshStandardMaterial color="#00d9ff" emissive="#00d9ff" emissiveIntensity={1.2} />
-          </mesh>
+        <group position={[0, 2.55, 0]}>
+          <group ref={sphereRef}>
+            {/* Terre inclinée de 23,4° sur son axe */}
+            <group rotation={[0, 0, 0.41]}>
+              <mesh>
+                <sphereGeometry args={[1.45, 96, 96]} />
+                <meshStandardMaterial
+                  key={earthTexture ? "image" : "vide"}
+                  map={earthTexture ?? undefined}
+                  color={earthTexture ? "#ffffff" : "#1e4f8a"}
+                  roughness={0.8}
+                  metalness={0.05}
+                />
+              </mesh>
+              {/* Atmosphère : halo bleu très léger */}
+              <mesh>
+                <sphereGeometry args={[1.53, 64, 64]} />
+                <meshBasicMaterial
+                  color="#8ec5ff"
+                  transparent
+                  opacity={0.14}
+                  side={BackSide}
+                  blending={AdditiveBlending}
+                  depthWrite={false}
+                />
+              </mesh>
+            </group>
+            {/* Orbite lunaire : ligne fine et discrète, inclinée de ~5° */}
+            <group rotation={[0.09, 0, 0]}>
+              <mesh rotation={[Math.PI / 2, 0, 0]}>
+                <torusGeometry args={[2.2, 0.006, 6, 160]} />
+                <meshBasicMaterial color="#d7e3f0" transparent opacity={0.3} depthWrite={false} />
+              </mesh>
+              {/* Lune */}
+              <mesh position={[2.2, 0, 0]}>
+                <sphereGeometry args={[0.21, 32, 32]} />
+                <meshStandardMaterial color="#b8b8b2" roughness={0.95} metalness={0} />
+              </mesh>
+            </group>
+          </group>
         </group>
       </group>
 

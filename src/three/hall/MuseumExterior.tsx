@@ -232,7 +232,7 @@ export default function MuseumExterior({ phase, reduceMotion, onEntered }: Props
         { x: -13.5, z: 25, color: "#34D399" },
         { x: 13.5, z: 25, color: "#F87171" },
         { x: -16, z: 29, color: "#8B5CF6" },
-        { x: 16, z: 29, color: "#FBBF24" },
+        { x: 16, z: 29, color: "#60A5FA" },
       ].map((beacon) => (
         <group key={`${beacon.x}-${beacon.z}`} position={[beacon.x, 0, beacon.z]}>
           <mesh position={[0, 1.4, 0]}>

@@ -62,4 +62,10 @@ Carrés de 384 px recadrés au centre à partir des images ci-dessus (`expositio
 | `accueil.webp` | Les Piliers de la Création (NIRCam), recadrée | NASA, ESA, CSA, STScI (J. DePasquale, A. Koekemoer, A. Pagan) | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:Pillars_of_Creation_(NIRCam_Image).jpg) |
 | `liste.webp` | Aurore australe vue depuis l'ISS | NASA, Scott Kelly | Domaine public | [Commons](https://commons.wikimedia.org/wiki/File:ISS-44_Night_Earth_Observation_of_an_Aurora_Australis.jpg) |
 
+## Textures (`textures/`)
+
+| Fichier | Sujet | Auteur | Licence | Source |
+|---|---|---|---|---|
+| `terre-blue-marble.webp` | Carte « Blue Marble » de la Terre (terres, océans, glaces), réduite à 2048 × 1024 | NASA Goddard Space Flight Center, Reto Stöckli ; retouches Robert Simmon | CC BY-SA 3.0 (selon Commons) | [Commons](https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg) |
+
 Les images de la NASA sont dans le domaine public aux États-Unis. La NASA demande de ne pas les utiliser pour laisser croire à un soutien de sa part.

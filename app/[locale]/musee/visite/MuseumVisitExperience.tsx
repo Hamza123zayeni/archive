@@ -28,6 +28,14 @@ type EnvSupport = "pending" | "ok" | "no-webgl";
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
+/**
+ * La visite 3D garde un accent bleu cyan (jeton #00D9FF du CLAUDE.md) au lieu de
+ * l'or du reste du site. Limité à cette page, sans toucher globals.css, et
+ * désactivé en contraste renforcé pour garder le réglage d'accessibilité.
+ */
+const BLUE_THEME_CSS =
+  'html:not([data-contrast="high"]) .visite-bleue { --color-accent: #00d9ff; }';
+
 let cachedWebGL: boolean | null = null;
 
 function hasWebGL(): boolean {
@@ -194,7 +202,8 @@ export default function MuseumVisitExperience() {
 
   if (support === "no-webgl") {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 px-4 py-16">
+      <main className="visite-bleue mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 px-4 py-16">
+        <style>{BLUE_THEME_CSS}</style>
         <p className="font-display text-sm tracking-[0.25em] text-accent uppercase">
           HUMANITY 2046 · Visite 3D
         </p>
@@ -226,7 +235,8 @@ export default function MuseumVisitExperience() {
   const seenSet = new Set(hydrated ? seen : []);
 
   return (
-    <main className="relative h-dvh w-full overflow-hidden bg-bg text-text">
+    <main className="visite-bleue relative h-dvh w-full overflow-hidden bg-bg text-text">
+      <style>{BLUE_THEME_CSS}</style>
       {/* Scène 3D plein écran */}
       <div className="absolute inset-0">
         {support === "ok" && (

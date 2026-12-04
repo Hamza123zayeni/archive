@@ -3,11 +3,17 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  AdditiveBlending,
+  BackSide,
   CanvasTexture,
+  CatmullRomCurve3,
   Color,
+  Quaternion,
   SRGBColorSpace,
   TextureLoader,
+  Vector3,
   type Group,
+  type Mesh,
   type Texture,
 } from "three";
 import DissolvingObject, { type Palette } from "../DissolvingObject";
@@ -276,11 +282,198 @@ export function ExhibitFrame({
       <mesh position={[1.05, 0.96, 0.1]}>
         <sphereGeometry args={[0.09, 14, 14]} />
         <meshStandardMaterial
-          color={placement.era === "ancien" ? "#fbbf24" : "#00d9ff"}
-          emissive={placement.era === "ancien" ? "#fbbf24" : "#00d9ff"}
+          color={placement.era === "ancien" ? "#a5b4fc" : "#00d9ff"}
+          emissive={placement.era === "ancien" ? "#a5b4fc" : "#00d9ff"}
           emissiveIntensity={1.2}
         />
       </mesh>
+    </group>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Sculptures « réalistes » des patrimoines : globe terrestre, ADN, atome.
+// ---------------------------------------------------------------------------
+
+/** Globe terrestre texturé (Blue Marble, NASA) avec un fin halo d'atmosphère. */
+function EarthGlobe() {
+  const texture = useImageTexture("/images/textures/terre-blue-marble.webp");
+  return (
+    // Inclinaison de l'axe terrestre : 23,4°
+    <group rotation={[0, 0, 0.41]}>
+      <mesh>
+        <sphereGeometry args={[0.62, 64, 64]} />
+        <meshStandardMaterial
+          key={texture ? "image" : "vide"}
+          map={texture ?? undefined}
+          color={texture ? "#ffffff" : "#1e4f8a"}
+          roughness={0.78}
+          metalness={0.05}
+        />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[0.66, 48, 48]} />
+        <meshBasicMaterial
+          color="#8ec5ff"
+          transparent
+          opacity={0.16}
+          side={BackSide}
+          blending={AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
+    </group>
+  );
+}
+
+type Segment = { position: [number, number, number]; quaternion: [number, number, number, number]; length: number };
+
+const UP = new Vector3(0, 1, 0);
+
+function segmentBetween(a: Vector3, b: Vector3): Segment {
+  const dir = new Vector3().subVectors(b, a);
+  const length = dir.length();
+  const q = new Quaternion().setFromUnitVectors(UP, dir.normalize());
+  const mid = new Vector3().addVectors(a, b).multiplyScalar(0.5);
+  return { position: [mid.x, mid.y, mid.z], quaternion: [q.x, q.y, q.z, q.w], length };
+}
+
+// Couleurs pédagogiques classiques des bases : A vert, T rouge, C bleu, G violet.
+const BASE_COLORS = { A: "#3fae5a", T: "#d9534f", C: "#3b82f6", G: "#8b5cf6" } as const;
+const PAIRS: Array<["A" | "T" | "C" | "G", "A" | "T" | "C" | "G"]> = [
+  ["A", "T"], ["G", "C"], ["T", "A"], ["C", "G"], ["G", "C"], ["A", "T"], ["A", "T"], ["C", "G"],
+  ["T", "A"], ["G", "C"], ["C", "G"], ["A", "T"], ["T", "A"], ["G", "C"], ["A", "T"], ["C", "G"],
+];
+
+/** Double hélice d'ADN en « boules et bâtonnets » : deux brins, sillons majeur et mineur, paires de bases. */
+function DnaHelix() {
+  const model = useMemo(() => {
+    const radius = 0.36;
+    const height = 1.5;
+    const turns = 1.5;
+    // Décalage < π entre les brins : donne le sillon majeur / mineur de la vraie molécule.
+    const offset = Math.PI * 0.78;
+    const strand = (phase: number) => {
+      const pts: Vector3[] = [];
+      for (let i = 0; i <= 120; i++) {
+        const t = i / 120;
+        const a = t * turns * Math.PI * 2 + phase;
+        pts.push(new Vector3(Math.cos(a) * radius, t * height - height / 2, Math.sin(a) * radius));
+      }
+      return new CatmullRomCurve3(pts);
+    };
+    const curveA = strand(0);
+    const curveB = strand(offset);
+
+    const rungs = PAIRS.map(([left, right], i) => {
+      const t = (i + 0.5) / PAIRS.length;
+      const a = curveA.getPoint(t);
+      const b = curveB.getPoint(t);
+      const mid = new Vector3().addVectors(a, b).multiplyScalar(0.5);
+      return {
+        key: i,
+        left: { ...segmentBetween(a, mid), color: BASE_COLORS[left] },
+        right: { ...segmentBetween(mid, b), color: BASE_COLORS[right] },
+        phosphates: [a, b].map((p) => [p.x, p.y, p.z] as [number, number, number]),
+      };
+    });
+    return { curveA, curveB, rungs };
+  }, []);
+
+  return (
+    <group rotation={[0, 0, 0.12]}>
+      {[model.curveA, model.curveB].map((curve, i) => (
+        <mesh key={i}>
+          <tubeGeometry args={[curve, 160, 0.032, 10, false]} />
+          <meshStandardMaterial color="#d6dee8" roughness={0.35} metalness={0.3} />
+        </mesh>
+      ))}
+      {model.rungs.map((rung) => (
+        <group key={rung.key}>
+          {[rung.left, rung.right].map((half, j) => (
+            <mesh key={j} position={half.position} quaternion={half.quaternion}>
+              <cylinderGeometry args={[0.026, 0.026, half.length, 10]} />
+              <meshStandardMaterial color={half.color} roughness={0.45} metalness={0.1} />
+            </mesh>
+          ))}
+          {rung.phosphates.map((p, j) => (
+            <mesh key={`p${j}`} position={p}>
+              <sphereGeometry args={[0.055, 16, 16]} />
+              <meshStandardMaterial color="#f1f5f9" roughness={0.3} metalness={0.2} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+    </group>
+  );
+}
+
+// Noyau : protons (rouge brique) et neutrons (gris clair) répartis sur une petite sphère.
+const NUCLEONS = Array.from({ length: 14 }, (_, i) => {
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  const y = 1 - (i / 13) * 2;
+  const r = Math.sqrt(1 - y * y);
+  const a = i * golden;
+  const d = 0.11;
+  return {
+    position: [Math.cos(a) * r * d, y * d, Math.sin(a) * r * d] as [number, number, number],
+    proton: i % 2 === 0,
+  };
+});
+
+const ORBITS: Array<{ rotation: [number, number, number]; speed: number; phase: number }> = [
+  { rotation: [Math.PI / 2, 0, 0], speed: 1.6, phase: 0 },
+  { rotation: [Math.PI / 2, Math.PI / 3, 0.9], speed: 1.25, phase: 2.1 },
+  { rotation: [Math.PI / 2, -Math.PI / 3, -0.9], speed: 1.45, phase: 4.2 },
+];
+const ORBIT_A = 0.82;
+const ORBIT_B = 0.36;
+
+/** Modèle d'atome de Bohr-Rutherford : noyau dense, orbites elliptiques fines, électrons en mouvement. */
+function AtomModel({ reduceMotion }: { reduceMotion: boolean }) {
+  const electronRefs = useRef<Array<Mesh | null>>([]);
+  const time = useRef(0);
+
+  useFrame((_, rawDelta) => {
+    if (!reduceMotion) time.current += Math.min(rawDelta, 0.05);
+    ORBITS.forEach((orbit, i) => {
+      const e = electronRefs.current[i];
+      if (!e) return;
+      const a = time.current * orbit.speed + orbit.phase;
+      e.position.set(Math.cos(a) * ORBIT_A, Math.sin(a) * ORBIT_B, 0);
+    });
+  });
+
+  return (
+    <group>
+      {NUCLEONS.map((n, i) => (
+        <mesh key={i} position={n.position}>
+          <sphereGeometry args={[0.075, 16, 16]} />
+          <meshStandardMaterial
+            color={n.proton ? "#c2453d" : "#c9d3de"}
+            roughness={0.4}
+            metalness={0.1}
+          />
+        </mesh>
+      ))}
+      {ORBITS.map((orbit, i) => (
+        <group key={i} rotation={orbit.rotation}>
+          {/* Orbite : tore très fin écrasé en ellipse, translucide */}
+          <mesh scale={[1, ORBIT_B / ORBIT_A, 1]}>
+            <torusGeometry args={[ORBIT_A, 0.006, 6, 96]} />
+            <meshBasicMaterial color="#cfe4ff" transparent opacity={0.35} depthWrite={false} />
+          </mesh>
+          <mesh
+            ref={(m) => {
+              electronRefs.current[i] = m;
+            }}
+            position={[Math.cos(orbit.phase) * ORBIT_A, Math.sin(orbit.phase) * ORBIT_B, 0]}
+          >
+            <sphereGeometry args={[0.045, 14, 14]} />
+            <meshStandardMaterial color="#9fd4ff" emissive="#5fb3ff" emissiveIntensity={1.4} />
+          </mesh>
+        </group>
+      ))}
     </group>
   );
 }
@@ -377,62 +570,11 @@ export function HeritagePedestal({
             />
           </group>
         ) : placement.room.id === "environnement" ? (
-          <group>
-            <mesh>
-              <icosahedronGeometry args={[0.62, 1]} />
-              <meshStandardMaterial
-                color={placement.room.color}
-                emissive={placement.room.color}
-                emissiveIntensity={0.45}
-                wireframe
-              />
-            </mesh>
-            <mesh rotation={[0.5, 0.3, 0]}>
-              <torusGeometry args={[0.92, 0.04, 12, 48]} />
-              <meshStandardMaterial color="#00d9ff" emissive="#00d9ff" emissiveIntensity={1} />
-            </mesh>
-          </group>
+          <EarthGlobe />
         ) : placement.room.id === "sante" ? (
-          <group>
-            {[-0.55, -0.28, 0, 0.28, 0.55].map((y, idx) => {
-              const angle = idx * 0.7;
-              const rx = Math.cos(angle) * 0.42;
-              const rz = Math.sin(angle) * 0.42;
-              return (
-                <group key={y} position={[0, y, 0]}>
-                  <mesh position={[rx, 0, rz]}>
-                    <sphereGeometry args={[0.1, 12, 12]} />
-                    <meshStandardMaterial
-                      color={placement.room.color}
-                      emissive={placement.room.color}
-                      emissiveIntensity={0.9}
-                    />
-                  </mesh>
-                  <mesh position={[-rx, 0, -rz]}>
-                    <sphereGeometry args={[0.1, 12, 12]} />
-                    <meshStandardMaterial color="#00d9ff" emissive="#00d9ff" emissiveIntensity={0.9} />
-                  </mesh>
-                </group>
-              );
-            })}
-          </group>
+          <DnaHelix />
         ) : (
-          <group>
-            <mesh>
-              <octahedronGeometry args={[0.42, 0]} />
-              <meshStandardMaterial
-                color={placement.room.color}
-                emissive={placement.room.color}
-                emissiveIntensity={0.9}
-              />
-            </mesh>
-            {[0, Math.PI / 3, -Math.PI / 3].map((rot, i) => (
-              <mesh key={i} rotation={[rot, rot * 0.7, 0]}>
-                <torusGeometry args={[0.85, 0.035, 10, 48]} />
-                <meshStandardMaterial color="#00d9ff" emissive="#00d9ff" emissiveIntensity={1} />
-              </mesh>
-            ))}
-          </group>
+          <AtomModel reduceMotion={reduceMotion} />
         )}
       </group>
     </group>

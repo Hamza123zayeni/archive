@@ -7,14 +7,12 @@ import {
   getArchiveLabel,
   getExhibition,
   getExhibitions,
-  getRoom,
-  getRooms,
 } from "@/src/data";
 import MemoryImage from "@/src/features/ui/MemoryImage";
 import { useAnimatedClose } from "@/src/features/ui/useAnimatedClose";
 import { usePassport } from "@/src/stores/passport";
 import { hasObject3D } from "@/src/three/objects/catalog";
-import { getExhibitionEra } from "@/src/three/hall/hallLayout";
+import { getExhibitionEra, getHallRoom, getHallRooms } from "@/src/three/hall/hallLayout";
 
 type Props = {
   exhibitionId: string | null;
@@ -26,7 +24,7 @@ type Props = {
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-const allRooms = getRooms();
+const allRooms = getHallRooms();
 const chronologicalExhibitions = getExhibitions()
   .slice()
   .sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
@@ -45,7 +43,7 @@ export default function TimelineModal({
   const isOpen = exhibitionId !== null;
   const activeId = exhibitionId ?? chronologicalExhibitions[0]?.id ?? "";
   const exhibition = getExhibition(activeId);
-  const room = exhibition ? getRoom(exhibition.roomId) : undefined;
+  const room = exhibition ? getHallRoom(exhibition.roomId) : undefined;
 
   const [roomFilter, setRoomFilter] = useState<string>("all");
   const seen = usePassport((state) => state.seen);
@@ -341,7 +339,7 @@ export default function TimelineModal({
           >
             <ol className="flex flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-3">
               {filtered.map((item) => {
-                const itemRoom = getRoom(item.roomId);
+                const itemRoom = getHallRoom(item.roomId);
                 const selected = item.id === exhibition.id;
                 const discovered = seen.includes(item.id);
                 const itemColor = itemRoom?.color ?? "#00d9ff";

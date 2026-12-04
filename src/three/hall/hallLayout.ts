@@ -63,6 +63,30 @@ export const HALL_SPAWN: { x: number; z: number; yaw: number } = {
   yaw: Math.PI, // regarde vers l'intérieur du hall (-Z)
 };
 
+/**
+ * Couleurs de salle propres au hall : la salle Espace passe du jaune (#FBBF24 dans src/data)
+ * à un bleu ciel, pour garder une ambiance froide et cohérente dans la visite 3D.
+ * On ne modifie pas src/data (géré par une autre personne de l'équipe).
+ */
+const HALL_ROOM_COLORS: Record<string, string> = {
+  espace: "#60A5FA",
+};
+
+function withHallColor(room: Room): Room {
+  const color = HALL_ROOM_COLORS[room.id];
+  return color ? { ...room, color } : room;
+}
+
+/** Salles telles qu'affichées dans le hall (couleurs adaptées). */
+export function getHallRooms(): Room[] {
+  return getRooms().map(withHallColor);
+}
+
+/** Salle du hall par identifiant (couleur adaptée). */
+export function getHallRoom(id: string): Room | undefined {
+  return getHallRooms().find((room) => room.id === id);
+}
+
 export function getExhibitionEra(year: number): EraKind {
   return year <= 2015 ? "ancien" : "moderne";
 }
@@ -129,7 +153,7 @@ export type HallLayout = {
 
 /** Construit la géométrie logique du hall à partir des données de `src/data`. */
 export function buildHallLayout(): HallLayout {
-  const rooms = getRooms();
+  const rooms = getHallRooms();
   const wings: WingPlacement[] = [];
   const frames: FramePlacement[] = [];
   const heritages: HeritagePlacement[] = [];
