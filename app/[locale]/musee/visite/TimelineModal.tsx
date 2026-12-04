@@ -11,7 +11,6 @@ import {
 import MemoryImage from "@/src/features/ui/MemoryImage";
 import { useAnimatedClose } from "@/src/features/ui/useAnimatedClose";
 import { usePassport } from "@/src/stores/passport";
-import { hasObject3D } from "@/src/three/objects/catalog";
 import { getExhibitionEra, getHallRoom, getHallRooms } from "@/src/three/hall/hallLayout";
 
 type Props = {
@@ -114,7 +113,6 @@ export default function TimelineModal({
   const era = getExhibitionEra(exhibition.year);
   const color = room?.color ?? "#6d28d9";
   const hasSourceUrl = exhibition.source.startsWith("http");
-  const has3DObject = hasObject3D(exhibition.id);
 
   return (
     <dialog
@@ -245,15 +243,6 @@ export default function TimelineModal({
               >
                 Entrer dans le souvenir
               </Link>
-
-              {has3DObject && (
-                <Link
-                  href="/musee"
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-accent2 px-4 text-sm text-accent2 transition-colors hover:bg-accent2 hover:text-bg ${focusRing}`}
-                >
-                  Atelier dissolution 3D
-                </Link>
-              )}
 
               {hasSourceUrl && (
                 <a

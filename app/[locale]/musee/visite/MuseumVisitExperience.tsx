@@ -9,7 +9,6 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import HelpButton from "@/src/features/help/HelpButton";
 import PassportBadge from "@/src/features/passport/PassportBadge";
 import { usePassport } from "@/src/stores/passport";
 import { useHydrated } from "@/src/stores/useHydrated";
@@ -207,19 +206,6 @@ export default function MuseumVisitExperience() {
     }
   }
 
-  function walkToWing(roomId: string) {
-    const heritage = layout.heritages.find((h) => h.room.id === roomId);
-    if (!heritage) return;
-    setAutoTour(false);
-    guideStop();
-    targetRef.current = {
-      x: heritage.viewPosition[0],
-      z: heritage.viewPosition[1],
-      lookYaw: heritage.viewYaw,
-      stop: { kind: "heritage", id: heritage.id },
-    };
-  }
-
   function walkToExhibition(exhibitionId: string) {
     const frame = layout.frames.find((f) => f.exhibition.id === exhibitionId);
     if (!frame) return;
@@ -284,8 +270,6 @@ export default function MuseumVisitExperience() {
     );
   }
 
-  const seenSet = new Set(hydrated ? seen : []);
-
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-bg text-text">
       {/* Scène 3D plein écran */}
@@ -332,12 +316,6 @@ export default function MuseumVisitExperience() {
               Accueil
             </Link>
             <div className="flex flex-wrap gap-2">
-              <Link
-                href="/musee"
-                className={`inline-flex min-h-11 items-center rounded-full border border-text/25 bg-bg/85 px-4 text-sm text-muted backdrop-blur-sm transition-colors hover:border-accent hover:text-text ${focusRing}`}
-              >
-                Atelier 3D
-              </Link>
               <Link
                 href="/liste"
                 className={`inline-flex min-h-11 items-center rounded-full border border-text/25 bg-bg/85 px-4 text-sm text-muted backdrop-blur-sm transition-colors hover:border-accent hover:text-text ${focusRing}`}
@@ -417,78 +395,8 @@ export default function MuseumVisitExperience() {
             </button>
           </nav>
 
-          {/* Minicarte & accès rapide aux 4 domaines (en bas à gauche) */}
-          <aside
-            aria-label="Plan du hall et accès aux domaines"
-            className="pointer-events-auto fixed bottom-4 start-4 z-30 hidden w-64 flex-col gap-2.5 rounded-2xl border border-text/15 bg-surface/90 p-3 backdrop-blur-md md:flex"
-          >
-            <div className="flex items-center justify-between text-xs text-muted">
-              <span className="font-display tracking-wider text-text uppercase">
-                Plan du hall
-              </span>
-              <span>{seenSet.size}/{layout.frames.length} restaurés</span>
-            </div>
-
-            <svg
-              viewBox="-21 -22 42 42"
-              className="h-32 w-full rounded-xl border border-text/10 bg-bg/90"
-              aria-hidden="true"
-            >
-              <circle cx={0} cy={0} r={2.8} fill="none" stroke="var(--color-accent)" strokeWidth={0.4} />
-              <line x1={0} y1={-20} x2={0} y2={18} stroke="var(--color-accent)" strokeOpacity={0.25} strokeWidth={0.6} />
-
-              {layout.frames.map((frame) => {
-                const on = seenSet.has(frame.exhibition.id);
-                return (
-                  <circle
-                    key={frame.exhibition.id}
-                    cx={frame.position[0]}
-                    cy={frame.position[2]}
-                    r={on ? 0.7 : 0.5}
-                    fill={frame.room.color}
-                    fillOpacity={on ? 1 : 0.35}
-                  />
-                );
-              })}
-
-              {layout.heritages.map((h) => (
-                <rect
-                  key={h.id}
-                  x={h.position[0] - 0.8}
-                  y={h.position[2] - 0.8}
-                  width={1.6}
-                  height={1.6}
-                  fill="none"
-                  stroke={h.room.color}
-                  strokeWidth={0.35}
-                />
-              ))}
-
-              {/* Position du visiteur */}
-              <circle cx={livePose.x} cy={livePose.z} r={1.1} fill="var(--color-accent)" />
-            </svg>
-
-            <div className="grid grid-cols-2 gap-1.5">
-              {layout.wings.map((wing) => (
-                <button
-                  key={wing.room.id}
-                  type="button"
-                  onClick={() => walkToWing(wing.room.id)}
-                  className={`flex min-h-9 items-center gap-1.5 rounded-lg border border-text/15 bg-bg/75 px-2.5 text-left text-xs text-text transition-colors hover:border-accent ${focusRing}`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="size-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: wing.room.color }}
-                  />
-                  <span className="truncate">{wing.room.name}</span>
-                </button>
-              ))}
-            </div>
-          </aside>
-
           {/* Invite contextuelle & raccourcis en bas au centre.
-              Sur petit écran, au-dessus des boutons flottants « Parler à Écho » et « ? ». */}
+              Sur petit écran, au-dessus du bouton flottant « Parler à Écho ». */}
           <div className="pointer-events-none fixed inset-x-4 bottom-36 z-30 flex flex-col items-center gap-2 md:inset-x-72 md:bottom-4">
             {guideLine && (
               <GuideSubtitles
@@ -533,7 +441,6 @@ export default function MuseumVisitExperience() {
       )}
 
       <PassportBadge />
-      <HelpButton />
 
       <TimelineModal
         exhibitionId={selectedId}

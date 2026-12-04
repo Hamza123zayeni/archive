@@ -8,7 +8,7 @@ export const liste: ListeContent = {
   start: "Commencer la visite",
   continue: "Continuer la visite",
   restart: "Revoir les expositions",
-  back3d: { label: "Revenir à la visite 3D", href: "/musee" },
+  back3d: { label: "Revenir à la visite 3D", href: "/musee/visite" },
   hall: {
     title: "Le hall du musée",
     intro:

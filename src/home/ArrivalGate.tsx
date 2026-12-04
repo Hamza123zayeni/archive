@@ -96,7 +96,7 @@ export default function ArrivalGate({ children }: { children: ReactNode }) {
 
   const skip = (
     <Link
-      href="/liste"
+      href="/musee/visite"
       className="inline-flex min-h-11 items-center text-base text-muted underline underline-offset-4 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {t("skip")}

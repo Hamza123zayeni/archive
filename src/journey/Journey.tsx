@@ -518,7 +518,7 @@ function DepartStep({ museum3DReady }: { museum3DReady: boolean }) {
         <span className="text-base text-muted">{t("depart.freeText")}</span>
       </Link>
       {museum3DReady && (
-        <Link href="/musee" className={`${choice} border-text/40 hover:border-accent`}>
+        <Link href="/musee/visite" className={`${choice} border-text/40 hover:border-accent`}>
           <span className="font-bold">{t("depart.museum")}</span>
         </Link>
       )}
