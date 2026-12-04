@@ -250,7 +250,7 @@ export default function CopilotDocView() {
 
         {/* Banc d'essai interactif */}
         <div id="banc-essai" className="scroll-mt-8">
-          <CopilotPanel queuedPrompt={queuedPrompt} showDocLink={false} />
+          <CopilotPanel queuedPrompt={queuedPrompt} />
         </div>
       </div>
     </main>

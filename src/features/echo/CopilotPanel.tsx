@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
   COPILOT_LIMITS,
-  JURY_SCENARIOS,
   type CertaintyLevel,
   type CopilotResponse,
 } from "./copilotInfo";
@@ -16,21 +15,9 @@ type ChatMessage = {
   meta?: CopilotResponse;
 };
 
-type StatusPayload = {
-  aiConfigured: boolean;
-  enabled: boolean;
-  providerLabel: string;
-  modelLabel: string;
-  backendStorage?: string;
-  maxCallsPerWindow: number;
-  windowMinutes: number;
-};
-
 type Props = {
   /** Permet à la page /copilote de lancer un scénario directement. */
   queuedPrompt?: { id: string; text: string } | null;
-  /** Cache le lien vers /copilote lorsqu'on est déjà sur la page /copilote. */
-  showDocLink?: boolean;
   /** Salle courante (contexte de visite sur /liste/[salle]). */
   roomId?: string;
   /** Version compacte pour le tiroir flottant. */
@@ -80,7 +67,6 @@ function getSessionId(): string {
 
 export default function CopilotPanel({
   queuedPrompt = null,
-  showDocLink = true,
   roomId,
   compact = false,
 }: Props) {
@@ -91,27 +77,10 @@ export default function CopilotPanel({
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(false);
-  const [forceFallback, setForceFallback] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
-  const [status, setStatus] = useState<StatusPayload | null>(null);
 
   const lastQueuedId = useRef<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    let active = true;
-    fetch("/api/echo/status")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: StatusPayload | null) => {
-        if (active && data) setStatus(data);
-      })
-      .catch(() => {
-        // Silencieux : le mode dégradé prend le relais si l'API est inaccessible.
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const sendQuestion = useCallback(
     async (rawText: string) => {
@@ -140,7 +109,6 @@ export default function CopilotPanel({
               .map((m) => ({ role: m.role, content: m.content })),
             sessionId: getSessionId(),
             roomId,
-            forceFallback,
           }),
         });
 
@@ -184,7 +152,7 @@ export default function CopilotPanel({
         setLoading(false);
       }
     },
-    [forceFallback, loading, messages, roomId],
+    [loading, messages, roomId],
   );
 
   useEffect(() => {
@@ -193,8 +161,6 @@ export default function CopilotPanel({
     void sendQuestion(queuedPrompt.text);
   }, [queuedPrompt, sendQuestion]);
 
-  const aiReady = Boolean(status?.aiConfigured && status?.enabled && !forceFallback);
-
   return (
     <section
       aria-labelledby={headingId}
@@ -202,96 +168,19 @@ export default function CopilotPanel({
         compact ? "p-4" : "p-5 sm:p-7"
       }`}
     >
-      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-text/15 pb-4">
-        <div className="flex max-w-2xl flex-col gap-1.5">
-          <p className="font-display text-xs tracking-[0.25em] text-accent uppercase">
-            Copilote conservateur · HUMANITY 2046
-          </p>
-          <h2 id={headingId} className="font-display text-2xl font-bold sm:text-3xl">
-            Écho, guide des archives 2006–2026
-          </h2>
-          <p className="text-sm leading-relaxed text-muted">
-            Posez une question ciblée sur les réussites du musée : Écho répond uniquement à
-            partir des 20 fiches vérifiées, cite ses sources et signale explicitement ses
-            incertitudes ou demandes hors périmètre.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-medium ${
-              aiReady
-                ? "border-accent/50 bg-accent/15 text-accent"
-                : "border-text/25 bg-bg/75 text-muted"
-            }`}
-          >
-            <span
-              aria-hidden="true"
-              className={`size-2 rounded-full ${aiReady ? "bg-accent" : "bg-muted"}`}
-            />
-            {aiReady
-              ? `IA active · ${status?.modelLabel ?? "Gemini"}`
-              : "Mode dégradé local (sans IA)"}
-          </span>
-
-          <button
-            type="button"
-            aria-pressed={forceFallback}
-            onClick={() => setForceFallback((prev) => !prev)}
-            className={`inline-flex min-h-11 items-center rounded-full border px-4 text-xs font-medium transition-colors ${
-              forceFallback
-                ? "border-accent2 bg-accent2/20 text-text"
-                : "border-text/20 bg-bg/60 text-muted hover:border-accent hover:text-text"
-            } ${focusRing}`}
-          >
-            {forceFallback
-              ? "Mode dégradé forcé : actif"
-              : "Tester sans IA (mode dégradé)"}
-          </button>
-
-          {showDocLink && (
-            <Link
-              href="/copilote"
-              className={`inline-flex min-h-11 items-center rounded-full border border-accent/60 px-4 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-bg ${focusRing}`}
-            >
-              Comment marche notre copilote ?
-            </Link>
-          )}
-        </div>
-      </header>
-
-      {/* Scénarios de test rapides pour le jury */}
-      <div className="flex flex-col gap-2">
-        <p className="text-xs font-semibold tracking-wide text-muted uppercase">
-          Exemples à tester (3 scénarios jury dont 1 requête piège) :
+      <header className="flex flex-col gap-1.5 border-b border-text/15 pb-4">
+        <p className="font-display text-xs tracking-[0.25em] text-accent uppercase">
+          Copilote conservateur · HUMANITY 2046
         </p>
-        <div className="flex flex-wrap gap-2">
-          {JURY_SCENARIOS.map((scenario) => (
-            <button
-              key={scenario.id}
-              type="button"
-              disabled={loading}
-              onClick={() => void sendQuestion(scenario.prompt)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-left text-xs transition-colors disabled:opacity-50 ${
-                scenario.kind === "piege"
-                  ? "border-accent2/50 bg-accent2/10 text-text hover:border-accent2 hover:bg-accent2/20"
-                  : "border-text/20 bg-bg/70 text-text hover:border-accent hover:text-accent"
-              } ${focusRing}`}
-            >
-              <span
-                className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                  scenario.kind === "piege"
-                    ? "bg-accent2/30 text-accent2"
-                    : "bg-surface text-accent"
-                }`}
-              >
-                {scenario.kind === "piege" ? "Piège" : "Test"}
-              </span>
-              <span>{scenario.label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+        <h2 id={headingId} className="font-display text-2xl font-bold sm:text-3xl">
+          Écho, guide des archives 2006–2026
+        </h2>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted">
+          Posez une question ciblée sur les réussites du musée : Écho répond uniquement à
+          partir des 20 fiches vérifiées, cite ses sources et signale explicitement ses
+          incertitudes ou demandes hors périmètre.
+        </p>
+      </header>
 
       {/* Historique accessible */}
       <div
@@ -302,8 +191,7 @@ export default function CopilotPanel({
       >
         {messages.length === 0 ? (
           <p className="my-auto text-center text-sm text-muted">
-            Choisissez un scénario ci-dessus ou posez votre question sur les réussites de
-            2006 à 2026.
+            Posez votre question sur les réussites de l&apos;humanité (2006–2026).
           </p>
         ) : (
           messages.map((msg) => {
