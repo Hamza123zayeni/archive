@@ -58,6 +58,13 @@ export default function AtelierPreview() {
             son souvenir s&apos;efface, il se défait en poussière. Quand on le
             restaure, la poussière revient le reformer.
           </p>
+          <Link
+            href="/musee/echo"
+            className={`inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-accent2/60 bg-bg/85 px-5 text-base text-text transition-colors hover:border-accent hover:text-accent ${focusRing}`}
+          >
+            Rencontrer Écho, votre guide
+            <span aria-hidden="true">→</span>
+          </Link>
         </header>
 
         <section aria-labelledby="objet-titre" className="flex flex-col gap-4">

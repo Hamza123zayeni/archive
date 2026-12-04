@@ -11,8 +11,9 @@
 //     color={room.color} fallback={<MemoryImage … />} className="aspect-[4/3]" />
 
 import dynamic from "next/dynamic";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { getObject3DInfo } from "./objects/catalog";
+import { supportReasons, useThreeSupport } from "./support";
 
 const ExhibitCanvas = dynamic(() => import("./ExhibitCanvas"), {
   ssr: false,
@@ -37,70 +38,6 @@ type Props = {
   className?: string;
 };
 
-type Support =
-  | "pending"
-  | "ok"
-  | "no-webgl"
-  | "reduced-motion"
-  | "save-data"
-  | "low-power";
-
-const reasons: Partial<Record<Support, string>> = {
-  "no-webgl":
-    "La vue 3D n'est pas disponible : ce navigateur ne prend pas en charge WebGL.",
-  "reduced-motion":
-    "La vue 3D est désactivée, car les animations sont réduites sur cet appareil.",
-  "save-data": "La vue 3D est désactivée pour économiser les données.",
-  "low-power":
-    "La vue 3D est désactivée sur cet appareil, pour que le site reste fluide.",
-};
-
-let webglAvailable: boolean | null = null;
-
-function hasWebGL(): boolean {
-  if (webglAvailable === null) {
-    try {
-      const canvas = document.createElement("canvas");
-      webglAvailable = Boolean(
-        canvas.getContext("webgl2") ?? canvas.getContext("webgl"),
-      );
-    } catch {
-      webglAvailable = false;
-    }
-  }
-  return webglAvailable;
-}
-
-function getSupport(): Support {
-  if (!hasWebGL()) return "no-webgl";
-  const reduceMotion =
-    matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    document.documentElement.dataset.motion === "reduce"; // réglage du panneau (F7)
-  if (reduceMotion) return "reduced-motion";
-  const connection = (
-    navigator as Navigator & { connection?: { saveData?: boolean } }
-  ).connection;
-  if (connection?.saveData) return "save-data";
-  const cores = navigator.hardwareConcurrency;
-  if (cores > 0 && cores <= 2) return "low-power";
-  return "ok";
-}
-
-/** Se met à jour si la préférence d'animation change (système ou panneau). */
-function subscribe(onChange: () => void) {
-  const query = matchMedia("(prefers-reduced-motion: reduce)");
-  query.addEventListener("change", onChange);
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-motion"],
-  });
-  return () => {
-    query.removeEventListener("change", onChange);
-    observer.disconnect();
-  };
-}
-
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -113,11 +50,7 @@ export default function ExhibitViewer({
   className = "aspect-[4/3]",
 }: Props) {
   const info = getObject3DInfo(exhibitionId);
-  const support = useSyncExternalStore<Support>(
-    subscribe,
-    getSupport,
-    () => "pending",
-  );
+  const support = useThreeSupport();
   const [wants3D, setWants3D] = useState(false);
   const show3D = wants3D && support === "ok";
 
@@ -125,7 +58,12 @@ export default function ExhibitViewer({
     return <div className={`relative ${className}`}>{fallback}</div>;
   }
 
-  const reason = reasons[support];
+  const cause = supportReasons[support];
+  const reason =
+    cause &&
+    (support === "no-webgl"
+      ? `La vue 3D n'est pas disponible : ${cause}.`
+      : `La vue 3D est désactivée : ${cause}.`);
 
   return (
     <figure className="flex flex-col overflow-hidden rounded-3xl border border-text/15 bg-surface/40">
