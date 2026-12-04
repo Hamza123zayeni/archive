@@ -99,6 +99,8 @@ export default function VisitorAvatar({
         )
       ) {
         keysRef.current.add(key);
+        // Les flèches font marcher le visiteur, pas défiler la page.
+        if (controlsEnabled && key.startsWith("arrow")) event.preventDefault();
         // Une action clavier interrompt une destination automatique en cours.
         if (controlsEnabled) {
           targetRef.current = null;

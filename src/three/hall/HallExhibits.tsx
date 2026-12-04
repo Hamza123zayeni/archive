@@ -249,13 +249,18 @@ export function ExhibitFrame({
       {/* Tableau / Image de l'exposition */}
       <mesh position={[0, 0.2, 0.08]}>
         <planeGeometry args={[2.28, 1.44]} />
+        {/* La clé force three.js à recompiler le matériau quand l'image arrive :
+            sans elle, le matériau créé sans `map` reste sans image (cadre noir). */}
         <meshBasicMaterial
+          key={texture ? "image" : "vide"}
           map={texture ?? undefined}
+          toneMapped={false}
           color={
             texture
               ? discovered
                 ? "#ffffff"
-                : new Color(placement.room.color).lerp(new Color("#9fb3c8"), 0.55)
+                : // Pas encore découvert : le souvenir est là, mais pâli.
+                  new Color("#ffffff").lerp(new Color(placement.room.color), 0.25).multiplyScalar(0.8)
               : placement.room.color
           }
         />

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent, SyntheticEvent } from "react";
 import {
@@ -239,6 +239,14 @@ export default function TimelineModal({
                 Amener le visiteur devant ce cadre
                 <span aria-hidden="true">→</span>
               </button>
+
+              {/* Le souvenir complet : son histoire, ses images, sa carte, ses conséquences. */}
+              <Link
+                href={`/expositions/${exhibition.id}`}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-accent px-5 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-bg ${focusRing}`}
+              >
+                Entrer dans le souvenir
+              </Link>
 
               {has3DObject && (
                 <Link
