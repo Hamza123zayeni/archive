@@ -59,15 +59,15 @@ export default function MuseumHallCanvas({
       gl={{ antialias: true }}
       camera={{ fov: 46, near: 0.2, far: 140, position: [0, 5.2, 35] }}
       role="img"
-      aria-label="Musée virtuel en 3D HUMANITY 2046 : façade en pierre claire, grand hall lumineux avec rotonde, cadres des réalisations et visiteur animé."
+      aria-label="Musée virtuel en 3D HUMANITY 2046 : façade blanche futuriste, grand hall lumineux avec rotonde, cadres des réalisations et visiteur animé."
     >
-      {/* Lumière de jour douce, comme sous la verrière d'un musée moderne */}
+      {/* Lumière claire et froide, comme sous la verrière d'un musée du futur */}
       <color attach="background" args={[HALL_THEME.sky]} />
       <fog attach="fog" args={[HALL_THEME.sky, 45, 110]} />
 
-      <hemisphereLight args={["#ffffff", "#cbbfae", 1.25]} />
+      <hemisphereLight args={["#ffffff", "#d9dce8", 1.25]} />
       <ambientLight intensity={0.25} />
-      <directionalLight position={[14, 30, 20]} intensity={1.5} color="#fff3e0" />
+      <directionalLight position={[14, 30, 20]} intensity={1.4} color="#fdf6ff" />
       <directionalLight position={[-16, 18, -10]} intensity={0.45} color="#e6efff" />
       <pointLight position={[0, 7.5, 0]} intensity={30} distance={22} color="#fff8ec" />
 

@@ -104,7 +104,7 @@ export default function ArrivalGate({ children }: { children: ReactNode }) {
   );
 
   return (
-    <main className="arrival relative flex min-h-dvh flex-1 flex-col bg-[#05070b] text-text">
+    <main className="arrival relative flex min-h-dvh flex-1 flex-col bg-bg text-text">
       {current === "jump" && <div aria-hidden="true" className="ink-flood" />}
 
       <div className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-6 py-16">

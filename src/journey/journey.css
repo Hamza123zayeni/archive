@@ -37,7 +37,7 @@ html[dir="rtl"] .journey-vignette {
 @layer components {
   .journey-panel {
     position: relative;
-    background: color-mix(in oklab, var(--color-deep) 90%, transparent);
+    background: color-mix(in oklab, var(--color-paper) 92%, transparent);
     backdrop-filter: blur(6px);
   }
 }

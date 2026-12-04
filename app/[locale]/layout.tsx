@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible, Gloock, Noto_Naskh_Arabic, Readex_Pro } from "next/font/google";
+import { Atkinson_Hyperlegible, Space_Grotesk, Noto_Naskh_Arabic, Readex_Pro } from "next/font/google";
 import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
@@ -15,11 +15,11 @@ const atkinson = Atkinson_Hyperlegible({
   weight: ["400", "700"],
 });
 
-// Titres (grandes tailles seulement) : sérif d'archive.
-const gloock = Gloock({
-  variable: "--font-gloock",
+// Titres : grotesque géométrique, signalétique d'un musée du futur.
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin", "latin-ext"],
-  weight: "400",
+  weight: ["500", "600", "700"],
 });
 
 // Polices arabes : chargées seulement quand une page arabe les utilise.
@@ -59,7 +59,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
       data-contrast="normal"
       data-motion="auto"
       data-font="default"
-      className={`${atkinson.variable} ${gloock.variable} ${readexPro.variable} ${notoNaskh.variable} h-full antialiased`}
+      className={`${atkinson.variable} ${spaceGrotesk.variable} ${readexPro.variable} ${notoNaskh.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a href="#contenu" className="skip-link">

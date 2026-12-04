@@ -28,14 +28,6 @@ type EnvSupport = "pending" | "ok" | "no-webgl";
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/**
- * La visite 3D garde un accent bleu cyan (jeton #00D9FF du CLAUDE.md) au lieu de
- * l'or du reste du site. Limité à cette page, sans toucher globals.css, et
- * désactivé en contraste renforcé pour garder le réglage d'accessibilité.
- */
-const BLUE_THEME_CSS =
-  'html:not([data-contrast="high"]) .visite-bleue { --color-accent: #00d9ff; }';
-
 let cachedWebGL: boolean | null = null;
 
 function hasWebGL(): boolean {
@@ -202,8 +194,7 @@ export default function MuseumVisitExperience() {
 
   if (support === "no-webgl") {
     return (
-      <main className="visite-bleue mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 px-4 py-16">
-        <style>{BLUE_THEME_CSS}</style>
+      <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 px-4 py-16">
         <p className="font-display text-sm tracking-[0.25em] text-accent uppercase">
           HUMANITY 2046 · Visite 3D
         </p>
@@ -235,8 +226,7 @@ export default function MuseumVisitExperience() {
   const seenSet = new Set(hydrated ? seen : []);
 
   return (
-    <main className="visite-bleue relative h-dvh w-full overflow-hidden bg-bg text-text">
-      <style>{BLUE_THEME_CSS}</style>
+    <main className="relative h-dvh w-full overflow-hidden bg-bg text-text">
       {/* Scène 3D plein écran */}
       <div className="absolute inset-0">
         {support === "ok" && (
@@ -383,8 +373,8 @@ export default function MuseumVisitExperience() {
               className="h-32 w-full rounded-xl border border-text/10 bg-bg/90"
               aria-hidden="true"
             >
-              <circle cx={0} cy={0} r={2.8} fill="none" stroke="#00d9ff" strokeWidth={0.4} />
-              <line x1={0} y1={-20} x2={0} y2={18} stroke="#00d9ff" strokeOpacity={0.25} strokeWidth={0.6} />
+              <circle cx={0} cy={0} r={2.8} fill="none" stroke="var(--color-accent)" strokeWidth={0.4} />
+              <line x1={0} y1={-20} x2={0} y2={18} stroke="var(--color-accent)" strokeOpacity={0.25} strokeWidth={0.6} />
 
               {layout.frames.map((frame) => {
                 const on = seenSet.has(frame.exhibition.id);
@@ -414,7 +404,7 @@ export default function MuseumVisitExperience() {
               ))}
 
               {/* Position du visiteur */}
-              <circle cx={livePose.x} cy={livePose.z} r={1.1} fill="#00d9ff" />
+              <circle cx={livePose.x} cy={livePose.z} r={1.1} fill="var(--color-accent)" />
             </svg>
 
             <div className="grid grid-cols-2 gap-1.5">

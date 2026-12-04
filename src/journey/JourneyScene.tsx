@@ -26,11 +26,13 @@ import {
   type Vec3,
 } from "./stations";
 
-const DEEP = "#081a3d";
-const WASH = "#4c76b8";
-const PAPER = "#e9eff6";
-const BLEACH = "#b9c8db";
-const GOLD = "#f2b233";
+// Palette « musée du futur », version claire, la même que la visite 3D
+// (src/three/hall/hallTheme.ts) : fond nacré, traits graphite, lueurs pastel.
+const DEEP = "#eef1f7"; // fond et brume : blanc nacré
+const WASH = "#a78bfa"; // lilas : quadrillage, futur
+const PAPER = "#2b3140"; // graphite : traits et repères principaux
+const BLEACH = "#9aa3b5"; // gris perle : passé, poussière
+const GOLD = "#0f766e"; // repère actif : turquoise (remplace l'or)
 
 export type JourneySceneProps = {
   station: StationId;

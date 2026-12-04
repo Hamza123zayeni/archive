@@ -23,20 +23,22 @@ export type RoomTheme = {
 };
 
 export const roomThemes: Record<MuseumRoomId, RoomTheme> = {
-  // Organique, microscopique : un bleu-vert profond et un corail vivant.
-  life: { bg: "#03171a", surface: "#0a2b2f", accent: "#ff8a75", glow: "#35cdb0", text: "#eef7f5", muted: "#a9c7c2", image: "/images/vignettes/crispr-cas9.webp" },
-  // Immense, cosmique : un noir presque violet et l'or des miroirs de Webb.
-  universe: { bg: "#05060f", surface: "#11132b", accent: "#f0b54a", glow: "#7b6fd8", text: "#f1f0f7", muted: "#b5b3cc", image: "/images/vignettes/james-webb.webp" },
-  // Technologique : graphite et bleu glacier.
-  intelligence: { bg: "#0b0e12", surface: "#161c24", accent: "#8fdcff", glow: "#4f7cff", text: "#eef2f6", muted: "#aab6c4", image: "/images/vignettes/alphafold.webp" },
-  // Naturel, monumental : forêt profonde, océan et vert de feuille.
-  planet: { bg: "#06160e", surface: "#0e2a1c", accent: "#a6dc6e", glow: "#3aa0c8", text: "#eef6ef", muted: "#a9c4b1", image: "/images/vignettes/traite-haute-mer.webp" },
-  // Humain, urbain : terre cuite et safran.
-  society: { bg: "#1a0e09", surface: "#2d1a11", accent: "#ffb54d", glow: "#e0644b", text: "#fbf1ea", muted: "#d2b9a8", image: "/images/vignettes/accord-de-paris.webp" },
-  // Atelier : laiton, bois sombre, étincelle rouge.
-  ingenuity: { bg: "#120f0b", surface: "#251f16", accent: "#f2d061", glow: "#d9534f", text: "#f8f3e8", muted: "#c9bda6", image: "/images/vignettes/fusion-nucleaire.webp" },
-  // Spéculatif : brume argentée et aurore, plus pâle que le reste.
-  future: { bg: "#0b0d14", surface: "#171b26", accent: "#9fe3d2", glow: "#c9d3e6", text: "#f3f5f9", muted: "#b3bccb", image: null },
+  // Toutes les salles suivent le musée moderne : mur clair teinté, cartel
+  // blanc, texte graphite ; chaque salle garde sa couleur d'accent.
+  // Organique, microscopique : vert d'eau et sarcelle.
+  life: { bg: "#eef5f3", surface: "#ffffff", accent: "#0f766e", glow: "#35cdb0", text: "#12302c", muted: "#4b625e", image: "/images/vignettes/crispr-cas9.webp" },
+  // Immense, cosmique : gris lavande et indigo.
+  universe: { bg: "#f0f1f7", surface: "#ffffff", accent: "#4338ca", glow: "#7b6fd8", text: "#1a1b33", muted: "#575a75", image: "/images/vignettes/james-webb.webp" },
+  // Technologique : gris bleuté et bleu du musée.
+  intelligence: { bg: "#eff3f7", surface: "#ffffff", accent: "#1d4ed8", glow: "#4f7cff", text: "#141a22", muted: "#55606e", image: "/images/vignettes/alphafold.webp" },
+  // Naturel : vert pâle et vert feuille profond.
+  planet: { bg: "#eff5ef", surface: "#ffffff", accent: "#3f6212", glow: "#3aa0c8", text: "#13261a", muted: "#4d6253", image: "/images/vignettes/traite-haute-mer.webp" },
+  // Humain, urbain : enduit chaud et terre cuite.
+  society: { bg: "#f7f1ec", surface: "#ffffff", accent: "#c2410c", glow: "#e0644b", text: "#2a1a12", muted: "#6b5446", image: "/images/vignettes/accord-de-paris.webp" },
+  // Atelier : pierre chaude et rouge d'étincelle.
+  ingenuity: { bg: "#f5f2ec", surface: "#ffffff", accent: "#b91c1c", glow: "#d9534f", text: "#241e16", muted: "#645a4b", image: "/images/vignettes/fusion-nucleaire.webp" },
+  // Spéculatif : gris perle et bleu canard.
+  future: { bg: "#f1f4f8", surface: "#ffffff", accent: "#0e7490", glow: "#6b8fd6", text: "#151a24", muted: "#566072", image: null },
 };
 
 /** Les variables CSS d'une salle, à poser sur un conteneur. */

@@ -112,7 +112,7 @@ export default function TimelineModal({
   }
 
   const era = getExhibitionEra(exhibition.year);
-  const color = room?.color ?? "#00d9ff";
+  const color = room?.color ?? "#6d28d9";
   const hasSourceUrl = exhibition.source.startsWith("http");
   const has3DObject = hasObject3D(exhibition.id);
 
@@ -342,7 +342,7 @@ export default function TimelineModal({
                 const itemRoom = getHallRoom(item.roomId);
                 const selected = item.id === exhibition.id;
                 const discovered = seen.includes(item.id);
-                const itemColor = itemRoom?.color ?? "#00d9ff";
+                const itemColor = itemRoom?.color ?? "#6d28d9";
 
                 return (
                   <li key={item.id} className="shrink-0 sm:w-52">

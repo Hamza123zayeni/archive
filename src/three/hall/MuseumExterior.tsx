@@ -14,7 +14,7 @@ type Props = {
 const ENTER_DURATION = 1.9; // secondes
 
 /**
- * Façade extérieure du musée HUMANITY 2046, style musée moderne :
+ * Façade extérieure du musée HUMANITY 2046, style musée du futur clair :
  * - parvis dallé, marches et colonnade en pierre claire, coupole,
  * - portail en bronze avec portes vitrées qui coulissent à l'entrée,
  * - bannières des 4 domaines sur le parvis,
@@ -107,21 +107,21 @@ export default function MuseumExterior({ phase, reduceMotion, onEntered }: Props
       {/* Façade en pierre claire */}
       <mesh position={[-11.5, 6.2, 20.4]}>
         <boxGeometry args={[15, 12.4, 1.2]} />
-        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.85} />
+        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.5} />
       </mesh>
       <mesh position={[11.5, 6.2, 20.4]}>
         <boxGeometry args={[15, 12.4, 1.2]} />
-        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.85} />
+        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.5} />
       </mesh>
       <mesh position={[0, 10.6, 20.4]}>
         <boxGeometry args={[10, 4.2, 1.2]} />
-        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.85} />
+        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.5} />
       </mesh>
       {/* Soubassement sombre */}
       {[-11.5, 11.5].map((x) => (
-        <mesh key={x} position={[x, 0.3, 21.03]}>
-          <boxGeometry args={[15, 0.6, 0.06]} />
-          <meshStandardMaterial color={HALL_THEME.skirting} roughness={0.6} />
+        <mesh key={x} position={[x, 0.12, 21.03]}>
+          <boxGeometry args={[15, 0.06, 0.04]} />
+          <meshBasicMaterial color={HALL_THEME.glowMint} toneMapped={false} />
         </mesh>
       ))}
 
@@ -158,9 +158,9 @@ export default function MuseumExterior({ phase, reduceMotion, onEntered }: Props
         <boxGeometry args={[28, 0.6, 2.2]} />
         <meshStandardMaterial color={HALL_THEME.stone} roughness={0.6} />
       </mesh>
-      <mesh position={[0, 12.32, 21.95]}>
-        <boxGeometry args={[28, 0.12, 0.12]} />
-        <meshStandardMaterial color={HALL_THEME.stoneDark} roughness={0.6} />
+      <mesh position={[0, 12.36, 22.0]}>
+        <boxGeometry args={[28, 0.06, 0.04]} />
+        <meshBasicMaterial color={HALL_THEME.glowLilac} toneMapped={false} />
       </mesh>
 
       {/* Portes vitrées coulissantes */}

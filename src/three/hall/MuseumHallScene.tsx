@@ -43,12 +43,12 @@ type Props = {
 
 /**
  * Grand Hall du musée 3D HUMANITY 2046 :
- * - style musée moderne : dallage de pierre claire, murs de galerie blancs, spots sur rail,
+ * - style musée du futur clair : dalles blanches laquées, murs nacrés, filets lumineux pastel,
  * - rotonde centrale avec la Terre sur un socle de pierre,
  * - 4 ailes thématiques avec de vrais encadrements de porte, 20 cadres et 4 patrimoines 3D,
  * - caméra à la 3e personne qui suit le visiteur tout en laissant orbiter.
  */
-/** Encadrement de porte d'une aile : piédroits et linteau en pierre, panneau du nom de salle. */
+/** Portail d'une aile : piédroits laqués, filets lumineux couleur de salle, panneau du nom. */
 function Doorway({ wing }: { wing: WingPlacement }) {
   const sign = useMemo(
     () => makeDoorSignTexture(wing.room.name, wing.room.color),
@@ -62,18 +62,18 @@ function Doorway({ wing }: { wing: WingPlacement }) {
         <group key={side}>
           <mesh position={[side * 2.15, 2.45, 0]}>
             <boxGeometry args={[0.7, 4.9, 0.9]} />
-            <meshStandardMaterial color={HALL_THEME.wall} roughness={0.9} />
+            <meshStandardMaterial color={HALL_THEME.wall} roughness={0.5} />
           </mesh>
-          <mesh position={[side * 2.15, 0.14, 0]}>
-            <boxGeometry args={[0.76, 0.28, 0.96]} />
-            <meshStandardMaterial color={HALL_THEME.skirting} roughness={0.6} />
+          <mesh position={[side * 2.15, 0.05, 0]}>
+            <boxGeometry args={[0.74, 0.1, 0.94]} />
+            <meshStandardMaterial color={HALL_THEME.skirting} roughness={0.4} />
           </mesh>
         </group>
       ))}
       {/* Linteau */}
       <mesh position={[0, 5.3, 0]}>
         <boxGeometry args={[5.0, 0.8, 0.9]} />
-        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.9} />
+        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.5} />
       </mesh>
       {/* Tableau de la baie en pierre, fin listel de bronze sur les deux faces */}
       {[-1, 1].map((side) => (
@@ -85,11 +85,16 @@ function Doorway({ wing }: { wing: WingPlacement }) {
       {[1, -1].map((face) =>
         [-1, 1].map((side) => (
           <mesh key={`l${face}${side}`} position={[side * 1.82, 2.45, face * 0.455]}>
-            <boxGeometry args={[0.06, 4.9, 0.02]} />
-            <meshStandardMaterial color={HALL_THEME.bronze} roughness={0.4} metalness={0.6} />
+            <boxGeometry args={[0.05, 4.9, 0.02]} />
+            <meshBasicMaterial color={wing.room.color} toneMapped={false} />
           </mesh>
         )),
       )}
+      {/* Filet lumineux sous le linteau, couleur de la salle */}
+      <mesh position={[0, 4.89, 0]}>
+        <boxGeometry args={[3.6, 0.03, 0.9]} />
+        <meshBasicMaterial color={wing.room.color} toneMapped={false} />
+      </mesh>
       {/* Seuil */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.008, 0]}>
         <planeGeometry args={[3.6, 0.9]} />
@@ -239,14 +244,14 @@ export default function MuseumHallScene({
         onClick={handleFloorClick}
       >
         <planeGeometry args={[42, 44]} />
-        <meshStandardMaterial map={floorTexture} roughness={0.32} metalness={0.05} />
+        <meshStandardMaterial map={floorTexture} roughness={0.18} metalness={0.08} />
       </mesh>
 
       {/* Incrustations de pierre plus sombre : cercle de la rotonde et allée centrale */}
       {[3.3, 3.55].map((radius) => (
         <mesh key={radius} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]}>
           <ringGeometry args={[radius - 0.05, radius + 0.05, 96]} />
-          <meshStandardMaterial color={HALL_THEME.floorInlay} roughness={0.4} />
+          <meshBasicMaterial color={HALL_THEME.floorInlay} toneMapped={false} />
         </mesh>
       ))}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 11.6]}>
@@ -273,15 +278,20 @@ export default function MuseumHallScene({
         <group key={side}>
           <mesh position={[side * 17.2, 4, -1]}>
             <boxGeometry args={[0.8, 8, 44]} />
-            <meshStandardMaterial color={HALL_THEME.wall} roughness={0.92} />
+            <meshStandardMaterial color={HALL_THEME.wall} roughness={0.55} />
           </mesh>
-          <mesh position={[side * 16.77, 0.14, -1]}>
-            <boxGeometry args={[0.06, 0.28, 44]} />
-            <meshStandardMaterial color={HALL_THEME.skirting} roughness={0.6} />
+          {/* Plinthe lumineuse menthe et gorge lumineuse lilas */}
+          <mesh position={[side * 16.77, 0.1, -1]}>
+            <boxGeometry args={[0.04, 0.06, 44]} />
+            <meshBasicMaterial color={HALL_THEME.glowMint} toneMapped={false} />
           </mesh>
           <mesh position={[side * 16.7, 7.9, -1]}>
             <boxGeometry args={[0.3, 0.2, 44]} />
-            <meshStandardMaterial color={HALL_THEME.wallShadow} roughness={0.9} />
+            <meshStandardMaterial color={HALL_THEME.wallShadow} roughness={0.5} />
+          </mesh>
+          <mesh position={[side * 16.54, 7.78, -1]}>
+            <boxGeometry args={[0.03, 0.04, 44]} />
+            <meshBasicMaterial color={HALL_THEME.glowLilac} toneMapped={false} />
           </mesh>
           {/* Rail d'éclairage le long du mur */}
           <mesh position={[side * 15.9, 6.4, -1]}>
@@ -292,11 +302,11 @@ export default function MuseumHallScene({
       ))}
       <mesh position={[0, 4, -21.4]}>
         <boxGeometry args={[35.2, 8, 0.8]} />
-        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.92} />
+        <meshStandardMaterial color={HALL_THEME.wall} roughness={0.55} />
       </mesh>
-      <mesh position={[0, 0.14, -20.97]}>
-        <boxGeometry args={[33.6, 0.28, 0.06]} />
-        <meshStandardMaterial color={HALL_THEME.skirting} roughness={0.6} />
+      <mesh position={[0, 0.1, -20.98]}>
+        <boxGeometry args={[33.6, 0.06, 0.04]} />
+        <meshBasicMaterial color={HALL_THEME.glowMint} toneMapped={false} />
       </mesh>
 
       {/* Spots sur rail au-dessus de chaque cadre */}
@@ -332,8 +342,8 @@ export default function MuseumHallScene({
           <meshStandardMaterial color={HALL_THEME.stone} roughness={0.35} />
         </mesh>
         <mesh position={[0, 0.8, 0]}>
-          <cylinderGeometry args={[2.12, 2.12, 0.05, 64]} />
-          <meshStandardMaterial color={HALL_THEME.metal} roughness={0.3} metalness={0.8} />
+          <cylinderGeometry args={[2.13, 2.13, 0.04, 64, 1, true]} />
+          <meshBasicMaterial color={HALL_THEME.glowPeach} toneMapped={false} />
         </mesh>
         <group position={[0, 2.55, 0]}>
           <group ref={sphereRef}>
