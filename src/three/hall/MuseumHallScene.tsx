@@ -10,21 +10,14 @@ import {
   type ComponentRef,
   type MutableRefObject,
 } from "react";
-import {
-  AdditiveBlending,
-  BackSide,
-  DoubleSide,
-  SRGBColorSpace,
-  TextureLoader,
-  type Group,
-  type Texture,
-} from "three";
+import { DoubleSide, type Group } from "three";
 import { ExhibitFrame, HallMapKiosk, HeritagePedestal } from "./HallExhibits";
 import {
   HALL_SPAWN,
   type HallLayout,
   type WingPlacement,
 } from "./hallLayout";
+import HologramDisplay from "./HologramDisplay";
 import { HALL_THEME, makeDoorSignTexture, makeStoneTexture } from "./hallTheme";
 import type { VisitorPose, WalkTarget } from "./VisitorAvatar";
 
@@ -44,7 +37,7 @@ type Props = {
 /**
  * Grand Hall du musée 3D HUMANITY 2046 :
  * - style musée du futur clair : dalles blanches laquées, murs nacrés, filets lumineux pastel,
- * - rotonde centrale avec la Terre sur un socle de pierre,
+ * - rotonde centrale : un hologramme montre des aperçus du futur,
  * - 4 ailes thématiques avec de vrais encadrements de porte, 20 cadres et 4 patrimoines 3D,
  * - caméra à la 3e personne qui suit le visiteur tout en laissant orbiter.
  */
@@ -129,35 +122,10 @@ export default function MuseumHallScene({
 }: Props) {
   const { camera } = useThree();
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const sphereRef = useRef<Group>(null);
   const markerRef = useRef<Group>(null);
   const prevPoseRef = useRef({ x: HALL_SPAWN.x, z: HALL_SPAWN.z });
 
-  const [earthTexture, setEarthTexture] = useState<Texture | null>(null);
   const [markerPos, setMarkerPos] = useState<[number, number] | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    let loaded: Texture | null = null;
-    new TextureLoader().load(
-      "/images/textures/terre-blue-marble.webp",
-      (tex) => {
-        if (!active) {
-          tex.dispose();
-          return;
-        }
-        tex.colorSpace = SRGBColorSpace;
-        loaded = tex;
-        setEarthTexture(tex);
-      },
-      undefined,
-      () => {},
-    );
-    return () => {
-      active = false;
-      loaded?.dispose();
-    };
-  }, []);
 
   const seenSet = useMemo(() => new Set(seenIds), [seenIds]);
   const floorTexture = useMemo(() => makeStoneTexture(10.5, 11), []);
@@ -178,10 +146,6 @@ export default function MuseumHallScene({
 
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
-
-    if (!reduceMotion && sphereRef.current) {
-      sphereRef.current.rotation.y += delta * 0.14;
-    }
 
     if (markerRef.current) {
       const hasTarget = targetRef.current !== null;
@@ -330,7 +294,7 @@ export default function MuseumHallScene({
         );
       })}
 
-      {/* Rotonde centrale : socle, faisceau et sphère Terre */}
+      {/* Rotonde centrale : socle et hologramme du futur */}
       <group position={[0, 0, 0]}>
         {/* Socle en pierre à deux gradins, bague en acier brossé */}
         <mesh position={[0, 0.12, 0]}>
@@ -345,47 +309,7 @@ export default function MuseumHallScene({
           <cylinderGeometry args={[2.13, 2.13, 0.04, 64, 1, true]} />
           <meshBasicMaterial color={HALL_THEME.glowPeach} toneMapped={false} />
         </mesh>
-        <group position={[0, 2.55, 0]}>
-          <group ref={sphereRef}>
-            {/* Terre inclinée de 23,4° sur son axe */}
-            <group rotation={[0, 0, 0.41]}>
-              <mesh>
-                <sphereGeometry args={[1.45, 96, 96]} />
-                <meshStandardMaterial
-                  key={earthTexture ? "image" : "vide"}
-                  map={earthTexture ?? undefined}
-                  color={earthTexture ? "#ffffff" : "#1e4f8a"}
-                  roughness={0.8}
-                  metalness={0.05}
-                />
-              </mesh>
-              {/* Atmosphère : halo bleu très léger */}
-              <mesh>
-                <sphereGeometry args={[1.53, 64, 64]} />
-                <meshBasicMaterial
-                  color="#8ec5ff"
-                  transparent
-                  opacity={0.14}
-                  side={BackSide}
-                  blending={AdditiveBlending}
-                  depthWrite={false}
-                />
-              </mesh>
-            </group>
-            {/* Orbite lunaire : ligne fine et discrète, inclinée de ~5° */}
-            <group rotation={[0.09, 0, 0]}>
-              <mesh rotation={[Math.PI / 2, 0, 0]}>
-                <torusGeometry args={[2.2, 0.006, 6, 160]} />
-                <meshBasicMaterial color="#d7e3f0" transparent opacity={0.3} depthWrite={false} />
-              </mesh>
-              {/* Lune */}
-              <mesh position={[2.2, 0, 0]}>
-                <sphereGeometry args={[0.21, 32, 32]} />
-                <meshStandardMaterial color="#b8b8b2" roughness={0.95} metalness={0} />
-              </mesh>
-            </group>
-          </group>
-        </group>
+        <HologramDisplay reduceMotion={reduceMotion} />
       </group>
 
       {/* Portes d'entrée des 4 domaines : vrais encadrements avec panneau de salle */}
