@@ -62,7 +62,17 @@
     "stop": "Arrêter la lecture",
     "escapeHint": "Échap arrête aussi la lecture.",
     "unsupported": "La lecture à voix haute n'est pas disponible dans ce navigateur. Le texte reste affiché ci-dessus.",
-    "noVoice": "Aucune voix n'est installée pour cette langue sur votre appareil. Le texte reste affiché ci-dessus."
+    "noVoice": "Aucune voix n'est installée pour cette langue sur votre appareil. Le texte reste affiché ci-dessus.",
+    "dialogueLabel": "Écho vous parle",
+    "arrival": [
+      "Oh… vous voilà enfin.",
+      "Bienvenue en 2046.",
+      "Vingt ans ont passé depuis votre époque. Des choses qu'on croyait impossibles font maintenant partie de la vie de tous les jours.",
+      "D'autres ne sont jamais arrivées.",
+      "Ici, nous gardons la mémoire de ce que l'humanité a réussi, de ce qu'elle a perdu, et de ce qu'elle a osé imaginer.",
+      "Mais il y a un problème : les souvenirs s'effacent.",
+      "Venez avec moi. J'ai beaucoup à vous montrer."
+    ]
   },
   "Home": {
     "arrival": "Vous venez d'arriver en 2046.",
@@ -73,7 +83,7 @@
     "modesTitle": "Comment voulez-vous visiter ?",
     "guided": "Visite guidée",
     "guidedText": "Écho choisit un parcours et vous raconte chaque étape. Vous pouvez faire une pause ou sauter une étape.",
-    "free": "Exploration libre",
+    "free": "Explorer librement",
     "freeText": "Parcourez les salles dans l'ordre que vous voulez, par thème ou par année.",
     "switchAnytime": "Vous pouvez changer de mode à tout moment.",
     "visit3d": "Ou entrez dans le musée en 3D.",
@@ -90,7 +100,8 @@
     "rippleLink": "Explorer l'effet d'entraînement",
     "questionLabel": "En rentrant en 2026, une dernière question",
     "question": "Que diront les visiteurs de ce musée, en 2046, de ce que nous avons fait des chances que nous avions en 2026 ?",
-    "questionLink": "Laisser ma réponse"
+    "questionLink": "Laisser ma réponse",
+    "begin": "Commencer notre voyage"
   },
   "Rooms": {
     "life": {
@@ -198,5 +209,19 @@
     "clear": "Effacer ma réponse",
     "cleared": "Réponse effacée.",
     "privacy": "Votre réponse reste sur votre appareil. Elle n'est envoyée nulle part."
+  },
+  "Arrival": {
+    "system": "connexion… modèle inconnu / v0.0.2046",
+    "prompt": "Tapez n'importe quoi.",
+    "placeholder": "…",
+    "send": "Envoyer",
+    "hint": "Un mot, une question, votre prénom : ce que vous voulez.",
+    "skip": "Visiter sans voyager",
+    "replyHeading": "Réponse de l'IA",
+    "reply": "« {words} »… Requête comprise. Destination : 2046. Ne bougez plus.",
+    "replyEmpty": "Silence… Requête comprise quand même. Destination : 2046. Ne bougez plus.",
+    "go": "Partir",
+    "jumpHeading": "Voyage vers 2046",
+    "jumping": "Saut dans le temps en cours"
   }
 }

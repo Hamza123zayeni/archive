@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
 import { getExhibitions, isMuseum3DReady } from "@/src/data";
 import { Link } from "@/src/i18n/navigation";
 import SiteHeader from "@/src/layout/SiteHeader";
 import EchoPortrait from "@/src/home/EchoPortrait";
 import EchoVoice from "@/src/home/EchoVoice";
+import ArrivalGate from "@/src/home/ArrivalGate";
 import RoomGlyph from "@/src/site/RoomGlyph";
 import { getRoomHref, museumRooms } from "@/src/site/rooms";
 import "@/src/home/home.css";
@@ -21,82 +23,69 @@ export default async function Home() {
   const tr = await getTranslations("Rooms");
   const realCount = getExhibitions().length;
   const museum3DReady = isMuseum3DReady();
-  const echoText = te("intro");
+  const dialogue = te.raw("arrival") as string[];
 
   return (
+    <ArrivalGate>
     <div className="cyano-sky flex flex-1 flex-col">
       <SiteHeader />
       <main className="flex flex-1 flex-col">
-      {/* Arrivée */}
-      <div>
-
-        <section aria-labelledby="titre-accueil" className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pt-12 pb-20 md:grid-cols-[1.15fr_1fr] md:pt-20">
-          <div>
-            <p className="text-lg text-muted">{t("arrival")}</p>
-            <h1 id="titre-accueil" className="mt-4 text-[clamp(3.5rem,11vw,8.5rem)] leading-[0.95]">
-              Archive <span className="tabular-nums">2046</span>
-            </h1>
-            <p className="mt-6 max-w-[34ch] text-xl leading-relaxed">{t("lead")}</p>
-            <p className="mt-8 flex flex-col gap-1 font-display text-2xl leading-snug text-muted md:text-3xl">
-              <span>{t("motto1")}</span>
-              <span>{t("motto2")}</span>
-              <span className="text-text">{t("motto3")}</span>
-            </p>
-          </div>
-
-          <figure className="mx-auto w-full max-w-sm">
+        {/* Arrivée en 2046 : Écho parle la première. */}
+        <section aria-labelledby="titre-accueil" className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pt-10 pb-24 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:pt-16">
+          <figure className="mx-auto w-full max-w-xs md:max-w-sm">
             <EchoPortrait label={te("portraitAlt")} className="develop h-auto w-full" />
             <figcaption className="mt-4 border-t border-text/20 pt-3">
               <span className="block font-display text-2xl">Écho</span>
               <span className="block text-base text-muted">{te("role")}</span>
             </figcaption>
           </figure>
-        </section>
 
-        {/* Écho parle, puis le choix du mode de visite. */}
-        <section aria-labelledby="titre-echo" className="mx-auto w-full max-w-6xl px-6 pb-24">
-          <div className="max-w-3xl rounded border border-text/20 bg-surface/60 p-6 md:p-8">
-            <h2 id="titre-echo" className="text-3xl">{te("title")}</h2>
-            <p className="mt-4 max-w-[68ch] text-lg leading-relaxed">{echoText}</p>
-            <div className="mt-6">
-              <EchoVoice text={echoText} />
+          <div>
+            <h1 id="titre-accueil" tabIndex={-1} className="font-sans text-lg text-muted outline-none">
+              <span className="font-display text-2xl text-text">Archive 2046</span>
+              <span className="mt-1 block">{t("lead")}</span>
+            </h1>
+
+            <h2 className="sr-only">{te("dialogueLabel")}</h2>
+            <div className="dialogue mt-8 flex flex-col gap-3 font-display text-2xl leading-snug md:text-[1.75rem]">
+              {dialogue.map((line, i) => (
+                <p key={i} style={{ "--i": i } as CSSProperties} className={i === 1 ? "text-4xl md:text-5xl" : undefined}>
+                  {line}
+                </p>
+              ))}
             </div>
-          </div>
 
-          <h2 className="mt-16 text-4xl">{t("modesTitle")}</h2>
-          <ul className="mt-8 grid gap-6 md:grid-cols-2">
-            <li>
+            <div className="mt-8">
+              <EchoVoice text={dialogue.join(" ")} />
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="/visites"
-                className={`group flex h-full flex-col gap-3 rounded border border-accent bg-accent p-6 text-bg transition-colors hover:bg-text md:p-8 ${focus}`}
+                className={`inline-flex min-h-14 items-center rounded bg-accent px-8 text-lg font-bold text-bg transition-colors hover:bg-text ${focus}`}
               >
-                <span className="font-display text-3xl">{t("guided")}</span>
-                <span className="text-lg leading-relaxed">{t("guidedText")}</span>
+                {t("begin")}
               </Link>
-            </li>
-            <li>
               <Link
                 href="/liste"
-                className={`flex h-full flex-col gap-3 rounded border border-text/40 p-6 transition-colors hover:border-accent md:p-8 ${focus}`}
+                className={`inline-flex min-h-14 items-center rounded border border-text/50 px-8 text-lg transition-colors hover:border-accent hover:text-accent ${focus}`}
               >
-                <span className="font-display text-3xl">{t("free")}</span>
-                <span className="text-lg leading-relaxed text-muted">{t("freeText")}</span>
+                {t("free")}
               </Link>
-            </li>
-          </ul>
-          <p className="mt-6 text-base text-muted">
-            {t("switchAnytime")}
-            {museum3DReady && (
-              <>
-                {" "}
-                <Link href="/musee" className={`text-accent underline underline-offset-4 hover:no-underline ${focus}`}>
-                  {t("visit3d")}
-                </Link>
-              </>
-            )}
-          </p>
+            </div>
+            <p className="mt-5 text-base text-muted">
+              {t("switchAnytime")}
+              {museum3DReady && (
+                <>
+                  {" "}
+                  <Link href="/musee" className={`text-accent underline underline-offset-4 hover:no-underline ${focus}`}>
+                    {t("visit3d")}
+                  </Link>
+                </>
+              )}
+            </p>
+          </div>
         </section>
-      </div>
 
       {/* Ce que garde l'archive : les sept salles, sur papier. */}
       <section aria-labelledby="titre-salles" className="theme-paper paper-grain">
@@ -196,5 +185,6 @@ export default async function Home() {
       </section>
       </main>
     </div>
+    </ArrivalGate>
   );
 }

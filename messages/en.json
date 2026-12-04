@@ -62,7 +62,17 @@
     "stop": "Stop reading",
     "escapeHint": "Escape also stops reading.",
     "unsupported": "Reading aloud isn't available in this browser. The text stays on screen above.",
-    "noVoice": "No voice is installed for this language on your device. The text stays on screen above."
+    "noVoice": "No voice is installed for this language on your device. The text stays on screen above.",
+    "dialogueLabel": "Écho speaks to you",
+    "arrival": [
+      "Oh… you're finally here.",
+      "Welcome to 2046.",
+      "Twenty years have passed since your time. Some things we once thought impossible are now part of everyday life.",
+      "Others never happened.",
+      "This is where we keep the memory of what humanity achieved, what it lost, and what it dared to imagine.",
+      "But there is a problem: the memories are fading.",
+      "Come with me. I have a lot to show you."
+    ]
   },
   "Home": {
     "arrival": "You have just arrived in 2046.",
@@ -73,7 +83,7 @@
     "modesTitle": "How would you like to visit?",
     "guided": "Guided journey",
     "guidedText": "Écho picks a route and tells you about each stop. You can pause or skip a stop.",
-    "free": "Free exploration",
+    "free": "Explore freely",
     "freeText": "Walk through the rooms in any order you like, by theme or by year.",
     "switchAnytime": "You can switch modes at any time.",
     "visit3d": "Or enter the museum in 3D.",
@@ -90,7 +100,8 @@
     "rippleLink": "Explore the ripple effect",
     "questionLabel": "Back in 2026, one last question",
     "question": "What will visitors to this museum in 2046 say we did with the opportunities we had in 2026?",
-    "questionLink": "Leave my answer"
+    "questionLink": "Leave my answer",
+    "begin": "Begin our journey"
   },
   "Rooms": {
     "life": {
@@ -198,5 +209,19 @@
     "clear": "Delete my answer",
     "cleared": "Answer deleted.",
     "privacy": "Your answer stays on your device. It isn't sent anywhere."
+  },
+  "Arrival": {
+    "system": "connecting… unknown model / v0.0.2046",
+    "prompt": "Type anything.",
+    "placeholder": "…",
+    "send": "Send",
+    "hint": "A word, a question, your first name: whatever you like.",
+    "skip": "Visit without travelling",
+    "replyHeading": "The AI's reply",
+    "reply": "“{words}”… Request understood. Destination: 2046. Don't move.",
+    "replyEmpty": "Silence… Request understood anyway. Destination: 2046. Don't move.",
+    "go": "Go",
+    "jumpHeading": "Travelling to 2046",
+    "jumping": "Time jump in progress"
   }
 }
