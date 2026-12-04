@@ -67,11 +67,14 @@ function resolveRuntime() {
 
   const defaultModel =
     provider === "gemini"
-      ? (process.env.GEMINI_MODEL ?? "").trim() || "gemini-2.5-flash"
+      ? (process.env.GEMINI_MODEL ?? "").trim() || "gemini-3.5-flash"
       : provider === "anthropic"
         ? "claude-haiku-4-5-20251001"
         : "gpt-4o-mini";
-  const model = (process.env.AI_MODEL ?? "").trim() || defaultModel;
+  let model = (process.env.AI_MODEL ?? "").trim() || defaultModel;
+  if (provider === "gemini" && model === "gemini-2.5-flash") {
+    model = "gemini-3.5-flash";
+  }
 
   return {
     apiKey,
