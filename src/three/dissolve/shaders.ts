@@ -10,8 +10,11 @@
 // Positions dans l'espace de l'objet : les géométries sont « cuites » (leurs
 // transformations sont appliquées aux sommets), donc `position` suffit.
 
-/** Bruit de valeur 3D + ordre de dissolution, partagé par les deux matériaux. */
-const dissolveOrder = /* glsl */ `
+/**
+ * Bruit de valeur 3D + ordre de dissolution, partagé par les deux matériaux.
+ * Réutilisé par le personnage d'Écho (F23) pour son grésillement.
+ */
+export const dissolveOrder = /* glsl */ `
 uniform float uRadius;
 uniform float uNoiseScale;
 
