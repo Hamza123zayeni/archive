@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getDirection, isLocale, routing } from "@/src/i18n/routing";
 import SiteFooter from "@/src/layout/SiteFooter";
+import FooterGate from "@/src/layout/FooterGate";
 import EchoFloatingCopilot from "@/src/features/echo/EchoFloatingCopilot";
 import "../globals.css";
 
@@ -71,7 +72,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           <div id="contenu" tabIndex={-1} className="flex flex-1 flex-col outline-none">
             {children}
           </div>
-          <SiteFooter />
+          {/* Pas de pied de page sous la visite 3D en plein écran. */}
+          <FooterGate>
+            <SiteFooter />
+          </FooterGate>
           {/* Copilote Écho : bouton flottant sur toutes les pages. */}
           <EchoFloatingCopilot />
         </NextIntlClientProvider>

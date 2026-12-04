@@ -106,66 +106,206 @@ function makePlaqueTexture(
   return tex;
 }
 
-/** Génère la texture de la carte d'orientation du hall (ailes + chronologie). */
+/** Couleurs de l'écran holographique de la carte du hall. */
+const MAP_SCREEN = {
+  glass: "#0a1222",
+  glassEdge: "#111d35",
+  grid: "rgba(94, 234, 212, 0.07)",
+  cyan: "#5eead4",
+  lilac: "#c4b5fd",
+  text: "#eef2ff",
+  muted: "#9aa8c7",
+} as const;
+
+/** Rectangle à coins arrondis (tracé seulement). */
+function roundRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/**
+ * Génère la texture de la carte d'orientation du hall (ailes + chronologie),
+ * façon écran holographique : verre sombre, grille, cartes néon, radar central.
+ */
 function makeHallMapTexture(wings: WingPlacement[]): CanvasTexture {
+  const S = 2; // double définition : texte net de près
+  const W = 640;
+  const H = 420;
   const canvas = document.createElement("canvas");
-  canvas.width = 640;
-  canvas.height = 420;
+  canvas.width = W * S;
+  canvas.height = H * S;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    ctx.fillStyle = HALL_THEME.mat;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = HALL_THEME.stoneDark;
-    ctx.lineWidth = 4;
-    ctx.strokeRect(6, 6, canvas.width - 12, canvas.height - 12);
+    ctx.scale(S, S);
+    const font = (weight: string, size: number) =>
+      `${weight} ${size}px "Space Grotesk", "Segoe UI", system-ui, sans-serif`;
 
-    ctx.fillStyle = HALL_THEME.text;
-    ctx.font = "bold 28px sans-serif";
-    ctx.fillText("CARTE DU HALL · HUMANITY 2046", 28, 48);
+    // Verre sombre en dégradé
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, MAP_SCREEN.glassEdge);
+    bg.addColorStop(0.5, MAP_SCREEN.glass);
+    bg.addColorStop(1, "#140f2b");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = HALL_THEME.muted;
-    ctx.font = "20px sans-serif";
-    ctx.fillText("Réalisations anciennes (2006–2015) & modernes (2019–2026)", 28, 82);
+    // Grille fine
+    ctx.strokeStyle = MAP_SCREEN.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 20) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 20) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
 
-    // Schéma des 4 ailes autour de la rotonde
-    const cx = canvas.width / 2;
-    const cy = 245;
-    ctx.strokeStyle = HALL_THEME.floorInlay;
-    ctx.lineWidth = 2;
+    // Coins de visée (HUD)
+    ctx.strokeStyle = MAP_SCREEN.cyan;
+    ctx.lineWidth = 3;
+    ctx.shadowColor = MAP_SCREEN.cyan;
+    ctx.shadowBlur = 10;
+    const c = 26;
+    const m = 12;
+    for (const [x, y, dx, dy] of [
+      [m, m, 1, 1],
+      [W - m, m, -1, 1],
+      [m, H - m, 1, -1],
+      [W - m, H - m, -1, -1],
+    ] as const) {
+      ctx.beginPath();
+      ctx.moveTo(x, y + dy * c);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x + dx * c, y);
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+
+    // En-tête
+    ctx.fillStyle = MAP_SCREEN.cyan;
+    ctx.font = font("600", 12);
+    ctx.fillText("S Y S T È M E   D ' O R I E N T A T I O N   ·   E N   L I G N E", 30, 36);
     ctx.beginPath();
-    ctx.arc(cx, cy, 38, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = HALL_THEME.accent;
-    ctx.font = "bold 16px sans-serif";
-    ctx.fillText("ROTONDE", cx - 38, cy + 5);
+    ctx.arc(W - 40, 32, 5, 0, Math.PI * 2);
+    ctx.fillStyle = MAP_SCREEN.cyan;
+    ctx.shadowColor = MAP_SCREEN.cyan;
+    ctx.shadowBlur = 12;
+    ctx.fill();
+    ctx.shadowBlur = 0;
 
+    ctx.fillStyle = MAP_SCREEN.text;
+    ctx.font = font("700", 27);
+    ctx.fillText("CARTE DU HALL · HUMANITY 2046", 30, 70);
+    ctx.fillStyle = MAP_SCREEN.muted;
+    ctx.font = font("400", 15);
+    ctx.fillText("Réalisations anciennes (2006–2015) & modernes (2019–2026)", 30, 94);
+
+    const line = ctx.createLinearGradient(30, 0, W - 30, 0);
+    line.addColorStop(0, MAP_SCREEN.cyan);
+    line.addColorStop(1, MAP_SCREEN.lilac);
+    ctx.fillStyle = line;
+    ctx.fillRect(30, 106, W - 60, 2);
+
+    // Radar de la rotonde, relié aux 4 ailes
+    const cx = W / 2;
+    const cy = 262;
     const coords: Record<string, [number, number]> = {
-      environnement: [48, 260],
-      sante: [380, 260],
-      technologie: [48, 128],
-      espace: [380, 128],
+      environnement: [36, 290],
+      sante: [392, 290],
+      technologie: [36, 142],
+      espace: [392, 142],
     };
+    const cardW = 212;
+    const cardH = 96;
 
+    ctx.setLineDash([4, 6]);
+    ctx.lineWidth = 1.5;
     for (const wing of wings) {
-      const [bx, by] = coords[wing.room.id] ?? [48, 128];
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(bx, by, 212, 92);
-      ctx.strokeStyle = HALL_THEME.stoneDark;
+      const [bx, by] = coords[wing.room.id] ?? [36, 142];
+      const ex = bx < cx ? bx + cardW : bx;
+      const ey = by + cardH / 2;
+      ctx.strokeStyle = wing.room.color;
+      ctx.globalAlpha = 0.7;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.setLineDash([]);
+
+    for (const [r, a] of [
+      [54, 0.25],
+      [40, 0.45],
+      [26, 0.8],
+    ] as const) {
+      ctx.strokeStyle = `rgba(196, 181, 253, ${a})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(196, 181, 253, 0.35)";
+    ctx.beginPath();
+    ctx.moveTo(cx - 62, cy);
+    ctx.lineTo(cx + 62, cy);
+    ctx.moveTo(cx, cy - 62);
+    ctx.lineTo(cx, cy + 62);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+    ctx.fillStyle = MAP_SCREEN.lilac;
+    ctx.shadowColor = MAP_SCREEN.lilac;
+    ctx.shadowBlur = 16;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = MAP_SCREEN.lilac;
+    ctx.font = font("700", 11);
+    ctx.textAlign = "center";
+    ctx.fillText("R O T O N D E", cx, cy + 76);
+    ctx.textAlign = "start";
+
+    // Cartes des ailes : verre, liseré néon couleur de salle
+    for (const wing of wings) {
+      const [bx, by] = coords[wing.room.id] ?? [36, 142];
+      roundRectPath(ctx, bx, by, cardW, cardH, 12);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.fill();
+      ctx.strokeStyle = wing.room.color;
       ctx.lineWidth = 2;
-      ctx.strokeRect(bx, by, 212, 92);
+      ctx.shadowColor = wing.room.color;
+      ctx.shadowBlur = 14;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Pastille lumineuse
+      ctx.beginPath();
+      ctx.arc(bx + 20, by + 28, 5, 0, Math.PI * 2);
       ctx.fillStyle = wing.room.color;
-      ctx.fillRect(bx, by, 8, 92);
+      ctx.shadowColor = wing.room.color;
+      ctx.shadowBlur = 10;
+      ctx.fill();
+      ctx.shadowBlur = 0;
 
-      ctx.fillStyle = HALL_THEME.text;
-      ctx.font = "bold 22px sans-serif";
-      ctx.fillText(wing.room.name, bx + 16, by + 36);
+      ctx.fillStyle = MAP_SCREEN.text;
+      ctx.font = font("700", 21);
+      ctx.fillText(wing.room.name, bx + 34, by + 35);
 
-      ctx.fillStyle = HALL_THEME.text;
-      ctx.font = "18px sans-serif";
-      ctx.fillText(`${wing.room.exhibitionIds.length} cadres · Cliquer pour`, bx + 16, by + 62);
-      ctx.fillStyle = HALL_THEME.muted;
-      ctx.font = "16px sans-serif";
-      ctx.fillText("ouvrir la chronologie", bx + 16, by + 82);
+      ctx.fillStyle = MAP_SCREEN.text;
+      ctx.font = font("500", 15);
+      ctx.fillText(`${wing.room.exhibitionIds.length} cadres`, bx + 20, by + 62);
+      ctx.fillStyle = MAP_SCREEN.muted;
+      ctx.font = font("400", 13);
+      ctx.fillText("Cliquer pour ouvrir la chronologie", bx + 20, by + 82);
     }
   }
   const tex = new CanvasTexture(canvas);
@@ -640,15 +780,17 @@ export function HallMapKiosk({
         <meshStandardMaterial color={HALL_THEME.stone} roughness={0.45} />
       </mesh>
       <group position={[0, 2.0, 0.1]} rotation={[-0.45, 0, 0]}>
+        {/* Cadre lumineux (violet au survol), puis bord sombre de l'écran */}
+        <mesh position={[0, 0, -0.01]}>
+          <boxGeometry args={[2.56, 1.71, 0.06]} />
+          <meshBasicMaterial
+            color={hovered ? HALL_THEME.accent : HALL_THEME.glowMint}
+            toneMapped={false}
+          />
+        </mesh>
         <mesh>
           <boxGeometry args={[2.5, 1.65, 0.08]} />
-          <meshStandardMaterial
-            color={hovered ? HALL_THEME.accent : HALL_THEME.bronze}
-            emissive={hovered ? HALL_THEME.accent : "#000000"}
-            emissiveIntensity={hovered ? 0.4 : 0}
-            roughness={0.4}
-            metalness={0.6}
-          />
+          <meshStandardMaterial color="#0d1424" roughness={0.25} metalness={0.7} />
         </mesh>
         <mesh position={[0, 0, 0.05]}>
           <planeGeometry args={[2.32, 1.5]} />
