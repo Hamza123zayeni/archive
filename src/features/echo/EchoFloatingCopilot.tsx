@@ -62,7 +62,7 @@ export default function EchoFloatingCopilot() {
         <aside
           id={drawerId}
           aria-label="Copilote Écho"
-          className="fixed end-4 bottom-36 z-40 max-h-[calc(100dvh-10rem)] w-[min(32rem,calc(100vw-2rem))] overflow-y-auto rounded-3xl shadow-2xl"
+          className="fixed end-4 bottom-36 z-40 max-h-[calc(100dvh-14.5rem)] w-[min(32rem,calc(100vw-2rem))] overflow-y-auto rounded-3xl shadow-2xl"
         >
           <CopilotPanel compact roomId={roomId} />
         </aside>

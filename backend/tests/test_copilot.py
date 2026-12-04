@@ -98,7 +98,7 @@ def test_gemini_structured_output_sanitization_and_cache(monkeypatch, tmp_path):
 
     def fake_gemini(api_key: str, model: str, user_prompt: str) -> str:
         assert api_key == "AIzaFakeKeyForPytestOnly123456"
-        assert "gemini-3.5-flash" in model
+        assert "gemini-3.1-flash-lite" in model
         return json.dumps(
             {
                 "reply": "Le télescope James Webb observe en infrarouge depuis 2022.",
@@ -121,7 +121,7 @@ def test_gemini_structured_output_sanitization_and_cache(monkeypatch, tmp_path):
     d1 = first.json()
     assert d1["mode"] == "ai"
     assert d1["callsUsed"] == 1
-    assert "gemini-3.5-flash" in d1["model"]
+    assert "gemini-3.1-flash-lite" in d1["model"]
     # L'identifiant inexistant doit avoir été filtré côté serveur.
     assert [c["id"] for c in d1["citations"]] == ["james-webb"]
 

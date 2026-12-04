@@ -59,11 +59,23 @@ def _extract_json(raw: str) -> dict[str, Any] | None:
         return None
 
 
+_GEMINI_CLIENTS: dict[str, Any] = {}
+
+
+def _get_gemini_client(api_key: str) -> Any:
+    client = _GEMINI_CLIENTS.get(api_key)
+    if client is None:
+        from google import genai
+
+        client = genai.Client(api_key=api_key)
+        _GEMINI_CLIENTS[api_key] = client
+    return client
+
+
 def _call_gemini_sync(api_key: str, model: str, user_prompt: str) -> str:
-    from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=api_key)
+    client = _get_gemini_client(api_key)
     response = client.models.generate_content(
         model=model,
         contents=user_prompt,

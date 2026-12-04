@@ -154,7 +154,7 @@ export default function Home() {
         </p>
 
         {/* Copilote IA ciblé : accessible dès l'accueil + lien vers la documentation */}
-        <div id="copilote" className="mt-8 scroll-mt-8">
+        <div id="copilote" className="mt-8 scroll-mt-20">
           <CopilotPanel />
         </div>
       </div>

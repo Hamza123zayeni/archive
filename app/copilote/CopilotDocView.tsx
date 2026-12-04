@@ -51,7 +51,7 @@ export default function CopilotDocView() {
     <main className="relative isolate flex w-full flex-col pb-24">
       <Starfield />
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 pt-12 sm:px-8 sm:pt-16">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 pt-20 sm:px-8 sm:pt-24">
         {/* En-tête */}
         <header className="flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">

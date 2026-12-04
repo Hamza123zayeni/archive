@@ -14,7 +14,7 @@ export async function GET() {
   if (pythonUrl) {
     try {
       const res = await fetch(`${pythonUrl}/api/echo/status`, {
-        signal: AbortSignal.timeout(1500),
+        signal: AbortSignal.timeout(3000),
         cache: "no-store",
       });
       if (res.ok) {

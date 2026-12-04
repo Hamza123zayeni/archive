@@ -72,7 +72,7 @@ export async function POST(request: Request) {
           roomId,
           forceFallback,
         }),
-        signal: AbortSignal.timeout(9000),
+        signal: AbortSignal.timeout(25000),
       });
       if (pyRes.ok) {
         const pyData = await pyRes.json();

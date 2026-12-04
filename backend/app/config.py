@@ -37,7 +37,7 @@ def get_ai_runtime() -> dict[str, str | bool]:
             provider = "openai"
 
     if provider == "gemini":
-        default_model = os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.5-flash"
+        default_model = os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.1-flash-lite"
     elif provider == "anthropic":
         default_model = "claude-haiku-4-5-20251001"
     else:
@@ -45,7 +45,7 @@ def get_ai_runtime() -> dict[str, str | bool]:
 
     model = os.getenv("AI_MODEL", "").strip() or default_model
     if provider == "gemini" and model == "gemini-2.5-flash":
-        model = "gemini-3.5-flash"
+        model = "gemini-3.1-flash-lite"
     base_url = os.getenv("AI_BASE_URL", "").strip()
 
     return {

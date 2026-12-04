@@ -1,6 +1,8 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { getExhibitions, getRoom, getRooms } from "@/src/data";
 import {
   COPILOT_LIMITS,
@@ -48,12 +50,40 @@ export type ServerAIStatus = {
   windowMinutes: number;
 };
 
+function readBackendDotEnv(): Record<string, string> {
+  const vars: Record<string, string> = {};
+  try {
+    const envPath = join(process.cwd(), "backend", ".env");
+    if (!existsSync(envPath)) return vars;
+    const content = readFileSync(envPath, "utf8");
+    for (const line of content.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq <= 0) continue;
+      const key = trimmed.slice(0, eq).trim();
+      const val = trimmed.slice(eq + 1).trim().replace(/^['"]|['"]$/g, "");
+      if (key && val) vars[key] = val;
+    }
+  } catch {
+    // Silencieux : en serverless sans backend/.env, on utilise uniquement process.env.
+  }
+  return vars;
+}
+
 function resolveRuntime() {
-  const geminiKey = (process.env.GEMINI_API_KEY ?? "").trim();
-  const genericKey = (process.env.AI_API_KEY ?? "").trim();
+  const backendEnv =
+    process.env.GEMINI_API_KEY || process.env.AI_API_KEY
+      ? {}
+      : readBackendDotEnv();
+  const getEnv = (name: string) =>
+    (process.env[name] ?? backendEnv[name] ?? "").trim();
+
+  const geminiKey = getEnv("GEMINI_API_KEY");
+  const genericKey = getEnv("AI_API_KEY");
   const apiKey = geminiKey || genericKey;
-  const enabled = process.env.ECHO_ENABLED !== "false";
-  let provider = (process.env.AI_PROVIDER ?? "").trim().toLowerCase();
+  const enabled = getEnv("ECHO_ENABLED").toLowerCase() !== "false";
+  let provider = getEnv("AI_PROVIDER").toLowerCase();
 
   if (!provider && apiKey) {
     if (geminiKey || apiKey.startsWith("AIza")) {
@@ -67,13 +97,13 @@ function resolveRuntime() {
 
   const defaultModel =
     provider === "gemini"
-      ? (process.env.GEMINI_MODEL ?? "").trim() || "gemini-3.5-flash"
+      ? getEnv("GEMINI_MODEL") || "gemini-3.1-flash-lite"
       : provider === "anthropic"
         ? "claude-haiku-4-5-20251001"
         : "gpt-4o-mini";
-  let model = (process.env.AI_MODEL ?? "").trim() || defaultModel;
+  let model = getEnv("AI_MODEL") || defaultModel;
   if (provider === "gemini" && model === "gemini-2.5-flash") {
-    model = "gemini-3.5-flash";
+    model = "gemini-3.1-flash-lite";
   }
 
   return {
@@ -82,7 +112,7 @@ function resolveRuntime() {
     enabled,
     provider: provider || "gemini",
     model,
-    baseUrl: (process.env.AI_BASE_URL ?? "").trim(),
+    baseUrl: getEnv("AI_BASE_URL"),
   };
 }
 
@@ -168,7 +198,7 @@ async function callModel(
           thinkingConfig: { thinkingBudget: 0 },
         },
       }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(20000),
     });
 
     if (!res.ok) {
@@ -205,7 +235,7 @@ async function callModel(
           { role: "user", content: userMessage },
         ],
       }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(20000),
     });
 
     if (!res.ok) {
